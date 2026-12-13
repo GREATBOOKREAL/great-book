@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Great Book</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0b5d66;--teal2:#0e7a85;--tealbg:#e6f3f4;--ink:#1c1e21;--mut:#65676b;--ln:#dddfe2;--bg:#f0f2f5;--card:#fff;
+--gold:linear-gradient(115deg,#a87a12 0%,#f3d36b 22%,#c9992a 38%,#fff1a8 52%,#d4a62f 68%,#f6dc7e 84%,#a87a12 100%)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Naskh Arabic",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+[dir=rtl] body,[dir=rtl] input,[dir=rtl] textarea,[dir=rtl] select,[dir=rtl] button{font-family:"Noto Naskh Arabic","Noto Nastaliq Urdu",Inter,sans-serif}
+[lang=ur] body,[lang=ur] input,[lang=ur] textarea,[lang=ur] select,[lang=ur] button{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",Inter,sans-serif;line-height:1.9}
+button,input,select,textarea{font:inherit;color:inherit}
+.hide{display:none!important}
+a{color:var(--teal)}
+.gold{background:var(--gold);background-size:240% 100%;color:#2b1f00;border:0;border-radius:8px;font-weight:700;cursor:pointer;padding:12px 22px;
+ text-shadow:0 1px 0 rgba(255,255,255,.5);box-shadow:0 2px 6px rgba(120,85,0,.35),inset 0 1px 0 rgba(255,255,255,.6);animation:sh 4s linear infinite;position:relative;overflow:hidden}
+.gold::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.9) 0 1px,transparent 2px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.8) 0 1px,transparent 2px),radial-gradient(circle at 45% 80%,rgba(255,255,255,.8) 0 1px,transparent 2px),radial-gradient(circle at 88% 25%,rgba(255,255,255,.9) 0 1px,transparent 2px);background-size:60px 40px;opacity:.7;animation:tw 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes sh{to{background-position:240% 0}}
+@keyframes tw{50%{opacity:.2}}
+.gold:disabled{filter:grayscale(.7);opacity:.6;animation:none}
+.btn-teal{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer}
+.btn-teal:hover{background:var(--teal2)}.btn-teal:disabled{opacity:.6}
+.btn-gray{background:#e4e6eb;border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer}
+input[type=text],input[type=email],input[type=password],input[type=date],select,textarea{width:100%;border:1px solid var(--ln);border-radius:8px;padding:12px 14px;font-size:16px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(11,93,102,.18)}
+.err{color:#b3261e;font-size:14px;margin:8px 0;min-height:1em}
+/* auth */
+#auth{min-height:100dvh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:32px;padding:24px 5vw;background:linear-gradient(135deg,#fff 0%,#fff 55%,var(--tealbg) 100%)}
+.hero h1{font-size:clamp(40px,6vw,64px);margin:0 0 10px;color:var(--teal);letter-spacing:-1px}
+.hero p{font-size:clamp(18px,2.2vw,26px);margin:0 0 20px;max-width:520px;line-height:1.4}
+.poster{width:100%;max-width:560px;aspect-ratio:4/3;border-radius:18px;background:linear-gradient(145deg,#06444b,#0e7a85 60%,#3aa7b0);display:grid;place-items:center;color:#fff;text-align:center;padding:20px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(11,93,102,.3)}
+.poster::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(243,211,107,.45),transparent 40%)}
+.poster span{position:relative;font-size:22px;opacity:.95}
+.acard{background:#fff;border-radius:14px;box-shadow:0 2px 4px rgba(0,0,0,.1),0 8px 24px rgba(0,0,0,.12);padding:20px;max-width:470px;width:100%;justify-self:center}
+.acard h2{margin:0 0 4px;font-size:24px}
+.acard .sub{color:var(--mut);margin:0 0 14px;font-size:15px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld{margin-bottom:10px}
+.fld label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.genders{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.genders label{border:1px solid var(--ln);border-radius:8px;padding:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:15px;color:var(--ink);margin:0}
+.opt{border:1px solid var(--ln);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.opt.on{border-color:var(--teal);background:var(--tealbg)}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.steps{display:flex;gap:6px;margin-bottom:14px}.steps i{flex:1;height:4px;border-radius:2px;background:var(--ln)}.steps i.on{background:var(--teal)}
+.link{background:none;border:0;color:var(--teal);cursor:pointer;padding:0;font-weight:600}
+.terms{max-height:230px;overflow:auto;border:1px solid var(--ln);border-radius:8px;padding:12px;font-size:14px;line-height:1.8;background:#fafafa}
+.terms h4{margin:12px 0 4px;color:var(--teal)}.terms ul{margin:4px 0;padding-inline-start:20px}
+.terms .note{background:#fff8e1;border:1px solid #f0d98a;border-radius:6px;padding:8px;font-size:13px;margin:0 0 8px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px}
+.chk input{width:22px;height:22px;accent-color:var(--teal);margin-top:2px;flex:none}
+.otp{text-align:center;letter-spacing:8px;font-size:26px!important;font-weight:700}
+@media(max-width:860px){#auth{grid-template-columns:1fr;padding:16px}.hero{text-align:center}.hero p{margin-inline:auto}.poster{margin:0 auto}}
+/* app */
+header.top{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+header.top .logo{font-weight:800;font-size:22px;letter-spacing:-.5px;cursor:pointer}
+header.top .logo b{color:#f3d36b}
+.hdr-r{display:flex;gap:8px;align-items:center}
+.who{font-weight:600;font-size:15px}
+.layout{display:grid;grid-template-columns:260px minmax(0,640px) 300px;gap:16px;justify-content:center;padding:16px}
+.layout.wide{grid-template-columns:260px minmax(0,900px)}
+.layout.wide .right{display:none}
+.col{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.12);padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.nav{position:sticky;top:64px}
+.nav a{display:flex;gap:10px;align-items:center;padding:10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600}
+.nav a:hover,.nav a.on{background:var(--tealbg);color:var(--teal)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.av.big{width:96px;height:96px;font-size:40px}
+.pr{display:flex;gap:10px;align-items:center;padding:8px 0}
+.pr .nm{font-weight:600}.pr .ms{font-size:13px;color:var(--mut)}
+.grow{flex:1;min-width:0}
+.comp textarea{border:0;background:var(--bg);border-radius:20px;resize:none;min-height:70px}
+.comp .bar{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap}
+.comp select{width:auto;padding:8px 10px;font-size:14px}
+.post .head{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.post .body{white-space:pre-wrap;word-break:break-word;font-size:16px;line-height:1.7;margin:6px 0}
+.post .acts{display:flex;border-top:1px solid var(--ln);margin-top:10px;padding-top:4px}
+.post .acts button{flex:1;background:none;border:0;padding:8px;border-radius:6px;cursor:pointer;color:var(--mut);font-weight:600}
+.post .acts button:hover{background:var(--bg)}.post .acts button.liked{color:var(--teal)}
+.cm{background:var(--bg);border-radius:14px;padding:8px 12px;margin:6px 0;font-size:15px}.cm b{display:block;font-size:13px}
+.cmf{display:flex;gap:8px;margin-top:8px}
+.vis{font-size:12px;color:var(--mut)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{border:0;background:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600;color:var(--mut)}.tabs button.on{background:var(--tealbg);color:var(--teal)}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;z-index:200;font-size:14px;max-width:90vw}
+.pgt{font-size:22px;font-weight:800;margin:0 0 4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.empty{text-align:center;color:var(--mut);padding:18px}
+/* stories */
+.strip{display:flex;gap:10px;overflow-x:auto;padding:10px}
+.stc{flex:none;width:92px;height:150px;border-radius:12px;color:#fff;position:relative;overflow:hidden;cursor:pointer;background:var(--teal);display:flex;align-items:flex-end;padding:8px;font-size:13px;font-weight:700;background-size:cover;background-position:center}
+.stc .av{position:absolute;top:8px;inset-inline-start:8px;border:3px solid #f3d36b;width:34px;height:34px;font-size:14px}
+.stc span{text-shadow:0 1px 3px rgba(0,0,0,.7);position:relative}
+.colors{display:flex;gap:8px;margin:8px 0}.colors i{width:30px;height:30px;border-radius:50%;cursor:pointer;border:3px solid transparent}.colors i.on{border-color:#222}
+.sv{position:fixed;inset:0;background:#000;z-index:150;display:flex;align-items:center;justify-content:center}
+.sv .st{width:min(420px,100vw);height:min(760px,100dvh);position:relative;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:26px;font-weight:700;padding:30px;background-size:cover;background-position:center;white-space:pre-wrap;word-break:break-word}
+.sv .bars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px}.sv .bars i{flex:1;height:3px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}.sv .bars i b{display:block;height:100%;width:0;background:#fff}
+.sv .sh{position:absolute;top:22px;left:14px;right:14px;display:flex;gap:8px;align-items:center;font-size:14px;text-align:start;text-shadow:0 1px 3px #000}
+.sv .x{position:absolute;top:18px;inset-inline-end:16px;background:rgba(0,0,0,.4);border:0;color:#fff;font-size:26px;border-radius:50%;width:40px;height:40px;cursor:pointer;z-index:3}
+.sv .nx,.sv .pv{position:absolute;top:70px;bottom:0;width:40%;z-index:2}.sv .nx{right:0}.sv .pv{left:0}
+/* reels */
+.reels{display:flex;flex-direction:column;gap:14px;align-items:center}
+.reel{width:min(380px,100%);background:#000;border-radius:14px;overflow:hidden;color:#fff;position:relative}
+.reel video{width:100%;max-height:78dvh;display:block;background:#000}
+.reel .cap{padding:10px 12px;font-size:14px}.reel .rb{display:flex;gap:8px;padding:0 12px 12px;align-items:center}
+.reel .rb button{background:rgba(255,255,255,.18);border:0;border-radius:18px;color:#fff;padding:6px 12px;cursor:pointer;font-weight:600}.reel .rb button.liked{background:var(--teal)}
+/* messenger */
+.chat{display:grid;grid-template-columns:270px 1fr;height:calc(100dvh - 130px);min-height:420px;overflow:hidden;padding:0}
+.chat .list{border-inline-end:1px solid var(--ln);overflow:auto;padding:10px}
+.chat .list a{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600}
+.chat .list a.on,.chat .list a:hover{background:var(--tealbg)}
+.chat .pane{display:flex;flex-direction:column;min-width:0}
+.chat .ph{padding:10px 14px;border-bottom:1px solid var(--ln);font-weight:700;display:flex;gap:10px;align-items:center}
+.chat .msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px;background:#fafbfc}
+.bub{max-width:75%;padding:8px 12px;border-radius:16px;word-break:break-word;white-space:pre-wrap;line-height:1.6}
+.bub.me{align-self:flex-end;background:var(--teal);color:#fff}.bub.th{align-self:flex-start;background:#e4e6eb}
+.bub small{display:block;font-size:10px;opacity:.7;margin-top:2px}
+.chat form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--ln)}
+.chat .back{display:none}
+@media(max-width:700px){.chat{grid-template-columns:1fr}.chat.open .list{display:none}.chat:not(.open) .pane{display:none}.chat .back{display:inline-block}}
+/* mobile nav */
+.mnav{display:none}
+@media(max-width:1000px){
+ .layout,.layout.wide{grid-template-columns:minmax(0,1fr);padding:10px 10px 76px}.left{display:none}.layout .right{display:flex}.layout.wide .right{display:none}
+ .mnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--ln);justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+ .mnav a{font-size:22px;text-decoration:none;padding:4px 10px;border-radius:8px;color:var(--ink)}.mnav a.on{background:var(--tealbg)}
+ .who{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== AUTH ===================== -->
+<div id="auth" class="hide">
+  <div class="hero">
+    <h1>Great<span style="color:#c9992a">Book</span></h1>
+    <p data-i="tagline"></p>
+    <div class="poster"><span data-i="poster"></span></div>
+  </div>
+
+  <div class="acard">
+    <div class="topbar">
+      <select id="lang" style="width:auto;padding:8px 10px;font-size:14px">
+        <option value="en">English</option><option value="ur">اردو</option><option value="ar">العربية</option>
+      </select>
+      <span id="modeSw"></span>
+    </div>
+
+    <form id="vLogin" class="hide" autocomplete="on">
+      <h2 data-i="login"></h2>
+      <div class="fld"><input type="email" id="lEmail" data-ph="email" autocomplete="email" required></div>
+      <div class="fld"><input type="password" id="lPass" data-ph="password" autocomplete="current-password" required></div>
+      <div class="err" id="lErr"></div>
+      <button class="gold" style="width:100%" data-i="login"></button>
+      <p style="text-align:center"><button type="button" class="link" id="toSignup" data-i="createNew"></button></p>
+      <p style="text-align:center"><button type="button" class="link" id="toVerify" data-i="haveCode"></button></p>
+    </form>
+
+    <div id="vSign" class="hide">
+      <div class="steps"><i></i><i></i><i></i><i></i><i></i></div>
+      <form id="s1">
+        <h2 data-i="createAcc"></h2><p class="sub" data-i="quick"></p>
+        <div class="row2">
+          <div class="fld"><input type="text" id="fn" data-ph="first" autocomplete="given-name" required></div>
+          <div class="fld"><input type="text" id="ln" data-ph="last" autocomplete="family-name" required></div>
+        </div>
+        <div class="err" id="e1"></div>
+        <button class="gold" style="width:100%" data-i="next"></button>
+        <p style="text-align:center"><button type="button" class="link" id="toLogin" data-i="have"></button></p>
+      </form>
+      <form id="s2" class="hide">
+        <h2 data-i="aboutYou"></h2>
+        <div class="fld"><label data-i="country"></label><select id="country" required></select></div>
+        <div class="fld"><label data-i="birthday"></label><input type="date" id="bd" required></div>
+        <div class="fld"><label data-i="gender"></label>
+          <div class="genders">
+            <label><span data-i="female"></span><input type="radio" name="g" value="female" required></label>
+            <label><span data-i="male"></span><input type="radio" name="g" value="male"></label>
+            <label><span data-i="other"></span><input type="radio" name="g" value="other"></label>
+          </div></div>
+        <div class="fld"><input type="email" id="em" data-ph="email" autocomplete="email" required></div>
+        <div class="fld"><input type="password" id="pw" data-ph="newPass" minlength="8" autocomplete="new-password" required></div>
+        <div class="err" id="e2"></div>
+        <div style="display:flex;gap:8px"><button type="button" class="btn-gray back" data-to="s1" data-i="back"></button><button class="gold" style="flex:1" data-i="next"></button></div>
+      </form>
+      <form id="s3" class="hide">
+        <h2 data-i="contactsT"></h2><p class="sub" data-i="contactsD"></p>
+        <label class="opt on" id="oAllow"><input type="radio" name="ct" value="1" checked><div><b data-i="allow"></b><div class="sub" style="margin:2px 0 0" data-i="allowD"></div></div></label>
+        <label class="opt" id="oDeny"><input type="radio" name="ct" value="0"><div><b data-i="deny"></b><div class="sub" style="margin:2px 0 0" data-i="denyD"></div></div></label>
+        <div style="display:flex;gap:8px"><button type="button" class="btn-gray back" data-to="s2" data-i="back"></button><button class="gold" style="flex:1" data-i="next"></button></div>
+      </form>
+      <form id="s4" class="hide">
+        <h2 data-i="termsT"></h2>
+        <div class="fld"><label data-i="termsLang"></label>
+          <select id="tlang"></select></div>
+        <div class="terms" id="termsBox"></div>
+        <p style="margin:8px 0"><button type="button" class="link hide" id="trBtn" data-i="transBtn"></button></p>
+        <label class="chk"><input type="checkbox" id="agree"><span data-i="agree"></span></label>
+        <div class="err" id="e4"></div>
+        <div style="display:flex;gap:8px"><button type="button" class="btn-gray back" data-to="s3" data-i="back"></button><button class="gold" style="flex:1" id="signBtn" data-i="signup" disabled></button></div>
+      </form>
+      <!-- verification code step -->
+      <form id="sVerify" class="hide" autocomplete="off">
+        <h2 data-i="checkMail"></h2>
+        <p class="sub" data-i="checkMailD2"></p>
+        <div class="fld"><input type="email" id="vEmail" data-ph="email" dir="ltr" autocomplete="email" required></div>
+        <div class="fld"><input type="text" id="otp" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="12" data-ph="code" dir="ltr" required></div>
+        <div class="err" id="eV"></div>
+        <button class="gold" style="width:100%" id="vBtn" data-i="verify"></button>
+        <p style="text-align:center"><button type="button" class="link" id="resend" data-i="resend"></button></p>
+        <p style="text-align:center"><button type="button" class="link" id="vBack" data-i="back"></button></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div id="app" class="hide">
+  <header class="top">
+    <div class="logo" id="logo">Great<b>Book</b></div>
+    <div class="hdr-r"><span class="who" id="who"></span><button class="btn-gray" id="logout" data-i="logout"></button></div>
+  </header>
+  <div class="layout" id="layout">
+    <aside class="col left">
+      <div class="card nav" id="nav">
+        <a data-page="profile" href="#/profile"><span class="av" id="meAv"></span><span id="meNm"></span></a>
+        <a data-page="home" href="#/home">🏠 <span data-i="navHome"></span></a>
+        <a data-page="friends" href="#/friends">👥 <span data-i="navFriends"></span></a>
+        <a data-page="groups" href="#/groups">👪 <span data-i="navGroups"></span></a>
+        <a data-page="messages" href="#/messages">💬 <span data-i="navMsg"></span></a>
+        <a data-page="reels" href="#/reels">🎬 <span data-i="navReels"></span></a>
+        <a data-page="stories" href="#/stories">⭕ <span data-i="navStories"></span></a>
+      </div>
+    </aside>
+    <main class="col" id="page"></main>
+    <aside class="col right">
+      <div class="card"><h3 data-i="requests"></h3><div id="reqs"></div></div>
+      <div class="card"><h3 data-i="pymk"></h3><div id="pymk"></div></div>
+    </aside>
+  </div>
+  <nav class="mnav" id="mnav">
+    <a data-page="home" href="#/home">🏠</a><a data-page="friends" href="#/friends">👥</a><a data-page="groups" href="#/groups">👪</a>
+    <a data-page="messages" href="#/messages">💬</a><a data-page="reels" href="#/reels">🎬</a><a data-page="stories" href="#/stories">⭕</a><a data-page="profile" href="#/profile">👤</a>
+  </nav>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SB_URL='https://iwxxvprwcmvjcqfcgwlm.supabase.co';
+const SB_KEY='sb_publishable_PFkz8gAIw631SjyQeIrxJA_cn9fAJws';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sb=null, ME=null, PROFILE=null, lang='en', PENDING='';
+try{ sb=supabase.createClient(SB_URL,SB_KEY); }catch(e){ console.error(e); }
+
+/* ---------------- i18n ---------------- */
+const I={
+en:{tagline:'Connect, share and stay close to the people who matter.',poster:'Poster coming soon',login:'Log in',createNew:'Create new account',createAcc:'Create a new account',quick:"It's quick and easy.",first:'First name',last:'Last name',next:'Next',have:'Already have an account?',aboutYou:'A little about you',country:'Country',birthday:'Date of birth',gender:'Gender',female:'Female',male:'Male',other:'Other',email:'Email',password:'Password',newPass:'New password (8+ characters)',back:'Back',contactsT:'Contacts',contactsD:'Allow GreatBook to use your contacts to help you find friends?',allow:'Allow',allowD:'Suggest people you may know from your contacts.',deny:"Don't allow",denyD:'You can change this later in settings.',termsT:'Terms & Policies',termsLang:'Read in (A–Z)',agree:'I have read and agree to the Terms of Service and Policies of GreatBook.',signup:'Sign up',checkMail:'Check your email',checkMailD:'We sent a verification code to',code:'Verification code',verify:'Verify & continue',resend:'Resend code',resent:'A new code was sent.',badCode:'Wrong or expired code.',wait:'Please wait {n}s',transBtn:'🌐 Translate with Google Translate',noNative:'The full official text is available in Urdu, English and Arabic. English is shown here; use the link below to translate it into your language.',logout:'Log out',navHome:'Home',navFriends:'Friends',navGroups:'Groups',navMsg:'Messenger',navReels:'Reels',navStories:'Stories',whatsOn:"What's on your mind?",vPublic:'🌍 Public',vFof:'👥 Friends of friends',vFriends:'👫 Friends',vMe:'🔒 Only me',post:'Post',requests:'Friend requests',pymk:'People you may know',addF:'Add friend',sent:'Request sent',accept:'Accept',decline:'Delete',noReq:'No requests.',noPeople:'No suggestions yet.',like:'Like',comment:'Comment',writeC:'Write a comment…',mutual:'mutual friends',noPosts:'No posts yet. Write the first one!',errUnder:'You must be at least {n} years old in the selected country.',errAge:'Please check your date of birth.',errTerms:'Please accept the agreement to continue.',errGeneric:'Something went wrong. Please try again.',errCfg:'Could not reach the server.',invalid:'Wrong email or password.',unconfirmed:'Please confirm your email first.',
+del:'Delete',report:'Report',reported:'Report sent. Thank you.',reportWhy:'Why are you reporting this?',confirmDel:'Delete this post?',save:'Save',saved:'Saved',bio:'Bio',bioPh:'Write something about yourself…',myFriends:'My friends',search:'Search people…',msgBtn:'Message',unfriend:'Remove',noFriends:'No friends yet.',noResults:'No results.',
+createGroup:'Create group',gName:'Group name',gDesc:'Description',gPublic:'🌍 Public group',gPrivate:'🔒 Private group',myGroups:'My groups',discover:'Discover groups',join:'Join',leave:'Leave',members:'members',noGroups:'Nothing here yet.',writeGroup:'Write something to the group…',joinFirst:'Join the group to post.',open:'Open',
+chats:'Chats',typeMsg:'Type a message…',send:'Send',pickChat:'Choose a friend to start chatting.',
+newStory:'Create a story',storyText:'Write your story…',addPhoto:'📷 Add photo',share:'Share',noStories:'No stories in the last 24 hours.',yourStory:'Your story',stories:'Stories',
+newReel:'Upload a reel',caption:'Caption…',chooseVideo:'🎬 Choose video',noReels:'No reels yet.',uploading:'Uploading…',reels:'Reels',pickFile:'Please choose a file first.',checkMailD2:'Enter the verification code we sent to this email.',haveCode:'I already have a verification code',alreadyReg:'This email is already registered. Please log in.',rateLimit:'Too many emails were requested. Please wait a few minutes and try again.'},
+ur:{tagline:'اپنے پیاروں سے جڑیں، شیئر کریں اور قریب رہیں۔',poster:'پوسٹر جلد آ رہا ہے',login:'لاگ اِن',createNew:'نیا اکاؤنٹ بنائیں',createAcc:'نیا اکاؤنٹ بنائیں',quick:'یہ آسان اور تیز ہے۔',first:'پہلا نام',last:'آخری نام',next:'آگے',have:'پہلے سے اکاؤنٹ ہے؟',aboutYou:'اپنے بارے میں',country:'ملک',birthday:'تاریخ پیدائش',gender:'جنس',female:'خاتون',male:'مرد',other:'دیگر',email:'ای میل',password:'پاس ورڈ',newPass:'نیا پاس ورڈ (کم از کم 8 حروف)',back:'پیچھے',contactsT:'رابطے',contactsD:'کیا گریٹ بک کو آپ کے رابطے استعمال کر کے دوست ڈھونڈنے کی اجازت ہے؟',allow:'اجازت دیں',allowD:'رابطوں سے جان پہچان کے لوگ تجویز ہوں گے۔',deny:'اجازت نہ دیں',denyD:'آپ بعد میں سیٹنگز میں بدل سکتے ہیں۔',termsT:'شرائط اور پالیسیاں',termsLang:'پڑھنے کی زبان (A–Z)',agree:'میں نے گریٹ بک کی شرائطِ استعمال اور پالیسیاں پڑھ لی ہیں اور قبول کرتا/کرتی ہوں۔',signup:'اکاؤنٹ بنائیں',checkMail:'اپنا ای میل دیکھیں',checkMailD:'ہم نے تصدیقی کوڈ بھیجا ہے:',code:'تصدیقی کوڈ',verify:'تصدیق کریں اور آگے بڑھیں',resend:'کوڈ دوبارہ بھیجیں',resent:'نیا کوڈ بھیج دیا گیا۔',badCode:'کوڈ غلط ہے یا اس کی میعاد ختم ہو گئی۔',wait:'{n} سیکنڈ انتظار کریں',transBtn:'🌐 گوگل ٹرانسلیٹ سے ترجمہ کریں',noNative:'مکمل سرکاری متن اردو، انگریزی اور عربی میں موجود ہے۔ یہاں انگریزی دکھائی جا رہی ہے؛ اپنی زبان میں ترجمے کے لیے نیچے دیا گیا لنک استعمال کریں۔',logout:'لاگ آؤٹ',navHome:'ہوم',navFriends:'دوست',navGroups:'گروپس',navMsg:'میسنجر',navReels:'ریلز',navStories:'سٹوریز',whatsOn:'آپ کیا سوچ رہے ہیں؟',vPublic:'🌍 پبلک',vFof:'👥 دوستوں کے دوست',vFriends:'👫 دوست',vMe:'🔒 صرف میں',post:'پوسٹ',requests:'دوستی کی درخواستیں',pymk:'جنہیں آپ جانتے ہوں گے',addF:'دوست بنائیں',sent:'درخواست بھیج دی',accept:'قبول کریں',decline:'حذف کریں',noReq:'کوئی درخواست نہیں۔',noPeople:'ابھی کوئی تجویز نہیں۔',like:'لائک',comment:'کمنٹ',writeC:'کمنٹ لکھیں…',mutual:'مشترکہ دوست',noPosts:'ابھی کوئی پوسٹ نہیں۔ پہلی پوسٹ آپ لکھیں!',errUnder:'منتخب ملک میں اکاؤنٹ بنانے کے لیے کم از کم {n} سال عمر ضروری ہے۔',errAge:'براہِ کرم تاریخ پیدائش چیک کریں۔',errTerms:'جاری رکھنے کے لیے ایگریمنٹ قبول کریں۔',errGeneric:'کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔',errCfg:'سرور سے رابطہ نہیں ہو سکا۔',invalid:'ای میل یا پاس ورڈ غلط ہے۔',unconfirmed:'پہلے اپنا ای میل تصدیق کریں۔',
+del:'حذف',report:'رپورٹ',reported:'رپورٹ بھیج دی گئی۔ شکریہ۔',reportWhy:'آپ اسے رپورٹ کیوں کر رہے ہیں؟',confirmDel:'کیا یہ پوسٹ حذف کریں؟',save:'محفوظ کریں',saved:'محفوظ ہو گیا',bio:'تعارف',bioPh:'اپنے بارے میں کچھ لکھیں…',myFriends:'میرے دوست',search:'لوگوں کو تلاش کریں…',msgBtn:'پیغام',unfriend:'ہٹائیں',noFriends:'ابھی کوئی دوست نہیں۔',noResults:'کوئی نتیجہ نہیں۔',
+createGroup:'گروپ بنائیں',gName:'گروپ کا نام',gDesc:'تفصیل',gPublic:'🌍 پبلک گروپ',gPrivate:'🔒 پرائیویٹ گروپ',myGroups:'میرے گروپس',discover:'گروپس تلاش کریں',join:'شامل ہوں',leave:'چھوڑیں',members:'ممبرز',noGroups:'ابھی یہاں کچھ نہیں۔',writeGroup:'گروپ میں کچھ لکھیں…',joinFirst:'پوسٹ کرنے کے لیے گروپ میں شامل ہوں۔',open:'کھولیں',
+chats:'چیٹس',typeMsg:'پیغام لکھیں…',send:'بھیجیں',pickChat:'چیٹ شروع کرنے کے لیے کوئی دوست چنیں۔',
+newStory:'سٹوری بنائیں',storyText:'اپنی سٹوری لکھیں…',addPhoto:'📷 تصویر شامل کریں',share:'شیئر کریں',noStories:'پچھلے 24 گھنٹوں میں کوئی سٹوری نہیں۔',yourStory:'آپ کی سٹوری',stories:'سٹوریز',
+newReel:'ریل اپ لوڈ کریں',caption:'کیپشن…',chooseVideo:'🎬 ویڈیو چنیں',noReels:'ابھی کوئی ریل نہیں۔',uploading:'اپ لوڈ ہو رہا ہے…',reels:'ریلز',pickFile:'پہلے فائل منتخب کریں۔',checkMailD2:'اس ای میل پر بھیجا گیا تصدیقی کوڈ درج کریں۔',haveCode:'میرے پاس تصدیقی کوڈ پہلے سے ہے',alreadyReg:'یہ ای میل پہلے سے رجسٹرڈ ہے۔ لاگ اِن کریں۔',rateLimit:'بہت زیادہ ای میلز مانگی گئیں۔ چند منٹ بعد دوبارہ کوشش کریں۔'},
+ar:{tagline:'تواصل وشارك وابقَ قريباً ممن يهمّونك.',poster:'الملصق قريباً',login:'تسجيل الدخول',createNew:'إنشاء حساب جديد',createAcc:'إنشاء حساب جديد',quick:'إنه سريع وسهل.',first:'الاسم الأول',last:'اسم العائلة',next:'التالي',have:'لديك حساب بالفعل؟',aboutYou:'نبذة عنك',country:'الدولة',birthday:'تاريخ الميلاد',gender:'الجنس',female:'أنثى',male:'ذكر',other:'آخر',email:'البريد الإلكتروني',password:'كلمة المرور',newPass:'كلمة مرور جديدة (8 أحرف على الأقل)',back:'رجوع',contactsT:'جهات الاتصال',contactsD:'هل تسمح لـ GreatBook باستخدام جهات اتصالك لمساعدتك في إيجاد الأصدقاء؟',allow:'السماح',allowD:'اقتراح أشخاص قد تعرفهم من جهات اتصالك.',deny:'عدم السماح',denyD:'يمكنك تغيير ذلك لاحقاً من الإعدادات.',termsT:'الشروط والسياسات',termsLang:'لغة القراءة (A–Z)',agree:'لقد قرأت شروط الخدمة وسياسات GreatBook وأوافق عليها.',signup:'إنشاء الحساب',checkMail:'تحقق من بريدك',checkMailD:'أرسلنا رمز التحقق إلى',code:'رمز التحقق',verify:'تحقق وتابع',resend:'إعادة إرسال الرمز',resent:'تم إرسال رمز جديد.',badCode:'الرمز خاطئ أو منتهي الصلاحية.',wait:'انتظر {n} ثانية',transBtn:'🌐 الترجمة عبر Google Translate',noNative:'النص الرسمي الكامل متوفر بالأردية والإنجليزية والعربية. يُعرض هنا الإنجليزي؛ استخدم الرابط أدناه لترجمته إلى لغتك.',logout:'تسجيل الخروج',navHome:'الرئيسية',navFriends:'الأصدقاء',navGroups:'المجموعات',navMsg:'ماسنجر',navReels:'ريلز',navStories:'القصص',whatsOn:'بماذا تفكر؟',vPublic:'🌍 عام',vFof:'👥 أصدقاء الأصدقاء',vFriends:'👫 الأصدقاء',vMe:'🔒 أنا فقط',post:'نشر',requests:'طلبات الصداقة',pymk:'أشخاص قد تعرفهم',addF:'إضافة صديق',sent:'تم إرسال الطلب',accept:'قبول',decline:'حذف',noReq:'لا توجد طلبات.',noPeople:'لا توجد اقتراحات بعد.',like:'أعجبني',comment:'تعليق',writeC:'اكتب تعليقاً…',mutual:'أصدقاء مشتركون',noPosts:'لا توجد منشورات بعد. اكتب أول منشور!',errUnder:'يجب أن يكون عمرك {n} سنة على الأقل في الدولة المختارة.',errAge:'يرجى التحقق من تاريخ الميلاد.',errTerms:'يرجى قبول الاتفاقية للمتابعة.',errGeneric:'حدث خطأ. حاول مرة أخرى.',errCfg:'تعذّر الاتصال بالخادم.',invalid:'البريد أو كلمة المرور غير صحيحة.',unconfirmed:'يرجى تأكيد بريدك أولاً.',
+del:'حذف',report:'إبلاغ',reported:'تم إرسال البلاغ. شكراً.',reportWhy:'لماذا تبلّغ عن هذا؟',confirmDel:'حذف هذا المنشور؟',save:'حفظ',saved:'تم الحفظ',bio:'نبذة',bioPh:'اكتب شيئاً عن نفسك…',myFriends:'أصدقائي',search:'ابحث عن أشخاص…',msgBtn:'رسالة',unfriend:'إزالة',noFriends:'لا أصدقاء بعد.',noResults:'لا نتائج.',
+createGroup:'إنشاء مجموعة',gName:'اسم المجموعة',gDesc:'الوصف',gPublic:'🌍 مجموعة عامة',gPrivate:'🔒 مجموعة خاصة',myGroups:'مجموعاتي',discover:'اكتشف المجموعات',join:'انضمام',leave:'مغادرة',members:'أعضاء',noGroups:'لا شيء هنا بعد.',writeGroup:'اكتب شيئاً للمجموعة…',joinFirst:'انضم إلى المجموعة للنشر.',open:'فتح',
+chats:'المحادثات',typeMsg:'اكتب رسالة…',send:'إرسال',pickChat:'اختر صديقاً لبدء المحادثة.',
+newStory:'إنشاء قصة',storyText:'اكتب قصتك…',addPhoto:'📷 إضافة صورة',share:'مشاركة',noStories:'لا قصص خلال آخر 24 ساعة.',yourStory:'قصتك',stories:'القصص',
+newReel:'رفع ريل',caption:'التعليق…',chooseVideo:'🎬 اختر فيديو',noReels:'لا ريلز بعد.',uploading:'جارٍ الرفع…',reels:'ريلز',pickFile:'اختر ملفاً أولاً.',checkMailD2:'أدخل رمز التحقق الذي أرسلناه إلى هذا البريد.',haveCode:'لدي رمز تحقق بالفعل',alreadyReg:'هذا البريد مسجّل بالفعل. سجّل الدخول.',rateLimit:'تم طلب رسائل كثيرة. انتظر بضع دقائق وحاول مجدداً.'}
+};
+const t=(k,v)=>{let s=(I[lang]&&I[lang][k])||I.en[k]||k; if(v)for(const x in v)s=s.replace('{'+x+'}',v[x]); return s;};
+function applyLang(l){
+  lang=l; try{localStorage.setItem('gb_lang',l)}catch(_){}
+  document.documentElement.lang=l; document.documentElement.dir=(l==='ur'||l==='ar')?'rtl':'ltr';
+  $('#lang').value=l;
+  $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  $$('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+  fillCountries(); renderTerms();
+}
+
+/* ---------------- countries ---------------- */
+const CC='AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI KH CM CA CV CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HU IS IN ID IR IQ IE IT JM JP JO KZ KE KI KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT MR MU MX MD MC MN ME MA MZ MM NA NP NL NZ NI NE NG MK NO OM PK PA PG PY PE PH PL PT QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA KR SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW PS XK'.split(' ');
+function fillCountries(){
+  const sel=$('#country'), cur=sel.value; let dn;
+  try{dn=new Intl.DisplayNames([lang],{type:'region'});}catch(_){dn=null}
+  const items=CC.map(c=>[c,dn?(dn.of(c)||c):c]).sort((a,b)=>a[1].localeCompare(b[1],lang));
+  sel.innerHTML='<option value="" disabled selected>—</option>'+items.map(([c,n])=>`<option value="${c}">${esc(n)}</option>`).join('');
+  if(cur)sel.value=cur;
+}
+
+/* ---------------- terms languages: every country's languages, A–Z ---------------- */
+const LANG_CODES='af ak am ar az be bg bm bn bs ca ckb cs cy da de dv el en es et eu fa ff fi fil fj fr ga gl gu ha he hi hr ht hu hy id ig is it ja jv ka kk kl km kn ko ku ky lb lg ln lo lt lv mg mi mk ml mn mr ms mt my ne nl no ny om or pa pl ps pt qu rn ro ru rw sd si sk sl sm sn so sq sr ss st su sv sw ta te tg th ti tk tn to tr ts tt ug uk ur uz ve vi wo xh yo zh zu'.split(' ');
+const RTL=new Set(['ar','ur','fa','he','ps','sd','ug','ckb','dv']);
+const TR_MAP={fil:'tl',ckb:'ckb',zh:'zh-CN'};
+function buildTermLangs(){
+  let en,loc;
+  const mk=(loc)=>{try{return new Intl.DisplayNames([loc],{type:'language'})}catch(_){return null}};
+  const dEn=mk('en');
+  const items=LANG_CODES.map(c=>{
+    let e=c,n=c; try{ e=(dEn&&dEn.of(c))||c; const d=mk(c); n=(d&&d.of(c))||e; }catch(_){}
+    return {c,e,n};
+  }).sort((a,b)=>a.e.localeCompare(b.e,'en'));
+  let html='',cur='';
+  items.forEach(x=>{
+    const L=x.e[0].toUpperCase();
+    if(L!==cur){ if(cur)html+='</optgroup>'; html+=`<optgroup label="${L}">`; cur=L; }
+    html+=`<option value="${x.c}">${esc(x.e)}${x.n!==x.e?' — '+esc(x.n):''}${TERMS[x.c]?' ✓':''}</option>`;
+  });
+  html+='</optgroup>';
+  $('#tlang').innerHTML=html;
+  $('#tlang').value=TERMS[lang]?lang:'en';
+}
+
+/* ---------------- terms text ---------------- */
+const TERMS={
+ur:`<h4>1. شرائطِ استعمال اور اکاؤنٹ</h4><ul><li>عمر ملک کے مقامی قانون کے مطابق ہونا ضروری ہے۔ اس سے کم عمر اکاؤنٹ نہیں بنا سکتا۔</li><li>اصل نام اور درست معلومات دیں۔ ایک شخص، ایک اکاؤنٹ۔ کسی کی شناخت یا تصاویر چرا کر اکاؤنٹ بنانا ممنوع ہے۔</li><li>پاس ورڈ کی حفاظت آپ کی ذمہ داری ہے۔</li><li>آپ کا مواد آپ کی ملکیت ہے؛ آپ گریٹ بک کو اسے آپ کی پرائیویسی سیٹنگز کے مطابق دکھانے اور محفوظ کرنے کی محدود اجازت دیتے ہیں۔</li><li>کوئی صارف دوسرے کا اکاؤنٹ، پوسٹ، پیج یا گروپ نہ دیکھ (پرائیویسی کے بغیر)، نہ بدل، نہ حذف کر سکتا ہے۔</li><li>خلاف ورزی پر مواد ہٹایا، اکاؤنٹ محدود، معطل یا بند کیا جا سکتا ہے؛ آپ اپیل کر سکتے ہیں۔</li></ul>
+<h4>2. ممنوعہ سرگرمیاں</h4><ul><li>تشدد، دہشت گردی، نفرت، امتیاز، دھمکی، ہراسانی، بلیک میل اور دوسروں کی تذلیل۔</li><li>عریاں/فحش مواد، کسی کی رضامندی کے بغیر نجی یا جنسی تصاویر/ویڈیوز، اور جعلی (AI سے بنی) تصاویر۔</li><li>منشیات، اسلحہ، انسانی اسمگلنگ، منی لانڈرنگ، فراڈ اور دیگر غیر قانونی لین دین۔</li><li>جعلی اکاؤنٹ، نقالی، اسپام، وائرس/میلویئر، DDoS اور سسٹم میں رخنہ۔</li><li>آپ جس ملک میں رہتے ہیں اس کے قوانین کا احترام لازم ہے۔ سنگین خلاف ورزی پر آپ کو ہٹایا جا سکتا ہے اور گریٹ بک جائز قانونی تقاضوں پر متعلقہ حکام سے تعاون کر سکتا ہے۔</li></ul>
+<h4>3. بچوں کی حفاظت</h4><ul><li>18 سال سے کم عمر ہر فرد نابالغ ہے۔ بچوں کے جنسی استحصال کا مواد (AI سے بنا ہوا بھی)، گرومنگ، اسمگلنگ اور ہر طرح کی بدسلوکی مکمل ممنوع ہے۔</li><li>ہم ایسا مواد فوراً ہٹاتے، اکاؤنٹ بند کرتے اور متعلقہ حکام کو اطلاع دیتے ہیں۔</li></ul>
+<h4>4. رازداری اور ڈیٹا</h4><ul><li>ہم صرف ضروری معلومات لیتے ہیں اور فروخت نہیں کرتے۔</li><li>رابطوں کا ڈیٹا صرف آپ کی اجازت پر استعمال ہوتا ہے۔</li><li>آپ اپنا ڈیٹا دیکھ، ڈاؤن لوڈ، درست یا اکاؤنٹ سمیت حذف کر سکتے ہیں۔ ملکی قوانین (GDPR وغیرہ) کے اضافی حقوق بھی حاصل ہیں۔</li><li>کسی کی ذاتی معلومات (پتہ، فون، صحت، شناختی دستاویزات، چہرے/بایومیٹرک ڈیٹا) اس کی اجازت کے بغیر شیئر کرنا یا جمع کر کے پروفائل بنانا ممنوع ہے۔</li></ul>
+<h4>5. مواد، رپورٹ اور اپیل</h4><ul><li>مواد کی ذمہ داری ناشر کی ہے۔ ہر پوسٹ پر رپورٹ کا بٹن ہے۔</li><li>کارروائی کی وجہ بتائی جاتی ہے اور اپیل کا موقع دیا جاتا ہے۔</li><li>کاپی رائٹ کی خلاف ورزی کی شکایت کی جا سکتی ہے۔ دوسری ویب سائٹس کے لنکس آپ کے اپنے خطرے پر ہیں۔</li></ul>
+<h4>6. قانون اور ذمہ داری</h4><ul><li>آپ کے ملک کا لازمی قانون ان شرائط سے ٹکرائے تو وہی قانون لاگو ہوگا۔</li><li>قانون کے دائرے میں گریٹ بک سروس میں خلل یا تیسرے فریق کی حرکت سے ہونے والے نقصان کا ذمہ دار نہیں۔</li><li>اہم تبدیلی سے پہلے آپ کو اطلاع دی جائے گی۔</li></ul>`,
+en:`<h4>1. Terms of Service & Account</h4><ul><li>You must meet the minimum age set by the local law of your country. Anyone younger may not create an account.</li><li>Use your real name and accurate information. One person, one account. Creating an account with someone else's identity or photos is prohibited.</li><li>You are responsible for keeping your password safe.</li><li>You own your content; you give GreatBook a limited licence to display and store it according to your privacy settings.</li><li>No user can view (beyond privacy settings), edit or delete another user's account, posts, pages or groups.</li><li>For violations we may remove content and restrict, suspend or close accounts; you may appeal.</li></ul>
+<h4>2. Prohibited activity</h4><ul><li>Violence, terrorism, hate, discrimination, threats, harassment, blackmail and humiliating others.</li><li>Nudity/pornography, non-consensual private or intimate images or videos, and AI-generated fakes of real people.</li><li>Drugs, weapons, human trafficking, money laundering, fraud and other illegal dealings.</li><li>Fake accounts, impersonation, spam, malware, DDoS and attempts to break our systems.</li><li>You must respect the laws of the country where you live. For serious violations you may be removed, and GreatBook may cooperate with authorities on valid legal requests.</li></ul>
+<h4>3. Child safety</h4><ul><li>Anyone under 18 is a minor. Child sexual exploitation material (including AI-generated), grooming, trafficking and any abuse are strictly prohibited.</li><li>We remove such content immediately, close accounts and report to the relevant authorities.</li></ul>
+<h4>4. Privacy & data</h4><ul><li>We collect only what is necessary and do not sell your data.</li><li>Contacts are used only with your permission.</li><li>You may view, download, correct or delete your data and account. Extra rights under local laws (GDPR etc.) also apply.</li><li>Sharing or compiling someone's personal information (address, phone, health, ID documents, face/biometric data) without consent is prohibited.</li></ul>
+<h4>5. Content, reporting & appeals</h4><ul><li>The publisher is responsible for content. Every post has a report button.</li><li>We state the reason for any action and allow appeals.</li><li>Copyright complaints can be filed. Links to other websites are at your own risk.</li></ul>
+<h4>6. Law & liability</h4><ul><li>If a mandatory law of your country conflicts with these terms, that law applies.</li><li>To the extent permitted by law, GreatBook is not liable for service interruptions or third-party actions.</li><li>We will notify you before material changes.</li></ul>`,
+ar:`<h4>1. شروط الخدمة والحساب</h4><ul><li>يجب أن تستوفي الحد الأدنى للسن وفق قانون بلدك. لا يجوز لمن هو أصغر إنشاء حساب.</li><li>استخدم اسمك الحقيقي ومعلومات صحيحة. شخص واحد، حساب واحد. يُمنع إنشاء حساب بهوية أو صور شخص آخر.</li><li>أنت مسؤول عن حماية كلمة مرورك.</li><li>محتواك ملك لك؛ وتمنح GreatBook ترخيصاً محدوداً لعرضه وتخزينه وفق إعدادات الخصوصية لديك.</li><li>لا يحق لأي مستخدم عرض (خارج إعدادات الخصوصية) أو تعديل أو حذف حساب مستخدم آخر أو منشوراته أو صفحاته أو مجموعاته.</li><li>عند المخالفة قد نزيل المحتوى ونقيّد الحساب أو نعلّقه أو نغلقه؛ ويحق لك الاستئناف.</li></ul>
+<h4>2. الأنشطة المحظورة</h4><ul><li>العنف والإرهاب والكراهية والتمييز والتهديد والمضايقة والابتزاز وإهانة الآخرين.</li><li>العري والمواد الإباحية، والصور أو المقاطع الخاصة دون موافقة، والمحتوى المزيّف بالذكاء الاصطناعي لأشخاص حقيقيين.</li><li>المخدرات والأسلحة والاتجار بالبشر وغسل الأموال والاحتيال وسائر التعاملات غير القانونية.</li><li>الحسابات المزيفة وانتحال الشخصية والرسائل المزعجة والبرمجيات الخبيثة وهجمات DDoS ومحاولات اختراق أنظمتنا.</li><li>يجب احترام قوانين البلد الذي تقيم فيه. وفي المخالفات الجسيمة قد تتم إزالتك، وقد تتعاون GreatBook مع السلطات بناءً على طلبات قانونية صحيحة.</li></ul>
+<h4>3. سلامة الأطفال</h4><ul><li>كل من هو دون 18 عاماً قاصر. يُحظر تماماً محتوى الاستغلال الجنسي للأطفال (بما فيه المولَّد بالذكاء الاصطناعي) والاستدراج والاتجار وأي إساءة.</li><li>نزيل هذا المحتوى فوراً ونغلق الحسابات ونبلّغ الجهات المختصة.</li></ul>
+<h4>4. الخصوصية والبيانات</h4><ul><li>نجمع ما هو ضروري فقط ولا نبيع بياناتك.</li><li>تُستخدم جهات الاتصال بإذنك فقط.</li><li>يمكنك عرض بياناتك وتنزيلها وتصحيحها أو حذفها مع حسابك. وتسري كذلك الحقوق الإضافية بموجب القوانين المحلية (GDPR وغيره).</li><li>يُحظر نشر أو جمع المعلومات الشخصية لأي شخص (العنوان، الهاتف، الصحة، وثائق الهوية، بيانات الوجه/القياسات الحيوية) دون موافقته.</li></ul>
+<h4>5. المحتوى والإبلاغ والاستئناف</h4><ul><li>الناشر مسؤول عن محتواه. في كل منشور زر للإبلاغ.</li><li>نذكر سبب أي إجراء ونتيح الاستئناف.</li><li>يمكن تقديم شكاوى حقوق النشر. الروابط إلى مواقع أخرى على مسؤوليتك.</li></ul>
+<h4>6. القانون والمسؤولية</h4><ul><li>إذا تعارض قانون إلزامي في بلدك مع هذه الشروط فيسري ذلك القانون.</li><li>بالقدر الذي يسمح به القانون، لا تتحمل GreatBook مسؤولية انقطاع الخدمة أو تصرفات الأطراف الثالثة.</li><li>سنُخطرك قبل أي تغييرات جوهرية.</li></ul>`
+};
+function renderTerms(){
+  const c=$('#tlang').value||'en', has=!!TERMS[c];
+  $('#termsBox').innerHTML=(has?'':`<p class="note">${esc(t('noNative'))}</p>`)+(TERMS[c]||TERMS.en);
+  $('#termsBox').dir=RTL.has(c)?'rtl':'ltr'; $('#termsBox').lang=has?c:'en';
+  $('#trBtn').classList.toggle('hide',has);
+}
+$('#tlang').onchange=renderTerms;
+$('#trBtn').onclick=()=>{
+  const c=$('#tlang').value, txt=TERMS.en.replace(/<\/(h4|li)>/g,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').slice(0,4500);
+  window.open('https://translate.google.com/?sl=en&tl='+encodeURIComponent(TR_MAP[c]||c)+'&op=translate&text='+encodeURIComponent(txt),'_blank','noopener');
+};
+buildTermLangs();
+
+/* ---------------- auth UI ---------------- */
+function showAuth(mode){
+  $('#auth').classList.remove('hide'); $('#app').classList.add('hide');
+  $('#vLogin').classList.toggle('hide',mode!=='login'); $('#vSign').classList.toggle('hide',mode!=='signup');
+  if(mode==='signup') gotoStep('s1');
+}
+const STEPS=['s1','s2','s3','s4','sVerify'];
+function gotoStep(id){
+  STEPS.forEach(s=>$('#'+s).classList.toggle('hide',s!==id));
+  const n=STEPS.indexOf(id); $$('.steps i').forEach((e,i)=>e.classList.toggle('on',i<=n));
+  if(id==='sVerify'){ $('#vEmail').value=PENDING; $('#otp').value=''; $('#eV').textContent=''; setTimeout(()=>$('#otp').focus(),50); }
+}
+$('#toSignup').onclick=()=>showAuth('signup'); $('#toLogin').onclick=()=>showAuth('login');
+$('#toVerify').onclick=()=>{PENDING=$('#lEmail').value.trim();showAuth('signup');gotoStep('sVerify');$('#resend').disabled=false;$('#resend').textContent=t('resend');};
+function errMsg(e){const m=(e&&e.message)||'';
+  if((e&&e.status===429)||/rate limit|too many|security purposes/i.test(m))return t('rateLimit');
+  if(/already|registered/i.test(m))return t('alreadyReg');
+  return t('errGeneric')+' ('+m+')';}
+$$('.back').forEach(b=>b.onclick=()=>gotoStep(b.dataset.to));
+$('#lang').onchange=e=>applyLang(e.target.value);
+$$('input[name=ct]').forEach(r=>r.onchange=()=>{$('#oAllow').classList.toggle('on',r.value==='1'&&r.checked);$('#oDeny').classList.toggle('on',r.value==='0'&&r.checked)});
+$('#agree').onchange=e=>$('#signBtn').disabled=!e.target.checked;
+
+$('#s1').onsubmit=e=>{e.preventDefault(); if(!$('#fn').value.trim()||!$('#ln').value.trim())return; gotoStep('s2');};
+$('#s2').onsubmit=async e=>{
+  e.preventDefault(); $('#e2').textContent='';
+  const bd=new Date($('#bd').value); if(isNaN(bd)||bd>new Date()){$('#e2').textContent=t('errAge');return;}
+  let need=13;
+  try{
+    const code=$('#country').value;
+    const {data}=await sb.from('country_rules').select('country_code,min_age').in('country_code',[code,'XX']);
+    const row=(data||[]).find(r=>r.country_code===code)||(data||[]).find(r=>r.country_code==='XX'); if(row)need=row.min_age;
+  }catch(_){}
+  const now=new Date(); let age=now.getFullYear()-bd.getFullYear();
+  if(now.getMonth()<bd.getMonth()||(now.getMonth()===bd.getMonth()&&now.getDate()<bd.getDate()))age--;
+  if(age<need){$('#e2').textContent=t('errUnder',{n:need});return;}
+  gotoStep('s3');
+};
+$('#s3').onsubmit=e=>{e.preventDefault();gotoStep('s4');renderTerms();};
+$('#s4').onsubmit=async e=>{
+  e.preventDefault(); $('#e4').textContent='';
+  if(!$('#agree').checked){$('#e4').textContent=t('errTerms');return;}
+  $('#signBtn').disabled=true;
+  const email=$('#em').value.trim();
+  const {data,error}=await sb.auth.signUp({email,password:$('#pw').value,options:{data:{
+    first_name:$('#fn').value.trim(),last_name:$('#ln').value.trim(),birthday:$('#bd').value,
+    gender:(document.querySelector('input[name=g]:checked')||{}).value||'',country:$('#country').value,language:lang,
+    contacts_allowed:document.querySelector('input[name=ct]:checked').value==='1',accepted_terms:'true'}}});
+  $('#signBtn').disabled=false;
+  if(error){ $('#e4').textContent=errMsg(error); return; }
+  if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0){ $('#e4').textContent=t('alreadyReg'); return; }
+  if(data.session){ await boot(); return; }
+  PENDING=email; startCooldown(); gotoStep('sVerify');
+};
+
+/* ----- email code verification (paste here) ----- */
+$('#otp').addEventListener('input',e=>{ e.target.value=e.target.value.replace(/[^0-9A-Za-z]/g,''); });
+$('#otp').addEventListener('paste',e=>{
+  e.preventDefault();
+  const txt=(e.clipboardData||window.clipboardData).getData('text').replace(/[^0-9A-Za-z]/g,'');
+  e.target.value=txt.slice(0,12);
+});
+$('#sVerify').onsubmit=async e=>{
+  e.preventDefault(); $('#eV').textContent='';
+  const token=$('#otp').value.trim(); if(!token)return;
+  PENDING=$('#vEmail').value.trim();
+  $('#vBtn').disabled=true;
+  const {data,error}=await sb.auth.verifyOtp({email:PENDING,token,type:'signup'});
+  $('#vBtn').disabled=false;
+  if(error||!data||!data.session){ $('#eV').textContent=t('badCode'); return; }
+  await boot();
+};
+let cdT=null;
+function startCooldown(){
+  let n=60; const b=$('#resend'); b.disabled=true; clearInterval(cdT);
+  const tick=()=>{ if(n<=0){clearInterval(cdT);b.disabled=false;b.textContent=t('resend');return;} b.textContent=t('wait',{n}); n--; };
+  tick(); cdT=setInterval(tick,1000);
+}
+$('#resend').onclick=async()=>{
+  $('#eV').textContent='';
+  PENDING=$('#vEmail').value.trim(); if(!PENDING)return;
+  const {error}=await sb.auth.resend({type:'signup',email:PENDING});
+  if(error){ $('#eV').textContent=errMsg(error); return; }
+  toast(t('resent')); startCooldown();
+};
+$('#vBack').onclick=()=>showAuth('login');
+
+$('#vLogin').onsubmit=async e=>{
+  e.preventDefault(); $('#lErr').textContent='';
+  const email=$('#lEmail').value.trim();
+  const {error}=await sb.auth.signInWithPassword({email,password:$('#lPass').value});
+  if(error){
+    if(/confirm/i.test(error.message)){
+      PENDING=email; await sb.auth.resend({type:'signup',email}); showAuth('signup'); gotoStep('sVerify'); startCooldown(); return;
+    }
+    $('#lErr').textContent=/invalid/i.test(error.message)?t('invalid'):error.message; return;
+  }
+  await boot();
+};
+$('#logout').onclick=async()=>{await sb.auth.signOut();ME=null;stopPoll();location.hash='';showAuth('login');};
+
+/* ---------------- helpers ---------------- */
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600);}
+const ini=p=>((p?.first_name||'?')[0]||'?').toUpperCase();
+const fullName=p=>`${p?.first_name||''} ${p?.last_name||''}`.trim();
+const when=s=>new Date(s).toLocaleString(lang==='en'?undefined:lang,{dateStyle:'medium',timeStyle:'short'});
+const VIS={public:'🌍',fof:'👥',friends:'👫',only_me:'🔒'};
+const av=(p,cls='')=>`<span class="av ${cls}">${esc(ini(p))}</span>`;
+async function friendIds(){
+  const {data}=await sb.from('friendships').select('requester,addressee').eq('status','accepted').or(`requester.eq.${ME.id},addressee.eq.${ME.id}`);
+  return (data||[]).map(r=>r.requester===ME.id?r.addressee:r.requester);
+}
+async function profilesByIds(ids){
+  if(!ids.length)return [];
+  const {data}=await sb.from('profiles').select('id,first_name,last_name').in('id',ids); return data||[];
+}
+async function upload(file,folder){
+  const safe=file.name.replace(/[^\w.\-]/g,'_');
+  const path=`${ME.id}/${folder}/${Date.now()}_${safe}`;
+  const {error}=await sb.storage.from('media').upload(path,file,{contentType:file.type,upsert:false});
+  if(error)throw error;
+  return sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+}
+
+/* ---------------- boot + router ---------------- */
+async function boot(){
+  const {data:{user}}=await sb.auth.getUser(); if(!user){showAuth('login');return;}
+  ME=user;
+  const {data:p}=await sb.from('profiles').select('*').eq('id',ME.id).single(); PROFILE=p;
+  if(p?.language&&I[p.language]&&!localStorage.getItem('gb_lang_set')) applyLang(p.language);
+  $('#auth').classList.add('hide'); $('#app').classList.remove('hide');
+  $('#meNm').textContent=fullName(p); $('#meAv').textContent=ini(p); $('#who').textContent=fullName(p);
+  loadRequests('#reqs'); loadPymk('#pymk');
+  if(!location.hash||location.hash==='#')location.hash='#/home'; else route();
+}
+window.addEventListener('hashchange',()=>{ if(ME)route(); });
+$('#logo').onclick=()=>{location.hash='#/home'};
+
+let POLL=null, OBS=null;
+function stopPoll(){ if(POLL){clearInterval(POLL);POLL=null;} if(OBS){OBS.disconnect();OBS=null;} }
+function route(){
+  stopPoll(); closeViewer();
+  const [,page='home',arg]=location.hash.replace('#','').split('/');
+  const nav=page==='messages'||page==='groups'||page==='reels'||page==='stories'||page==='friends'||page==='profile'?page:'home';
+  $$('#nav a,#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.page===nav&&!(a.dataset.page==='profile'&&arg&&arg!==ME.id&&false)));
+  $('#layout').classList.toggle('wide',nav!=='home');
+  const box=$('#page'); box.scrollTop=0; window.scrollTo(0,0);
+  const fn={home:pageHome,profile:pageProfile,friends:pageFriends,groups:arg?pageGroup:pageGroups,messages:pageMessages,reels:pageReels,stories:pageStories}[nav]||pageHome;
+  fn(arg).catch(e=>{console.error(e);box.innerHTML=`<div class="card err">${esc(e.message||e)}</div>`;});
+}
+
+/* ---------------- HOME / posts ---------------- */
+async function pageHome(){
+  $('#page').innerHTML=`<div class="card strip" id="strip"></div>
+  <div class="card comp"><textarea id="pBody" placeholder="${esc(t('whatsOn'))}"></textarea>
+   <div class="bar"><select id="pVis"><option value="public">${t('vPublic')}</option><option value="fof">${t('vFof')}</option><option value="friends" selected>${t('vFriends')}</option><option value="only_me">${t('vMe')}</option></select>
+   <button class="gold" id="pBtn">${esc(t('post'))}</button></div></div><div id="feed"></div>`;
+  $('#pBtn').onclick=async()=>{
+    const body=$('#pBody').value.trim(); if(!body)return;
+    $('#pBtn').disabled=true;
+    const {error}=await sb.from('posts').insert({author_id:ME.id,body,visibility:$('#pVis').value});
+    $('#pBtn').disabled=false;
+    if(error){toast(error.message);return;} $('#pBody').value=''; loadFeed('#feed');
+  };
+  loadStrip(); loadFeed('#feed');
+}
+async function loadFeed(sel,authorId){
+  let q=sb.from('posts').select('id,body,visibility,created_at,author_id,profiles(first_name,last_name),likes(user_id),comments(count)').order('created_at',{ascending:false}).limit(40);
+  if(authorId)q=q.eq('author_id',authorId);
+  const {data,error}=await q;
+  const box=$(sel); if(!box)return;
+  if(error){box.innerHTML=`<div class="card err">${esc(error.message)}</div>`;return;}
+  if(!data.length){box.innerHTML=`<div class="card empty">${esc(t('noPosts'))}</div>`;return;}
+  box.innerHTML=data.map(p=>{
+    const liked=p.likes.some(l=>l.user_id===ME.id), cc=p.comments?.[0]?.count||0, mine=p.author_id===ME.id;
+    return `<div class="card post" data-id="${p.id}" style="margin-bottom:12px">
+      <div class="head"><a href="#/profile/${p.author_id}" style="text-decoration:none">${av(p.profiles)}</a><div class="grow"><div style="font-weight:700">${esc(fullName(p.profiles))}</div><div class="vis">${VIS[p.visibility]||''} · ${esc(when(p.created_at))}</div></div>
+      <button class="btn-gray ${mine?'dl':'rp'}">${esc(mine?t('del'):t('report'))}</button></div>
+      <div class="body">${esc(p.body)}</div>
+      <div class="vis">${p.likes.length?'👍 '+p.likes.length:''} ${cc?' · 💬 '+cc:''}</div>
+      <div class="acts"><button class="lk ${liked?'liked':''}">👍 ${esc(t('like'))}</button><button class="cmb">💬 ${esc(t('comment'))}</button></div>
+      <div class="cmbox hide"></div></div>`;}).join('');
+  $$(sel+' .post').forEach(el=>{
+    const id=+el.dataset.id;
+    el.querySelector('.lk').onclick=async()=>{
+      const on=el.querySelector('.lk').classList.contains('liked');
+      if(on) await sb.from('likes').delete().eq('post_id',id).eq('user_id',ME.id);
+      else await sb.from('likes').insert({post_id:id,user_id:ME.id});
+      loadFeed(sel,authorId);
+    };
+    el.querySelector('.cmb').onclick=()=>toggleComments(el,id);
+    const dl=el.querySelector('.dl'); if(dl)dl.onclick=async()=>{ if(!confirm(t('confirmDel')))return; const {error}=await sb.from('posts').delete().eq('id',id); if(error)toast(error.message); else loadFeed(sel,authorId); };
+    const rp=el.querySelector('.rp'); if(rp)rp.onclick=async()=>{ const why=prompt(t('reportWhy')); if(!why)return; const {error}=await sb.from('reports').insert({reporter_id:ME.id,post_id:id,reason:why}); toast(error?error.message:t('reported')); };
+  });
+}
+async function toggleComments(el,id){
+  const b=el.querySelector('.cmbox'); if(!b.classList.contains('hide')){b.classList.add('hide');return;}
+  b.classList.remove('hide');
+  const {data}=await sb.from('comments').select('id,body,author_id,profiles(first_name,last_name)').eq('post_id',id).order('created_at');
+  b.innerHTML=(data||[]).map(c=>`<div class="cm"><b>${esc(fullName(c.profiles))}</b>${esc(c.body)}</div>`).join('')+
+   `<form class="cmf"><input type="text" placeholder="${esc(t('writeC'))}" required><button class="btn-teal">${esc(t('post'))}</button></form>`;
+  b.querySelector('form').onsubmit=async e=>{e.preventDefault();const v=e.target.querySelector('input').value.trim();if(!v)return;
+    const {error}=await sb.from('comments').insert({post_id:id,author_id:ME.id,body:v}); if(error)toast(error.message); else {b.classList.add('hide');toggleComments(el,id);} };
+}
+
+/* ---------------- friends ---------------- */
+async function loadRequests(sel){
+  const box=$(sel); if(!box)return;
+  const {data}=await sb.from('friendships').select('id,requester,requester_profile:profiles!friendships_requester_fkey(first_name,last_name)').eq('addressee',ME.id).eq('status','pending');
+  if(!data||!data.length){box.innerHTML=`<small style="color:var(--mut)">${esc(t('noReq'))}</small>`;return;}
+  box.innerHTML=data.map(r=>`<div class="pr" data-id="${r.id}">${av(r.requester_profile)}<div class="grow"><div class="nm">${esc(fullName(r.requester_profile))}</div>
+    <div class="sbtn"><button class="btn-teal ac">${esc(t('accept'))}</button><button class="btn-gray dc">${esc(t('decline'))}</button></div></div></div>`).join('');
+  $$(sel+' .pr').forEach(el=>{const id=+el.dataset.id;
+    el.querySelector('.ac').onclick=async()=>{await sb.from('friendships').update({status:'accepted'}).eq('id',id);reloadSocial();};
+    el.querySelector('.dc').onclick=async()=>{await sb.from('friendships').delete().eq('id',id);reloadSocial();};});
+}
+async function loadPymk(sel){
+  const box=$(sel); if(!box)return;
+  const {data}=await sb.rpc('people_you_may_know',{max_rows:8});
+  if(!data||!data.length){box.innerHTML=`<small style="color:var(--mut)">${esc(t('noPeople'))}</small>`;return;}
+  box.innerHTML=data.map(p=>`<div class="pr" data-id="${p.id}"><a href="#/profile/${p.id}" style="text-decoration:none">${av(p)}</a><div class="grow"><div class="nm">${esc(fullName(p))}</div>
+    ${p.mutual_count>0?`<div class="ms">${p.mutual_count} ${esc(t('mutual'))}</div>`:''}
+    <button class="btn-teal add" style="margin-top:6px">${esc(t('addF'))}</button></div></div>`).join('');
+  $$(sel+' .pr').forEach(el=>{el.querySelector('.add').onclick=async ev=>{
+    const {error}=await sb.from('friendships').insert({requester:ME.id,addressee:el.dataset.id,status:'pending'});
+    if(error){toast(error.message);return;} ev.target.textContent=t('sent'); ev.target.disabled=true;};});
+}
+function reloadSocial(){
+  loadRequests('#reqs'); loadPymk('#pymk');
+  if($('#fReqs'))loadRequests('#fReqs'); if($('#fPymk'))loadPymk('#fPymk'); if($('#fList'))loadFriendList();
+  if($('#feed'))loadFeed('#feed');
+}
+async function loadFriendList(){
+  const box=$('#fList'); if(!box)return;
+  const ps=await profilesByIds(await friendIds());
+  if(!ps.length){box.innerHTML=`<div class="empty">${esc(t('noFriends'))}</div>`;return;}
+  box.innerHTML=ps.map(p=>`<div class="card"><div class="pr" data-id="${p.id}"><a href="#/profile/${p.id}" style="text-decoration:none">${av(p)}</a><div class="grow"><div class="nm">${esc(fullName(p))}</div>
+   <div class="sbtn"><a class="btn-teal" style="text-decoration:none" href="#/messages/${p.id}">${esc(t('msgBtn'))}</a><button class="btn-gray uf">${esc(t('unfriend'))}</button></div></div></div></div>`).join('');
+  $$('#fList .pr').forEach(el=>el.querySelector('.uf').onclick=async()=>{
+    const x=el.dataset.id;
+    await sb.from('friendships').delete().or(`and(requester.eq.${ME.id},addressee.eq.${x}),and(requester.eq.${x},addressee.eq.${ME.id})`);
+    reloadSocial();
+  });
+}
+async function pageFriends(){
+  $('#page').innerHTML=`<div class="card"><input type="text" id="fq" placeholder="${esc(t('search'))}"><div id="fRes"></div></div>
+   <div class="card"><h3>${esc(t('requests'))}</h3><div id="fReqs"></div></div>
+   <div class="card"><h3>${esc(t('pymk'))}</h3><div id="fPymk"></div></div>
+   <div class="pgt">${esc(t('myFriends'))}</div><div id="fList" class="grid2"></div>`;
+  loadRequests('#fReqs'); loadPymk('#fPymk'); loadFriendList();
+  let tm=null;
+  $('#fq').oninput=e=>{ clearTimeout(tm); tm=setTimeout(async()=>{
+    const q=e.target.value.trim().replace(/[,()%*]/g,''); const r=$('#fRes');
+    if(q.length<2){r.innerHTML='';return;}
+    const {data}=await sb.from('profiles').select('id,first_name,last_name').or(`first_name.ilike.%${q}%,last_name.ilike.%${q}%`).neq('id',ME.id).limit(10);
+    if(!data||!data.length){r.innerHTML=`<div class="empty">${esc(t('noResults'))}</div>`;return;}
+    r.innerHTML=data.map(p=>`<div class="pr" data-id="${p.id}"><a href="#/profile/${p.id}" style="text-decoration:none">${av(p)}</a><div class="grow nm">${esc(fullName(p))}</div><button class="btn-teal add">${esc(t('addF'))}</button></div>`).join('');
+    $$('#fRes .pr').forEach(el=>el.querySelector('.add').onclick=async ev=>{
+      const {error}=await sb.from('friendships').insert({requester:ME.id,addressee:el.dataset.id,status:'pending'});
+      if(error){toast(error.message);return;} ev.target.textContent=t('sent'); ev.target.disabled=true;});
+  },300); };
+}
+
+/* ---------------- profile ---------------- */
+async function pageProfile(id){
+  id=id||ME.id; const mine=id===ME.id;
+  const {data:p}=await sb.from('profiles').select('*').eq('id',id).single();
+  if(!p){$('#page').innerHTML=`<div class="card empty">—</div>`;return;}
+  $('#page').innerHTML=`<div class="card" style="text-align:center">${av(p,'big')}<div class="pgt" style="margin-top:8px">${esc(fullName(p))}</div>
+   ${mine?`<textarea id="bio" rows="3" placeholder="${esc(t('bioPh'))}" style="margin-top:8px">${esc(p.bio||'')}</textarea><div class="sbtn" style="justify-content:center"><button class="btn-teal" id="bioSave">${esc(t('save'))}</button></div>`
+        :`<p style="color:var(--mut)">${esc(p.bio||'')}</p><div class="sbtn" style="justify-content:center"><button class="btn-teal" id="addBtn">${esc(t('addF'))}</button><a class="btn-gray" style="text-decoration:none" href="#/messages/${id}">${esc(t('msgBtn'))}</a></div>`}
+   </div><div id="feed"></div>`;
+  if(mine)$('#bioSave').onclick=async()=>{const {error}=await sb.from('profiles').update({bio:$('#bio').value.trim()}).eq('id',ME.id);toast(error?error.message:t('saved'));};
+  else $('#addBtn').onclick=async ev=>{const {error}=await sb.from('friendships').insert({requester:ME.id,addressee:id,status:'pending'});if(error){toast(error.message);return;}ev.target.textContent=t('sent');ev.target.disabled=true;};
+  loadFeed('#feed',id);
+}
+
+/* ---------------- groups ---------------- */
+async function pageGroups(){
+  $('#page').innerHTML=`<div class="card"><h3>${esc(t('createGroup'))}</h3>
+    <form id="gForm"><div class="fld"><input type="text" id="gn" placeholder="${esc(t('gName'))}" required></div>
+    <div class="fld"><textarea id="gd" rows="2" placeholder="${esc(t('gDesc'))}"></textarea></div>
+    <div class="fld"><select id="gp"><option value="public">${t('gPublic')}</option><option value="private">${t('gPrivate')}</option></select></div>
+    <button class="gold">${esc(t('createGroup'))}</button></form></div>
+    <div class="pgt">${esc(t('myGroups'))}</div><div id="gMine" class="grid2"></div>
+    <div class="pgt">${esc(t('discover'))}</div><div id="gAll" class="grid2"></div>`;
+  $('#gForm').onsubmit=async e=>{
+    e.preventDefault();
+    const {data,error}=await sb.from('groups').insert({name:$('#gn').value.trim(),description:$('#gd').value.trim(),privacy:$('#gp').value,owner_id:ME.id}).select().single();
+    if(error){toast(error.message);return;}
+    await sb.from('group_members').insert({group_id:data.id,user_id:ME.id,role:'admin'});
+    location.hash='#/groups/'+data.id;
+  };
+  const {data:all}=await sb.from('groups').select('id,name,description,privacy,group_members(count)').order('created_at',{ascending:false}).limit(60);
+  const {data:mm}=await sb.from('group_members').select('group_id').eq('user_id',ME.id);
+  const mine=new Set((mm||[]).map(x=>x.group_id));
+  const card=g=>`<div class="card"><b>${g.privacy==='private'?'🔒 ':'🌍 '}${esc(g.name)}</b><div class="vis">${g.group_members?.[0]?.count||0} ${esc(t('members'))}</div><p style="font-size:14px">${esc(g.description||'')}</p>
+    <a class="btn-teal" style="text-decoration:none;display:inline-block" href="#/groups/${g.id}">${esc(t('open'))}</a></div>`;
+  const a=(all||[]);
+  $('#gMine').innerHTML=a.filter(g=>mine.has(g.id)).map(card).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`;
+  $('#gAll').innerHTML=a.filter(g=>!mine.has(g.id)).map(card).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`;
+}
+async function pageGroup(id){
+  id=+id;
+  const {data:g}=await sb.from('groups').select('*').eq('id',id).single();
+  if(!g){$('#page').innerHTML=`<div class="card empty">—</div>`;return;}
+  const {data:mem}=await sb.from('group_members').select('user_id').eq('group_id',id);
+  const isM=(mem||[]).some(m=>m.user_id===ME.id);
+  $('#page').innerHTML=`<div class="card"><div class="pgt">${g.privacy==='private'?'🔒 ':'🌍 '}${esc(g.name)}</div>
+   <div class="vis">${(mem||[]).length} ${esc(t('members'))}</div><p>${esc(g.description||'')}</p>
+   <div class="sbtn"><button class="${isM?'btn-gray':'btn-teal'}" id="gj">${esc(isM?t('leave'):t('join'))}</button><a class="btn-gray" style="text-decoration:none" href="#/groups">←</a></div></div>
+   ${isM?`<div class="card comp"><textarea id="gpb" placeholder="${esc(t('writeGroup'))}"></textarea><div class="bar"><span></span><button class="gold" id="gpBtn">${esc(t('post'))}</button></div></div>`:`<div class="card empty">${esc(t('joinFirst'))}</div>`}
+   <div id="gPosts"></div>`;
+  $('#gj').onclick=async()=>{
+    if(isM)await sb.from('group_members').delete().eq('group_id',id).eq('user_id',ME.id);
+    else await sb.from('group_members').insert({group_id:id,user_id:ME.id,role:'member'});
+    route();
+  };
+  if(isM)$('#gpBtn').onclick=async()=>{
+    const body=$('#gpb').value.trim(); if(!body)return;
+    const {error}=await sb.from('group_posts').insert({group_id:id,author_id:ME.id,body});
+    if(error){toast(error.message);return;} route();
+  };
+  const {data:ps}=await sb.from('group_posts').select('id,body,created_at,author_id,profiles(first_name,last_name)').eq('group_id',id).order('created_at',{ascending:false}).limit(40);
+  $('#gPosts').innerHTML=(ps||[]).map(p=>`<div class="card post" style="margin-bottom:12px"><div class="head">${av(p.profiles)}<div class="grow"><div style="font-weight:700">${esc(fullName(p.profiles))}</div><div class="vis">${esc(when(p.created_at))}</div></div>
+    ${p.author_id===ME.id?`<button class="btn-gray dl" data-id="${p.id}">${esc(t('del'))}</button>`:''}</div><div class="body">${esc(p.body)}</div></div>`).join('')||`<div class="card empty">${esc(t('noPosts'))}</div>`;
+  $$('#gPosts .dl').forEach(b=>b.onclick=async()=>{await sb.from('group_posts').delete().eq('id',b.dataset.id);route();});
+}
+
+/* ---------------- messenger ---------------- */
+async function pageMessages(peer){
+  const ps=await profilesByIds(await friendIds());
+  $('#page').innerHTML=`<div class="card chat ${peer?'open':''}">
+    <div class="list"><div style="font-weight:800;margin:4px 8px 8px">${esc(t('chats'))}</div>
+     ${ps.map(p=>`<a href="#/messages/${p.id}" class="${p.id===peer?'on':''}">${av(p)}<span>${esc(fullName(p))}</span></a>`).join('')||`<div class="empty">${esc(t('noFriends'))}</div>`}</div>
+    <div class="pane">${peer?`<div class="ph"><a class="back btn-gray" style="text-decoration:none" href="#/messages">←</a><span id="cn"></span></div>
+      <div class="msgs" id="msgs"></div>
+      <form id="mf"><input type="text" id="mi" placeholder="${esc(t('typeMsg'))}" autocomplete="off" required><button class="btn-teal">${esc(t('send'))}</button></form>`
+      :`<div class="empty" style="margin:auto">${esc(t('pickChat'))}</div>`}</div></div>`;
+  if(!peer)return;
+  const pp=ps.find(p=>p.id===peer)||(await profilesByIds([peer]))[0]; $('#cn').textContent=fullName(pp);
+  let last=-1;
+  const load=async()=>{
+    const {data}=await sb.from('messages').select('id,sender,body,created_at')
+      .or(`and(sender.eq.${ME.id},receiver.eq.${peer}),and(sender.eq.${peer},receiver.eq.${ME.id})`).order('created_at').limit(300);
+    const box=$('#msgs'); if(!box||!data)return;
+    const sig=data.length?data[data.length-1].id:0; if(sig===last)return; last=sig;
+    box.innerHTML=data.map(m=>`<div class="bub ${m.sender===ME.id?'me':'th'}">${esc(m.body)}<small>${esc(when(m.created_at))}</small></div>`).join('');
+    box.scrollTop=box.scrollHeight;
+  };
+  await load();
+  $('#mf').onsubmit=async e=>{
+    e.preventDefault(); const v=$('#mi').value.trim(); if(!v)return; $('#mi').value='';
+    const {error}=await sb.from('messages').insert({sender:ME.id,receiver:peer,body:v});
+    if(error)toast(error.message); else {last=-1;load();}
+  };
+  POLL=setInterval(load,3000);
+}
+
+/* ---------------- stories ---------------- */
+const BG=['linear-gradient(160deg,#0b5d66,#3aa7b0)','linear-gradient(160deg,#a87a12,#f3d36b)','linear-gradient(160deg,#7b1fa2,#e040fb)','linear-gradient(160deg,#c62828,#ff8a65)','linear-gradient(160deg,#1a237e,#5c6bc0)','linear-gradient(160deg,#212121,#616161)'];
+async function fetchStories(){
+  const since=new Date(Date.now()-864e5).toISOString();
+  const {data}=await sb.from('stories').select('id,author_id,body,bg,media_url,created_at,profiles(first_name,last_name)').gte('created_at',since).order('created_at');
+  const g={}; (data||[]).forEach(s=>{(g[s.author_id]=g[s.author_id]||{author:s.profiles,id:s.author_id,items:[]}).items.push(s);});
+  return Object.values(g);
+}
+const stStyle=s=>s.media_url?`background-image:url('${encodeURI(s.media_url)}')`:`background:${s.bg||BG[0]}`;
+let STG=[];
+async function loadStrip(){
+  STG=await fetchStories(); const box=$('#strip'); if(!box)return;
+  box.innerHTML=`<div class="stc" style="background:var(--tealbg);color:var(--teal);justify-content:center;align-items:center;text-align:center" onclick="location.hash='#/stories'">＋ ${esc(t('newStory'))}</div>`+
+   STG.map((g,i)=>`<div class="stc" data-i="${i}" style="${stStyle(g.items[0])}">${av(g.author)}<span>${esc(g.author?.first_name||'')}</span></div>`).join('');
+  $$('#strip .stc[data-i]').forEach(el=>el.onclick=()=>openViewer(+el.dataset.i));
+}
+async function pageStories(){
+  let bg=BG[0], file=null;
+  $('#page').innerHTML=`<div class="card"><h3>${esc(t('newStory'))}</h3>
+   <textarea id="stt" rows="3" placeholder="${esc(t('storyText'))}"></textarea>
+   <div class="colors">${BG.map((b,i)=>`<i data-b="${i}" class="${i?'':'on'}" style="background:${b}"></i>`).join('')}</div>
+   <div class="sbtn"><label class="btn-gray" style="cursor:pointer">${esc(t('addPhoto'))}<input type="file" id="stf" accept="image/*" hidden></label><button class="gold" id="stb">${esc(t('share'))}</button></div><div class="vis" id="stn"></div></div>
+   <div class="pgt">${esc(t('stories'))}</div><div class="grid2" id="stl"></div>`;
+  $$('.colors i').forEach(i=>i.onclick=()=>{bg=BG[+i.dataset.b];$$('.colors i').forEach(x=>x.classList.toggle('on',x===i));});
+  $('#stf').onchange=e=>{file=e.target.files[0]||null;$('#stn').textContent=file?file.name:'';};
+  $('#stb').onclick=async()=>{
+    const body=$('#stt').value.trim(); if(!body&&!file)return;
+    $('#stb').disabled=true;
+    try{ const url=file?await upload(file,'stories'):null;
+      const {error}=await sb.from('stories').insert({author_id:ME.id,body,bg,media_url:url}); if(error)throw error;
+      route();
+    }catch(err){toast(err.message||String(err));}
+    $('#stb').disabled=false;
+  };
+  STG=await fetchStories();
+  $('#stl').innerHTML=STG.map((g,i)=>`<div class="stc" data-i="${i}" style="width:100%;height:200px;${stStyle(g.items[0])}">${av(g.author)}<span>${esc(fullName(g.author))}${g.id===ME.id?' · '+esc(t('yourStory')):''}</span></div>`).join('')||`<div class="empty" style="grid-column:1/-1">${esc(t('noStories'))}</div>`;
+  $$('#stl .stc').forEach(el=>el.onclick=()=>openViewer(+el.dataset.i));
+}
+let SVT=null;
+function closeViewer(){ clearTimeout(SVT); const v=$('#sv'); if(v)v.remove(); }
+function openViewer(gi){
+  closeViewer(); let g=STG[gi], k=0; if(!g)return;
+  const v=document.createElement('div'); v.className='sv'; v.id='sv'; document.body.appendChild(v);
+  const show=()=>{
+    clearTimeout(SVT); const s=g.items[k];
+    v.innerHTML=`<div class="st" style="${stStyle(s)}"><div class="bars">${g.items.map((_,i)=>`<i><b style="width:${i<k?100:0}%"></b></i>`).join('')}</div>
+      <div class="sh">${av(g.author)}<span>${esc(fullName(g.author))} · ${esc(when(s.created_at))}</span></div>
+      <button class="x">×</button><div class="pv"></div><div class="nx"></div>${esc(s.body||'')}</div>`;
+    const cur=v.querySelectorAll('.bars i b')[k]; requestAnimationFrame(()=>{cur.style.transition='width 5s linear';cur.style.width='100%';});
+    v.querySelector('.x').onclick=closeViewer; v.querySelector('.nx').onclick=next; v.querySelector('.pv').onclick=prev;
+    SVT=setTimeout(next,5000);
+  };
+  const next=()=>{ if(k<g.items.length-1){k++;show();} else if(gi<STG.length-1){gi++;g=STG[gi];k=0;show();} else closeViewer(); };
+  const prev=()=>{ if(k>0){k--;show();} else if(gi>0){gi--;g=STG[gi];k=0;show();} };
+  show();
+}
+
+/* ---------------- reels ---------------- */
+async function pageReels(){
+  let file=null;
+  $('#page').innerHTML=`<div class="card"><h3>${esc(t('newReel'))}</h3><input type="text" id="rc" placeholder="${esc(t('caption'))}">
+    <div class="sbtn"><label class="btn-gray" style="cursor:pointer">${esc(t('chooseVideo'))}<input type="file" id="rf" accept="video/*" hidden></label><button class="gold" id="rb">${esc(t('share'))}</button></div><div class="vis" id="rn"></div></div>
+    <div class="reels" id="rl"></div>`;
+  $('#rf').onchange=e=>{file=e.target.files[0]||null;$('#rn').textContent=file?file.name:'';};
+  $('#rb').onclick=async()=>{
+    if(!file){toast(t('pickFile'));return;}
+    $('#rb').disabled=true; $('#rn').textContent=t('uploading');
+    try{ const url=await upload(file,'reels');
+      const {error}=await sb.from('reels').insert({author_id:ME.id,caption:$('#rc').value.trim(),video_url:url}); if(error)throw error; route();
+    }catch(err){toast(err.message||String(err));$('#rb').disabled=false;$('#rn').textContent='';}
+  };
+  const {data,error}=await sb.from('reels').select('id,caption,video_url,created_at,author_id,profiles(first_name,last_name),reel_likes(user_id)').order('created_at',{ascending:false}).limit(30);
+  const box=$('#rl'); if(error){box.innerHTML=`<div class="card err">${esc(error.message)}</div>`;return;}
+  if(!data.length){box.innerHTML=`<div class="empty">${esc(t('noReels'))}</div>`;return;}
+  box.innerHTML=data.map(r=>{const liked=r.reel_likes.some(l=>l.user_id===ME.id);
+    return `<div class="reel" data-id="${r.id}"><video src="${esc(r.video_url)}" loop playsinline controls preload="metadata"></video>
+     <div class="cap"><b>${esc(fullName(r.profiles))}</b><br>${esc(r.caption||'')}</div>
+     <div class="rb"><button class="lk ${liked?'liked':''}">👍 ${r.reel_likes.length||''}</button>${r.author_id===ME.id?`<button class="dl">${esc(t('del'))}</button>`:''}</div></div>`;}).join('');
+  $$('#rl .reel').forEach(el=>{const id=+el.dataset.id;
+    el.querySelector('.lk').onclick=async()=>{
+      if(el.querySelector('.lk').classList.contains('liked'))await sb.from('reel_likes').delete().eq('reel_id',id).eq('user_id',ME.id);
+      else await sb.from('reel_likes').insert({reel_id:id,user_id:ME.id});
+      route();};
+    const dl=el.querySelector('.dl'); if(dl)dl.onclick=async()=>{if(!confirm(t('confirmDel')))return;await sb.from('reels').delete().eq('id',id);route();};
+  });
+  OBS=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target; if(e.isIntersecting)v.play().catch(()=>{}); else v.pause();}),{threshold:.7});
+  $$('#rl video').forEach(v=>OBS.observe(v));
+}
+
+/* ---------------- start ---------------- */
+(async function init(){
+  let l='en'; try{l=localStorage.getItem('gb_lang')||'en'}catch(_){}
+  $('#lang').addEventListener('change',()=>{try{localStorage.setItem('gb_lang_set','1')}catch(_){}});
+  applyLang(I[l]?l:'en');
+  $('#tlang').value=TERMS[lang]?lang:'en'; renderTerms();
+  if(!sb){showAuth('login');$('#lErr').textContent=t('errCfg');return;}
+  const {data:{session}}=await sb.auth.getSession();
+  if(session) await boot(); else showAuth('login');
+})();
+</script>
+</body>
+</html>
