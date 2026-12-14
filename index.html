@@ -102,12 +102,13 @@ header.top .logo b{color:#f3d36b}
 .sv .bars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px}.sv .bars i{flex:1;height:3px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}.sv .bars i b{display:block;height:100%;width:0;background:#fff}
 .sv .sh{position:absolute;top:22px;left:14px;right:14px;display:flex;gap:8px;align-items:center;font-size:14px;text-align:start;text-shadow:0 1px 3px #000}
 .sv .x{position:absolute;top:18px;inset-inline-end:16px;background:rgba(0,0,0,.4);border:0;color:#fff;font-size:26px;border-radius:50%;width:40px;height:40px;cursor:pointer;z-index:3}
-.sv .nx,.sv .pv{position:absolute;top:70px;bottom:0;width:40%;z-index:2}.sv .nx{right:0}.sv .pv{left:0}
+.sv .sshare{position:absolute;bottom:22px;inset-inline-end:16px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:14px;font-weight:700;border-radius:22px;padding:8px 16px;cursor:pointer;z-index:4}
+.sv .nx,.sv .pv{position:absolute;top:70px;bottom:70px;width:40%;z-index:2}.sv .nx{right:0}.sv .pv{left:0}
 /* reels */
 .reels{display:flex;flex-direction:column;gap:14px;align-items:center}
 .reel{width:min(380px,100%);background:#000;border-radius:14px;overflow:hidden;color:#fff;position:relative}
 .reel video{width:100%;max-height:78dvh;display:block;background:#000}
-.reel .cap{padding:10px 12px;font-size:14px}.reel .rb{display:flex;gap:8px;padding:0 12px 12px;align-items:center}
+.reel .cap{padding:10px 12px;font-size:14px}.reel .rb{display:flex;gap:8px;padding:0 12px 12px;align-items:center;flex-wrap:wrap}
 .reel .rb button{background:rgba(255,255,255,.18);border:0;border-radius:18px;color:#fff;padding:6px 12px;cursor:pointer;font-weight:600}.reel .rb button.liked{background:var(--teal)}
 /* messenger */
 .chat{display:grid;grid-template-columns:270px 1fr;height:calc(100dvh - 130px);min-height:420px;overflow:hidden;padding:0}
@@ -445,19 +446,19 @@ try{ sb=supabase.createClient(SB_URL,SB_KEY); }catch(e){ console.error(e); }
 const I={
 en:{tagline:'Connect, share and stay close to the people who matter.',poster:'Poster coming soon',login:'Log in',createNew:'Create new account',createAcc:'Create a new account',quick:"It's quick and easy.",first:'First name',last:'Last name',next:'Next',have:'Already have an account?',aboutYou:'A little about you',country:'Country',birthday:'Date of birth',gender:'Gender',female:'Female',male:'Male',other:'Other',email:'Email',password:'Password',newPass:'New password (8+ characters)',back:'Back',contactsT:'Contacts',contactsD:'Allow GreatBook to use your contacts to help you find friends?',allow:'Allow',allowD:'Suggest people you may know from your contacts.',deny:"Don't allow",denyD:'You can change this later in settings.',termsT:'Terms & Policies',termsLang:'Read in (A–Z)',agree:'I have read and agree to the Terms of Service and Policies of GreatBook.',signup:'Sign up',checkMail:'Check your email',checkMailD:'We sent a verification code to',code:'Verification code',verify:'Verify & continue',resend:'Resend code',resent:'A new code was sent.',badCode:'Wrong or expired code.',wait:'Please wait {n}s',transBtn:'🌐 Translate with Google Translate',noNative:'The full official text is available in Urdu, English and Arabic. English is shown here; use the link below to translate it into your language.',logout:'Log out',navHome:'Home',navFriends:'Friends',navGroups:'Groups',navMsg:'Messenger',navReels:'Reels',navStories:'Stories',whatsOn:"What's on your mind?",vPublic:'🌍 Public',vFof:'👥 Friends of friends',vFriends:'👫 Friends',vMe:'🔒 Only me',post:'Post',requests:'Friend requests',pymk:'People you may know',addF:'Add friend',sent:'Request sent',accept:'Accept',decline:'Delete',noReq:'No requests.',noPeople:'No suggestions yet.',like:'Like',comment:'Comment',writeC:'Write a comment…',mutual:'mutual friends',noPosts:'No posts yet. Write the first one!',errUnder:'You must be at least {n} years old in the selected country.',errAge:'Please check your date of birth.',errTerms:'Please accept the agreement to continue.',errGeneric:'Something went wrong. Please try again.',errCfg:'Could not reach the server.',invalid:'Wrong email or password.',unconfirmed:'Please confirm your email first.',
 del:'Delete',report:'Report',reported:'Report sent. Thank you.',reportWhy:'Why are you reporting this?',confirmDel:'Delete this post?',save:'Save',saved:'Saved',bio:'Bio',bioPh:'Write something about yourself…',myFriends:'My friends',search:'Search people…',msgBtn:'Message',unfriend:'Remove',noFriends:'No friends yet.',noResults:'No results.',
-createGroup:'Create group',gName:'Group name',gDesc:'Description',gPublic:'🌍 Public group',gPrivate:'🔒 Private group',myGroups:'My groups',discover:'Discover groups',join:'Join',leave:'Leave',members:'members',noGroups:'Nothing here yet.',writeGroup:'Write something to the group…',joinFirst:'Join the group to post.',open:'Open',
+createGroup:'Create your New Group',gName:'Group name',gDesc:'Description',gPublic:'🌍 Public group',gPrivate:'🔒 Private group',myGroups:'My groups',discover:'Discover groups',join:'Join',leave:'Leave',members:'members',noGroups:'Nothing here yet.',writeGroup:'Write something to the group…',joinFirst:'Join the group to post.',open:'Open',
 chats:'Chats',typeMsg:'Type a message…',send:'Send',pickChat:'Choose a friend to start chatting.',
 newStory:'Create a story',storyText:'Write your story…',addPhoto:'📷 Add photo',share:'Share',noStories:'No stories in the last 24 hours.',yourStory:'Your story',stories:'Stories',
 newReel:'Upload a reel',caption:'Caption…',chooseVideo:'🎬 Choose video',noReels:'No reels yet.',uploading:'Uploading…',reels:'Reels',pickFile:'Please choose a file first.',checkMailD2:'Enter the verification code we sent to this email.',haveCode:'I already have a verification code',alreadyReg:'This email is already registered. Please log in.',rateLimit:'Too many emails were requested. Please wait a few minutes and try again.'},
 ur:{tagline:'اپنے پیاروں سے جڑیں، شیئر کریں اور قریب رہیں۔',poster:'پوسٹر جلد آ رہا ہے',login:'لاگ اِن',createNew:'نیا اکاؤنٹ بنائیں',createAcc:'نیا اکاؤنٹ بنائیں',quick:'یہ آسان اور تیز ہے۔',first:'پہلا نام',last:'آخری نام',next:'آگے',have:'پہلے سے اکاؤنٹ ہے؟',aboutYou:'اپنے بارے میں',country:'ملک',birthday:'تاریخ پیدائش',gender:'جنس',female:'خاتون',male:'مرد',other:'دیگر',email:'ای میل',password:'پاس ورڈ',newPass:'نیا پاس ورڈ (کم از کم 8 حروف)',back:'پیچھے',contactsT:'رابطے',contactsD:'کیا گریٹ بک کو آپ کے رابطے استعمال کر کے دوست ڈھونڈنے کی اجازت ہے؟',allow:'اجازت دیں',allowD:'رابطوں سے جان پہچان کے لوگ تجویز ہوں گے۔',deny:'اجازت نہ دیں',denyD:'آپ بعد میں سیٹنگز میں بدل سکتے ہیں۔',termsT:'شرائط اور پالیسیاں',termsLang:'پڑھنے کی زبان (A–Z)',agree:'میں نے گریٹ بک کی شرائطِ استعمال اور پالیسیاں پڑھ لی ہیں اور قبول کرتا/کرتی ہوں۔',signup:'اکاؤنٹ بنائیں',checkMail:'اپنا ای میل دیکھیں',checkMailD:'ہم نے تصدیقی کوڈ بھیجا ہے:',code:'تصدیقی کوڈ',verify:'تصدیق کریں اور آگے بڑھیں',resend:'کوڈ دوبارہ بھیجیں',resent:'نیا کوڈ بھیج دیا گیا۔',badCode:'کوڈ غلط ہے یا اس کی میعاد ختم ہو گئی۔',wait:'{n} سیکنڈ انتظار کریں',transBtn:'🌐 گوگل ٹرانسلیٹ سے ترجمہ کریں',noNative:'مکمل سرکاری متن اردو، انگریزی اور عربی میں موجود ہے۔ یہاں انگریزی دکھائی جا رہی ہے؛ اپنی زبان میں ترجمے کے لیے نیچے دیا گیا لنک استعمال کریں۔',logout:'لاگ آؤٹ',navHome:'ہوم',navFriends:'دوست',navGroups:'گروپس',navMsg:'میسنجر',navReels:'ریلز',navStories:'سٹوریز',whatsOn:'آپ کیا سوچ رہے ہیں؟',vPublic:'🌍 پبلک',vFof:'👥 دوستوں کے دوست',vFriends:'👫 دوست',vMe:'🔒 صرف میں',post:'پوسٹ',requests:'دوستی کی درخواستیں',pymk:'جنہیں آپ جانتے ہوں گے',addF:'دوست بنائیں',sent:'درخواست بھیج دی',accept:'قبول کریں',decline:'حذف کریں',noReq:'کوئی درخواست نہیں۔',noPeople:'ابھی کوئی تجویز نہیں۔',like:'لائک',comment:'کمنٹ',writeC:'کمنٹ لکھیں…',mutual:'مشترکہ دوست',noPosts:'ابھی کوئی پوسٹ نہیں۔ پہلی پوسٹ آپ لکھیں!',errUnder:'منتخب ملک میں اکاؤنٹ بنانے کے لیے کم از کم {n} سال عمر ضروری ہے۔',errAge:'براہِ کرم تاریخ پیدائش چیک کریں۔',errTerms:'جاری رکھنے کے لیے ایگریمنٹ قبول کریں۔',errGeneric:'کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔',errCfg:'سرور سے رابطہ نہیں ہو سکا۔',invalid:'ای میل یا پاس ورڈ غلط ہے۔',unconfirmed:'پہلے اپنا ای میل تصدیق کریں۔',
 del:'حذف',report:'رپورٹ',reported:'رپورٹ بھیج دی گئی۔ شکریہ۔',reportWhy:'آپ اسے رپورٹ کیوں کر رہے ہیں؟',confirmDel:'کیا یہ پوسٹ حذف کریں؟',save:'محفوظ کریں',saved:'محفوظ ہو گیا',bio:'تعارف',bioPh:'اپنے بارے میں کچھ لکھیں…',myFriends:'میرے دوست',search:'لوگوں کو تلاش کریں…',msgBtn:'پیغام',unfriend:'ہٹائیں',noFriends:'ابھی کوئی دوست نہیں۔',noResults:'کوئی نتیجہ نہیں۔',
-createGroup:'گروپ بنائیں',gName:'گروپ کا نام',gDesc:'تفصیل',gPublic:'🌍 پبلک گروپ',gPrivate:'🔒 پرائیویٹ گروپ',myGroups:'میرے گروپس',discover:'گروپس تلاش کریں',join:'شامل ہوں',leave:'چھوڑیں',members:'ممبرز',noGroups:'ابھی یہاں کچھ نہیں۔',writeGroup:'گروپ میں کچھ لکھیں…',joinFirst:'پوسٹ کرنے کے لیے گروپ میں شامل ہوں۔',open:'کھولیں',
+createGroup:'اپنا نیا گروپ بنائیں',gName:'گروپ کا نام',gDesc:'تفصیل',gPublic:'🌍 پبلک گروپ',gPrivate:'🔒 پرائیویٹ گروپ',myGroups:'میرے گروپس',discover:'گروپس تلاش کریں',join:'شامل ہوں',leave:'چھوڑیں',members:'ممبرز',noGroups:'ابھی یہاں کچھ نہیں۔',writeGroup:'گروپ میں کچھ لکھیں…',joinFirst:'پوسٹ کرنے کے لیے گروپ میں شامل ہوں۔',open:'کھولیں',
 chats:'چیٹس',typeMsg:'پیغام لکھیں…',send:'بھیجیں',pickChat:'چیٹ شروع کرنے کے لیے کوئی دوست چنیں۔',
 newStory:'سٹوری بنائیں',storyText:'اپنی سٹوری لکھیں…',addPhoto:'📷 تصویر شامل کریں',share:'شیئر کریں',noStories:'پچھلے 24 گھنٹوں میں کوئی سٹوری نہیں۔',yourStory:'آپ کی سٹوری',stories:'سٹوریز',
 newReel:'ریل اپ لوڈ کریں',caption:'کیپشن…',chooseVideo:'🎬 ویڈیو چنیں',noReels:'ابھی کوئی ریل نہیں۔',uploading:'اپ لوڈ ہو رہا ہے…',reels:'ریلز',pickFile:'پہلے فائل منتخب کریں۔',checkMailD2:'اس ای میل پر بھیجا گیا تصدیقی کوڈ درج کریں۔',haveCode:'میرے پاس تصدیقی کوڈ پہلے سے ہے',alreadyReg:'یہ ای میل پہلے سے رجسٹرڈ ہے۔ لاگ اِن کریں۔',rateLimit:'بہت زیادہ ای میلز مانگی گئیں۔ چند منٹ بعد دوبارہ کوشش کریں۔'},
 ar:{tagline:'تواصل وشارك وابقَ قريباً ممن يهمّونك.',poster:'الملصق قريباً',login:'تسجيل الدخول',createNew:'إنشاء حساب جديد',createAcc:'إنشاء حساب جديد',quick:'إنه سريع وسهل.',first:'الاسم الأول',last:'اسم العائلة',next:'التالي',have:'لديك حساب بالفعل؟',aboutYou:'نبذة عنك',country:'الدولة',birthday:'تاريخ الميلاد',gender:'الجنس',female:'أنثى',male:'ذكر',other:'آخر',email:'البريد الإلكتروني',password:'كلمة المرور',newPass:'كلمة مرور جديدة (8 أحرف على الأقل)',back:'رجوع',contactsT:'جهات الاتصال',contactsD:'هل تسمح لـ GreatBook باستخدام جهات اتصالك لمساعدتك في إيجاد الأصدقاء؟',allow:'السماح',allowD:'اقتراح أشخاص قد تعرفهم من جهات اتصالك.',deny:'عدم السماح',denyD:'يمكنك تغيير ذلك لاحقاً من الإعدادات.',termsT:'الشروط والسياسات',termsLang:'لغة القراءة (A–Z)',agree:'لقد قرأت شروط الخدمة وسياسات GreatBook وأوافق عليها.',signup:'إنشاء الحساب',checkMail:'تحقق من بريدك',checkMailD:'أرسلنا رمز التحقق إلى',code:'رمز التحقق',verify:'تحقق وتابع',resend:'إعادة إرسال الرمز',resent:'تم إرسال رمز جديد.',badCode:'الرمز خاطئ أو منتهي الصلاحية.',wait:'انتظر {n} ثانية',transBtn:'🌐 الترجمة عبر Google Translate',noNative:'النص الرسمي الكامل متوفر بالأردية والإنجليزية والعربية. يُعرض هنا الإنجليزي؛ استخدم الرابط أدناه لترجمته إلى لغتك.',logout:'تسجيل الخروج',navHome:'الرئيسية',navFriends:'الأصدقاء',navGroups:'المجموعات',navMsg:'ماسنجر',navReels:'ريلز',navStories:'القصص',whatsOn:'بماذا تفكر؟',vPublic:'🌍 عام',vFof:'👥 أصدقاء الأصدقاء',vFriends:'👫 الأصدقاء',vMe:'🔒 أنا فقط',post:'نشر',requests:'طلبات الصداقة',pymk:'أشخاص قد تعرفهم',addF:'إضافة صديق',sent:'تم إرسال الطلب',accept:'قبول',decline:'حذف',noReq:'لا توجد طلبات.',noPeople:'لا توجد اقتراحات بعد.',like:'أعجبني',comment:'تعليق',writeC:'اكتب تعليقاً…',mutual:'أصدقاء مشتركون',noPosts:'لا توجد منشورات بعد. اكتب أول منشور!',errUnder:'يجب أن يكون عمرك {n} سنة على الأقل في الدولة المختارة.',errAge:'يرجى التحقق من تاريخ الميلاد.',errTerms:'يرجى قبول الاتفاقية للمتابعة.',errGeneric:'حدث خطأ. حاول مرة أخرى.',errCfg:'تعذّر الاتصال بالخادم.',invalid:'البريد أو كلمة المرور غير صحيحة.',unconfirmed:'يرجى تأكيد بريدك أولاً.',
 del:'حذف',report:'إبلاغ',reported:'تم إرسال البلاغ. شكراً.',reportWhy:'لماذا تبلّغ عن هذا؟',confirmDel:'حذف هذا المنشور؟',save:'حفظ',saved:'تم الحفظ',bio:'نبذة',bioPh:'اكتب شيئاً عن نفسك…',myFriends:'أصدقائي',search:'ابحث عن أشخاص…',msgBtn:'رسالة',unfriend:'إزالة',noFriends:'لا أصدقاء بعد.',noResults:'لا نتائج.',
-createGroup:'إنشاء مجموعة',gName:'اسم المجموعة',gDesc:'الوصف',gPublic:'🌍 مجموعة عامة',gPrivate:'🔒 مجموعة خاصة',myGroups:'مجموعاتي',discover:'اكتشف المجموعات',join:'انضمام',leave:'مغادرة',members:'أعضاء',noGroups:'لا شيء هنا بعد.',writeGroup:'اكتب شيئاً للمجموعة…',joinFirst:'انضم إلى المجموعة للنشر.',open:'فتح',
+createGroup:'إنشاء مجموعتك الجديدة',gName:'اسم المجموعة',gDesc:'الوصف',gPublic:'🌍 مجموعة عامة',gPrivate:'🔒 مجموعة خاصة',myGroups:'مجموعاتي',discover:'اكتشف المجموعات',join:'انضمام',leave:'مغادرة',members:'أعضاء',noGroups:'لا شيء هنا بعد.',writeGroup:'اكتب شيئاً للمجموعة…',joinFirst:'انضم إلى المجموعة للنشر.',open:'فتح',
 chats:'المحادثات',typeMsg:'اكتب رسالة…',send:'إرسال',pickChat:'اختر صديقاً لبدء المحادثة.',
 newStory:'إنشاء قصة',storyText:'اكتب قصتك…',addPhoto:'📷 إضافة صورة',share:'مشاركة',noStories:'لا قصص خلال آخر 24 ساعة.',yourStory:'قصتك',stories:'القصص',
 newReel:'رفع ريل',caption:'التعليق…',chooseVideo:'🎬 اختر فيديو',noReels:'لا ريلز بعد.',uploading:'جارٍ الرفع…',reels:'ريلز',pickFile:'اختر ملفاً أولاً.',checkMailD2:'أدخل رمز التحقق الذي أرسلناه إلى هذا البريد.',haveCode:'لدي رمز تحقق بالفعل',alreadyReg:'هذا البريد مسجّل بالفعل. سجّل الدخول.',rateLimit:'تم طلب رسائل كثيرة. انتظر بضع دقائق وحاول مجدداً.'}
@@ -687,7 +688,7 @@ async function ensureProfile(p){
 async function boot(){
   const {data:{user}}=await sb.auth.getUser(); if(!user){showAuth('login');return;}
   ME=user;
-  let {data:p}=await sb.from('profiles').select('*').eq('id',ME.id).maybeSingle(); p=await ensureProfile(p); {const mdm=ME.user_metadata||{};if(!p.cover_url&&mdm.cover_url)p.cover_url=mdm.cover_url;if(!p.avatar_url&&mdm.avatar_url)p.avatar_url=mdm.avatar_url;} PROFILE=p;
+  let {data:p}=await sb.from('profiles').select('*').eq('id',ME.id).maybeSingle(); p=await ensureProfile(p); {const mdm=ME.user_metadata||{};if(!p.cover_url&&mdm.cover_url)p.cover_url=mdm.cover_url;if(!p.avatar_url&&mdm.avatar_url)p.avatar_url=mdm.avatar_url;if(!p.pr_pages&&mdm.pr_pages)p.pr_pages=mdm.pr_pages;} PROFILE=p;
   if(p?.language&&I[p.language]&&!localStorage.getItem('gb_lang_set')) applyLang(p.language);
   $('#auth').classList.add('hide'); $('#app').classList.remove('hide'); loadFont('Dancing Script');loadFont('Noto Nastaliq Urdu');
   $('#meNm').textContent=fullName(p); setMeAv(); $('#who').textContent=fullName(p);
@@ -716,7 +717,7 @@ function route(){
 Object.assign(I.en,{lockT:'Lock my profile',lockOff:'Off (public profile)',lockOn:'On (only friends see my posts, info and friends)',lockedMsg:'This profile is locked.',lockedHint:'Send a friend request to see their posts and details.'});
 Object.assign(I.ur,{lockT:'میری پروفائل لاک کریں',lockOff:'بند (پروفائل عام)',lockOn:'آن (صرف دوست میری پوسٹس، معلومات اور دوست دیکھیں)',lockedMsg:'یہ پروفائل لاک ہے۔',lockedHint:'ان کی پوسٹس اور تفصیلات دیکھنے کے لیے فرینڈ ریکوئسٹ بھیجیں۔'});
 Object.assign(I.en,{yourName:'Please enter your name',whatsOn:'Create your post…',createYourPost:'Create your post',createPost:'Create post',addToPost:'Add to your post',photoVideo:'Photo/Video',designPost:'Design a post',greatFeelings:'Great Feelings',fonts:'Fonts & colors',feeling:'feeling',typeEmoji:'Type or paste any emoji from your keyboard',posted:'Posted',reply:'Reply',reactions:'Reactions',share:'Share',copyLink:'Copy link',copied:'Copied',invite:'Join me on GreatBook:',shareTimeline:'Share on my GreatBook timeline',more:'More apps…',editor:'Edit',done:'Done',filters:'Filters',adjust:'Adjust',crop:'Crop',draw:'Draw',text:'Text',stickers:'Stickers',background:'Background',addText:'＋ Add text',brightness:'Brightness',contrast:'Contrast',saturation:'Saturation',warmth:'Warmth',fade:'Fade',blur:'Blur',vignette:'Vignette',reset:'Reset',undo:'Undo',clear:'Clear',size:'Size',zoom:'Zoom',original:'Original',bold:'Bold',highlight:'Box',shadow:'Shadow',closeSel:'OK',defFont:'Default font',navPages:'Pages',navSettings:'Settings',noMedia:'Pick a photo or video',deletePost:'Delete',reportPost:'Report'});
-Object.assign(I.ar,{whatsOn:'أنشئ منشورك…',createYourPost:'أنشئ منشورك',yourName:'الرجاء إدخال اسمك'});
+Object.assign(I.ar,{whatsOn:'أنشئ منشورك…',createYourPost:'أنشئ منشورك',yourName:'الرجاء إدخال اسمك',createPage:'أنشئ صفحتك الجديدة',followedPages:'الصفحات المتابعة والمعجب بها',followedGroups:'المجموعات المتابعة والمنضم إليها',pagesGroupsT:'الصفحات والمجموعات',pagesGroupsVis:'من يمكنه رؤية الصفحات والمجموعات التي أعجبت بها أو تابعتها',pagesGroupsHidden:'يحتفظ هذا الشخص بقائمة الصفحات والمجموعات خاصة.'});
 Object.assign(I.ur,{yourName:'براہِ کرم اپنا نام لکھیں',whatsOn:'اپنی پوسٹ بنائیں…',createYourPost:'اپنی پوسٹ بنائیں',createPost:'پوسٹ بنائیں',addToPost:'اپنی پوسٹ میں شامل کریں',photoVideo:'تصویر/ویڈیو',designPost:'پوسٹ ڈیزائن کریں',greatFeelings:'گریٹ فیلنگز',fonts:'فونٹ اور رنگ',feeling:'محسوس کر رہے ہیں',typeEmoji:'اپنے کی بورڈ سے کوئی بھی اموجی لکھیں یا پیسٹ کریں',posted:'پوسٹ ہو گئی',reply:'جواب',reactions:'ری ایکشنز',share:'شیئر',copyLink:'لنک کاپی کریں',copied:'کاپی ہو گیا',invite:'گریٹ بک پر میرے ساتھ شامل ہوں:',shareTimeline:'اپنی گریٹ بک ٹائم لائن پر شیئر کریں',more:'مزید ایپس…',editor:'ایڈٹ',done:'مکمل',filters:'فلٹرز',adjust:'ایڈجسٹ',crop:'کراپ',draw:'ڈرا',text:'ٹیکسٹ',stickers:'اسٹیکرز',background:'بیک گراؤنڈ',addText:'＋ ٹیکسٹ شامل کریں',brightness:'روشنی',contrast:'کنٹراسٹ',saturation:'رنگ گہرائی',warmth:'گرمی',fade:'پھیکا پن',blur:'دھندلاہٹ',vignette:'کناروں کا اندھیرا',reset:'ری سیٹ',undo:'واپس',clear:'صاف',size:'سائز',zoom:'زوم',original:'اصل',bold:'موٹا',highlight:'ڈبہ',shadow:'سایہ',closeSel:'ٹھیک',defFont:'ڈیفالٹ فونٹ',navPages:'پیجز',navSettings:'سیٹنگز',noMedia:'تصویر یا ویڈیو چنیں',deletePost:'حذف',reportPost:'رپورٹ'});
 
 const cssUrl=u=>encodeURI(u).replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29');
@@ -772,16 +773,18 @@ function showPicker(anchor,cur,cb){closePicker();const p=document.createElement(
  document.body.appendChild(p);const r=anchor.getBoundingClientRect(),w=p.offsetWidth;p.style.left=Math.min(Math.max(8,r.right-w),innerWidth-w-8)+'px';p.style.top=Math.max(8,r.top-p.offsetHeight-8)+'px';
  p.onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();closePicker();if(b.dataset.e==='+'){emojiPanel(cb);return;}cb(b.dataset.e);};
  setTimeout(()=>document.addEventListener('click',closePicker,{once:true}),0);}
+
 /* ---------- posts data ---------- */
 const TBL={post:'posts',group:'group_posts',page:'page_posts'};
 const P={};
 async function fetchPosts(kind,o){o=o||{};
  let sel='id,body,created_at,author_id,media_url,media_type,bg,feeling,font,tcolor,profiles(first_name,last_name,avatar_url)';
- if(kind==='post')sel+=',visibility';if(kind==='group')sel+=',group_id';if(kind==='page')sel+=',page_id,pages(name,avatar_url)';
+ if(kind==='post')sel+=',visibility';if(kind==='group')sel+=',group_id,groups(name,privacy)';if(kind==='page')sel+=',page_id,pages(name,avatar_url)';
  const build=()=>{let q=sb.from(TBL[kind]).select(sel).order('created_at',{ascending:false}).limit(o.limit||40);
   if(o.authorId)q=q.eq('author_id',o.authorId);if(kind==='group'&&o.ref)q=q.eq('group_id',o.ref);if(kind==='group'&&o.groupIds)q=q.in('group_id',o.groupIds);if(kind==='page'&&o.ref)q=q.eq('page_id',o.ref);if(o.pageIds)q=q.in('page_id',o.pageIds);if(o.id)q=q.eq('id',o.id);return q;};
  let {data,error}=await build();
  for(let tries=0;error&&tries<8;tries++){if(/profiles/i.test(error.message||'')&&!/more than one relationship/i.test(error.message||'')&&/profiles\(/.test(sel)){sel=sel.replace(/,profiles\([^)]*\)/,'');({data,error}=await build());continue;}
+  if(/groups/i.test(error.message||'')&&/groups\(/.test(sel)){sel=sel.replace(/,groups\([^)]*\)/,'');({data,error}=await build());continue;}
   if(/more than one relationship/i.test(error.message||'')&&!/profiles!/.test(sel)){sel=sel.replace('profiles(','profiles!'+TBL[kind]+'_author_id_fkey(');({data,error}=await build());continue;}const mm=/column (?:\w+\.)?(\w+) does not exist|Could not find the '([^']+)' column/.exec(error.message||'');const col=mm&&(mm[1]||mm[2]);if(!col||!['bg','feeling','font','tcolor','media_type','media_url'].includes(col))break;sel=sel.replace(new RegExp(',?'+col+'(?=,|$)'),'');({data,error}=await build());}
  if(error)throw error;const ids=data.map(p=>p.id);
  let rx={data:[]},rp={data:[]};
@@ -790,16 +793,17 @@ async function fetchPosts(kind,o){o=o||{};
  return data;}
 function sumHTML(rx){const c={};rx.forEach(r=>c[r.emoji]=(c[r.emoji]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([e,n])=>`<span>${n}${e}</span>`).join('');}
 const SHARE_SVG='<svg width="26" height="26" viewBox="0 0 48 48"><g stroke="url(#tg)" stroke-width="4.5" stroke-linecap="round"><path d="M12 24L36 10M12 24L36 38"/></g><g fill="url(#tg)"><circle cx="36" cy="10" r="7"/><circle cx="36" cy="38" r="7"/><circle cx="12" cy="24" r="7"/></g></svg>';
-function postCard(p){const k=p._k,isPage=k==='page';
+function postCard(p){const k=p._k,isPage=k==='page',isGroup=k==='group';
  const who=isPage?{first_name:(p.pages&&p.pages.name)||'',last_name:'',avatar_url:p.pages&&p.pages.avatar_url}:p.profiles;
  const mine=p.author_id===ME.id,my=p._rx.find(r=>r.user_id===ME.id),fe=p.feeling?FEEL.find(f=>f[0]===p.feeling):null;
  const link=isPage?'#/pages/'+p.page_id:'#/profile/'+p.author_id;
+ const grpTag=isGroup&&p.groups?` <span class="fl">▸ <a href="#/groups/${p.group_id}" style="color:var(--teal);text-decoration:none;font-weight:600">${p.groups.privacy==='private'?'🔒 ':'🌍 '}${esc(p.groups.name)}</a></span>`:'';
  if(p.font)loadFont(p.font);
  let body='';
  if(p.bg&&TBG[p.bg]&&!p.media_url)body=`<div class="bgpost" style="background:${TBG[p.bg][0]};color:${esc(p.tcolor||TBG[p.bg][1])};${p.font?`font-family:'${esc(p.font)}',sans-serif`:''}">${esc(p.body)}</div>`;
  else body=(p.body?`<div class="body" style="${p.font?`font-family:'${esc(p.font)}',sans-serif;`:''}${p.tcolor?`color:${esc(p.tcolor)}`:''}">${esc(p.body)}</div>`:'')+(p.media_url?(p.media_type==='video'?`<video class="pmedia" src="${esc(p.media_url)}" controls playsinline preload="metadata"></video>`:`<img class="pmedia" loading="lazy" src="${esc(p.media_url)}">`):'');
  return `<div class="card post" data-k="${k}" data-id="${p.id}" style="margin-bottom:12px">
- <div class="head"><a href="${link}">${av(who)}</a><div class="grow"><div class="nm2"><a href="${link}">${esc(isPage?who.first_name:fullName(who))}</a>${fe?` <span class="fl">— ${fe[1]} ${esc(t('feeling'))} ${esc(feelLbl(fe))}</span>`:''}</div><div class="vis">${k==='post'?(VIS[p.visibility]||'')+' · ':''}${esc(when(p.created_at))}</div></div><button class="btn-gray mn" title="${esc(mine?t('deletePost'):t('reportPost'))}">${mine?'🗑':'🚩'}</button></div>
+ <div class="head"><a href="${link}">${av(who)}</a><div class="grow"><div class="nm2"><a href="${link}">${esc(isPage?who.first_name:fullName(who))}</a>${grpTag}${fe?` <span class="fl">— ${fe[1]} ${esc(t('feeling'))} ${esc(feelLbl(fe))}</span>`:''}</div><div class="vis">${k==='post'?(VIS[p.visibility]||'')+' · ':isPage?'📑 · ':''}${esc(when(p.created_at))}</div></div><button class="btn-gray mn" title="${esc(mine?t('deletePost'):t('reportPost'))}">${mine?'🗑':'🚩'}</button></div>
  ${body}
  <div class="arow"><button class="sum">${sumHTML(p._rx)}</button><div class="ar2"><button class="shb glit teal" aria-label="share">${SHARE_SVG}</button><button class="cmb">💬<small>${p._cc||''}</small></button><button class="rcb ${my?'on':''}">${my?my.emoji:'👍'}</button></div></div>
  <div class="cmbox hide"></div></div>`;}
@@ -833,7 +837,7 @@ async function loadComments(card,p){const box=card.querySelector('.cmbox');
  box.onclick=async ev=>{const w=ev.target.closest('.cmw');if(!w)return;
   if(ev.target.closest('.rep')){box.querySelectorAll('.cmw form').forEach(x=>x.remove());const holder=w.querySelector('.cma');holder.insertAdjacentHTML('afterend',form(w.dataset.top));const f=holder.nextElementSibling;bindForm(f);f.querySelector('input').focus();}
   else if(ev.target.closest('.cdel')){await sb.from('replies').delete().eq('id',w.dataset.id);loadComments(card,p);}};}
-function sharePost(p){const base=location.origin+location.pathname,url=base+'#/post/'+p._k+'/'+p.id,snip=(p.body||'').slice(0,140),inv=t('invite')+' '+base,text=(snip?snip+'\n':'')+(p.media_url?p.media_url+'\n':'')+url+'\n'+inv;
+function sharePost(p){const base=location.origin+location.pathname,url=p.custom_url||(base+'#/post/'+p._k+'/'+p.id),snip=(p.body||'').slice(0,140),inv=t('invite')+' '+base,text=(snip?snip+'\n':'')+(p.media_url?p.media_url+'\n':'')+url+'\n'+inv;
  const apps=[['WhatsApp','#25d366','💬','https://wa.me/?text='+enc(text)],['Facebook','#1877f2','f','https://www.facebook.com/sharer/sharer.php?u='+enc(url)+'&quote='+enc(inv)],['Telegram','#229ed9','✈','https://t.me/share/url?url='+enc(url)+'&text='+enc(snip+'\n'+inv)],['X / Twitter','#000','𝕏','https://twitter.com/intent/tweet?text='+enc(snip+'\n'+inv)+'&url='+enc(url)],['Instagram','#e1306c','📷','copy:https://www.instagram.com/'],['TikTok','#111','♪','copy:https://www.tiktok.com/'],['Snapchat','#fffc00','👻','copy:https://www.snapchat.com/']];
  const m=modal(`<div class="mh"><b>${esc(t('share'))}</b><button class="x">✕</button></div><div class="mb"><div class="fgrid">${apps.map((a,i)=>`<button data-i="${i}"><span style="width:44px;height:44px;border-radius:50%;background:${a[1]};color:${a[1]==='#fffc00'?'#000':'#fff'};display:inline-grid;place-items:center;font-size:22px;font-weight:800">${a[2]}</span>${a[0]}</button>`).join('')}<button data-i="m"><span>＋</span>${esc(t('more'))}</button><button data-i="c"><span>🔗</span>${esc(t('copyLink'))}</button></div><p style="margin:12px 0 0"><button class="btn-teal" id="shT" style="width:100%">🔁 ${esc(t('shareTimeline'))}</button></p></div>`,'mdl-s');
  const copy=async()=>{try{await navigator.clipboard.writeText(text);toast(t('copied'));}catch(_){prompt('',text);}};
@@ -842,13 +846,14 @@ function sharePost(p){const base=location.origin+location.pathname,url=base+'#/p
  m.querySelector('.fgrid').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;
   if(i==='c'){copy();}else if(i==='m'){nativeShare();}
   else{const u=apps[i][3];if(u.startsWith('copy:')){await copy();window.open(u.slice(5),'_blank','noopener');}else window.open(u,'_blank','noopener');}};
- m.querySelector('#shT').onclick=async()=>{const who=p._k==='page'?(p.pages&&p.pages.name):fullName(p.profiles);const error=await insertRow('posts',{author_id:ME.id,body:'🔁 '+who+(p.body?': '+p.body:''),feeling:'',media_url:p.media_url||null,media_type:p.media_type||null,visibility:'friends'});toast(error?error.message:t('posted'));m.close();};}
+ m.querySelector('#shT').onclick=async()=>{const who=p._k==='page'?(p.pages&&p.pages.name):fullName(p.profiles);const error=await insertRow('posts',{author_id:ME.id,body:'🔁 '+(who?who+': ':'')+(p.body||''),feeling:'',media_url:p.media_url||null,media_type:p.media_type||null,visibility:'friends'});toast(error?error.message:t('posted'));m.close();if(location.hash==='#/home')route();};}
 async function loadFeed(sel,o){o=o||{home:1};const box=$(sel);if(!box)return;
  if(o.home&&!o.authorId&&$('.hhero'))return loadHomeFeed(box);
  try{let list=await fetchPosts('post',{authorId:o.authorId});
   if(o.home){const {data:fl}=await sb.from('page_follows').select('page_id').eq('user_id',ME.id);const ids=(fl||[]).map(x=>x.page_id);if(ids.length){const pp=await fetchPosts('page',{pageIds:ids,limit:20});list=list.concat(pp).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));}}
   renderPosts(box,list);}catch(e){box.innerHTML=`<div class="card err">${esc(e.message||e)}</div>`;}}
 async function pageSinglePost(kind,id){const list=await fetchPosts(kind||'post',{id:+id});const b=$('#page');b.innerHTML='<div id="one"></div>';renderPosts($('#one'),list);if(list[0]){const c=$('#one .post');c.querySelector('.cmb').click();}}
+
 /* ---------- home page ---------- */
 Object.assign(I.en,{addCover:'Add cover',tabHome:'Home',tabProfile:'Profile',tabFriends:'Friends',tabPages:'Pages',tabGroups:'Groups',tabReels:'Reels',tabStories:'Stories',tabMsgr:'Great Messenger',createReel:'Create a Reel',createStory:'Create a Story',watchReels:'Watch reels',sugFriends:'Suggested Friends',sugPages:'Suggested Pages',sugGroups:'Suggested Groups',pymkT:'People you may know',homeFeed:'Home Feed',nothingYet:'Nothing to suggest yet.'});
 Object.assign(I.ur,{addCover:'کور شامل کریں',tabHome:'ہوم',tabProfile:'پروفائل',tabFriends:'دوست',tabPages:'پیجز',tabGroups:'گروپس',tabReels:'ریلز',tabStories:'اسٹوریز',tabMsgr:'گریٹ میسنجر',createReel:'ریل بنائیں',createStory:'اسٹوری بنائیں',watchReels:'ریلز دیکھیں',sugFriends:'تجویز کردہ دوست',sugPages:'تجویز کردہ پیجز',sugGroups:'تجویز کردہ گروپس',pymkT:'جنہیں آپ جانتے ہوں',homeFeed:'ہوم فیڈ',nothingYet:'ابھی کوئی تجویز نہیں۔'});
@@ -874,28 +879,36 @@ async function sugFriends(box){if(!box)return;
  box.innerHTML=data.map(p=>sugCard({id:p.id,href:'#/profile/'+p.id,img:p.avatar_url,ini:ini(p),title:fullName(p),sub:p.mutual_count>0?p.mutual_count+' '+t('mutual'):'',btn:t('addF')})).join('');
  sugBind(box,async(id,b)=>{const {error}=await sb.from('friendships').insert({requester:ME.id,addressee:id,status:'pending'});if(error){toast(error.message);return false;}b.textContent=t('sent');});}
 async function sugPages(box){if(!box)return;
- const [{data:all},{data:fl}]=await Promise.all([sb.from('pages').select('id,name,category,avatar_url,cover_url,owner_id,page_follows(count)').order('created_at',{ascending:false}).limit(30),sb.from('page_follows').select('page_id').eq('user_id',ME.id)]);
- const have=new Set((fl||[]).map(x=>x.page_id));const list=(all||[]).filter(g=>!have.has(g.id)&&g.owner_id!==ME.id).slice(0,12);
+ const [{data:all},{data:fl},{data:ad}]=await Promise.all([sb.from('pages').select('id,name,category,avatar_url,cover_url,owner_id,page_follows(count)').order('created_at',{ascending:false}).limit(40),sb.from('page_follows').select('page_id').eq('user_id',ME.id),sb.from('page_admins').select('page_id').eq('user_id',ME.id)]);
+ const have=new Set([...(fl||[]),...(ad||[])].map(x=>x.page_id));const list=(all||[]).filter(g=>!have.has(g.id)&&g.owner_id!==ME.id).slice(0,20);
  if(!list.length){box.innerHTML=`<small style="color:var(--mut)">${esc(t('nothingYet'))}</small>`;return;}
  box.innerHTML=list.map(g=>sugCard({id:g.id,href:'#/pages/'+g.id,img:g.cover_url||g.avatar_url,ini:(g.name||'?')[0],title:g.name,sub:g.category||'',btn:t('follow')})).join('');
  sugBind(box,async(id,b)=>{const {error}=await sb.from('page_follows').insert({page_id:+id,user_id:ME.id});if(error){toast(error.message);return false;}b.textContent=t('unfollow');});}
 async function sugGroups(box){if(!box)return;
- const [{data:all},{data:mm}]=await Promise.all([sb.from('groups').select('id,name,description,privacy,cover_url,group_members(count)').order('created_at',{ascending:false}).limit(30),sb.from('group_members').select('group_id').eq('user_id',ME.id)]);
- const have=new Set((mm||[]).map(x=>x.group_id));const list=(all||[]).filter(g=>!have.has(g.id)).slice(0,12);
+ const [{data:all},{data:mm}]=await Promise.all([sb.from('groups').select('id,name,description,privacy,cover_url,owner_id,group_members(count)').order('created_at',{ascending:false}).limit(40),sb.from('group_members').select('group_id').eq('user_id',ME.id)]);
+ const have=new Set((mm||[]).map(x=>x.group_id));const list=(all||[]).filter(g=>!have.has(g.id)&&g.owner_id!==ME.id).slice(0,20);
  if(!list.length){box.innerHTML=`<small style="color:var(--mut)">${esc(t('nothingYet'))}</small>`;return;}
- box.innerHTML=list.map(g=>sugCard({id:g.id,href:'#/groups/'+g.id,img:g.cover_url,ini:(g.name||'?')[0],title:g.name,sub:((g.group_members&&g.group_members[0]&&g.group_members[0].count)||0)+' '+t('members'),btn:t('join')})).join('');
+ box.innerHTML=list.map(g=>sugCard({id:g.id,href:'#/groups/'+g.id,img:g.cover_url,ini:(g.name||'?')[0],title:g.name,sub:((g.group_members&&g.group_members[0]&&g.group_members[0].count)||0)+' '+t('members'),btn:g.privacy==='private'?t('reqJoin'):t('join')})).join('');
  sugBind(box,async(id,b)=>{const {error}=await sb.rpc('join_group',{gid:+id});if(error){toast(error.message);return false;}b.textContent='✓';});}
 async function reelsBlock(box){if(!box)return;
  const {data}=await sb.from('reels').select('id,video_url').order('created_at',{ascending:false}).limit(8);
  box.innerHTML=(data||[]).map(r=>`<a class="rth" href="#/reels"><video src="${esc(r.video_url)}#t=0.3" muted playsinline preload="metadata"></video></a>`).join('');}
 async function loadHomeFeed(box){if(!box)return;
  try{
-  const [fl,gm]=await Promise.all([sb.from('page_follows').select('page_id').eq('user_id',ME.id),sb.from('group_members').select('group_id,status').eq('user_id',ME.id)]);
-  const pids=(fl.data||[]).map(x=>x.page_id),gids=(gm.data||[]).filter(x=>x.status==='active').map(x=>x.group_id);
+  const [fl,pa,gm,og]=await Promise.all([
+    sb.from('page_follows').select('page_id').eq('user_id',ME.id),
+    sb.from('page_admins').select('page_id').eq('user_id',ME.id),
+    sb.from('group_members').select('group_id,status').eq('user_id',ME.id),
+    sb.from('groups').select('id').eq('owner_id',ME.id)
+  ]);
+  const pids=[...new Set([...(fl.data||[]),...(pa.data||[])].map(x=>x.page_id))];
+  const gids=[...new Set([...(gm.data||[]).filter(x=>x.status==='active').map(x=>x.group_id),...(og.data||[]).map(x=>x.id)])];
   const jobs=[fetchPosts('post',{limit:40})];
-  if(pids.length)jobs.push(fetchPosts('page',{pageIds:pids,limit:20}));
-  if(gids.length)jobs.push(fetchPosts('group',{groupIds:gids,limit:20}).catch(()=>[]));
-  const list=[].concat(...await Promise.all(jobs)).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  if(pids.length)jobs.push(fetchPosts('page',{pageIds:pids,limit:30}).catch(()=>[]));
+  if(gids.length)jobs.push(fetchPosts('group',{groupIds:gids,limit:30}).catch(()=>[]));
+  const allPosts=[].concat(...await Promise.all(jobs)).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  const seen=new Set();
+  const list=allPosts.filter(p=>{const k=p._k+':'+p.id;if(seen.has(k))return false;seen.add(k);return true;});
   const blk=(id,title,inner,extra)=>`<div class="card blk" id="${id}"><h3>${esc(title)}</h3>${inner}${extra||''}</div>`;
   const B={
    reel:blk('bkReel',t('createReel'),`<div class="hs" id="reelRow"></div>`,`<div style="margin-top:8px"><a class="gold" href="#/reels" style="display:block;text-align:center;text-decoration:none;padding:10px;border-radius:10px">🎞️ ${esc(t('createReel'))}</a></div>`),
@@ -910,6 +923,7 @@ async function loadHomeFeed(box){if(!box)return;
   box.innerHTML=html;bindPosts(box);
   reelsBlock($('#reelRow'));loadStrip();sugPages($('#sugP'));sugGroups($('#sugG'));sugFriends($('#sugF2'));
  }catch(e){box.innerHTML=`<div class="card err">${esc(e.message||e)}</div>`;}}
+
 /* ---------- composer ---------- */
 async function insertRow(tb,row){let error=null,fkTried=false;for(let i=0;i<10;i++){({error}=await sb.from(tb).insert(row));if(!error)return null;const msg=error.message||'';if(!fkTried&&/violates foreign key constraint "[a-z_]*author_id_fkey"/.test(msg)){fkTried=true;const {error:pe}=await sb.from('profiles').upsert({id:ME.id});if(pe)return pe;continue;}const mm=/Could not find the '([^']+)' column/.exec(msg);if(mm&&mm[1]!=='author_id'&&mm[1] in row){delete row[mm[1]];continue;}const nn=/null value in column "([^"]+)"/.exec(msg);if(nn&&nn[1]!=='author_id'&&row[nn[1]]===null){row[nn[1]]='';continue;}break;}return error;}
 function openComposer(target){target=target||{kind:'post'};
@@ -950,6 +964,7 @@ function openComposer(target){target=target||{kind:'post'};
   catch(e){toast(e.message||String(e));}btn.disabled=false;};
  if(target.start==='ph')q('#bPh').click();else if(target.start==='ds')q('#bDs').click();else if(target.start==='fe')q('#bFe').click();
  else setTimeout(()=>ta.focus(),50);}
+
 /* ---------- photo editor ---------- */
 const FILT={none:{},vivid:{s:35,c:10},warm:{w:30,s:10},cool:{w:-30,s:5},bw:{s:-100,c:10},sepia:{sep:.85,c:5},fade:{f:.3,c:-10,b:5},dramatic:{c:35,s:-15,b:-8,v:45},noir:{s:-100,c:40,v:50},bright:{b:18,s:10},vintage:{sep:.45,f:.25,w:15,v:30},pop:{c:20,s:50},golden:{w:45,b:5,s:12},matte:{f:.4,s:-10,c:-5}};
 const FNAME={none:'Original',vivid:'Vivid',warm:'Warm',cool:'Cool',bw:'B&W',sepia:'Sepia',fade:'Fade',dramatic:'Drama',noir:'Noir',bright:'Bright',vintage:'Vintage',pop:'Pop',golden:'Golden',matte:'Matte'};
@@ -1116,8 +1131,8 @@ async function pageFriends(){
 }
 
 /* ---------------- profile + settings (v3) ---------------- */
-Object.assign(I.en,{editProfile:'Edit profile',changeCover:'📷 Change cover',about:'About',photosT:'Photos',postsT:'Posts',city:'City',work:'Work',education:'Education',noPhotos:'No photos yet.',friendsHidden:'This person keeps the friends list private.',friendBtn:'Friends ✓',reqSent:'Request sent',settingsT:'Settings',profileInfo:'Profile information',firstN:'First name',lastN:'Last name',photosSet:'Profile & cover photo',changeAvatar:'Change profile photo',privacyT:'Privacy',defAudience:'Who can see my new posts by default',friendsVis:'Who can see my friends list',pEveryone:'Everyone',pFriends:'Friends',pOnlyMe:'Only me',privNote:'Only you can edit or delete your posts and photos, and nobody can post on your profile without your permission.',langT:'Language',saved2:'Saved',confirmDel:'Delete this?'});
-Object.assign(I.ur,{editProfile:'پروفائل ایڈٹ کریں',changeCover:'📷 کور بدلیں',about:'تعارف',photosT:'تصاویر',postsT:'پوسٹس',city:'شہر',work:'کام',education:'تعلیم',noPhotos:'ابھی کوئی تصویر نہیں۔',friendsHidden:'اس شخص نے دوستوں کی فہرست نجی رکھی ہے۔',friendBtn:'دوست ✓',reqSent:'درخواست بھیج دی',settingsT:'سیٹنگز',profileInfo:'پروفائل کی معلومات',firstN:'پہلا نام',lastN:'آخری نام',photosSet:'پروفائل اور کور فوٹو',changeAvatar:'پروفائل فوٹو بدلیں',privacyT:'پرائیویسی',defAudience:'میری نئی پوسٹ ڈیفالٹ طور پر کون دیکھے',friendsVis:'میرے دوستوں کی فہرست کون دیکھے',pEveryone:'سب',pFriends:'دوست',pOnlyMe:'صرف میں',privNote:'آپ کی پوسٹس اور تصاویر صرف آپ ہی ایڈٹ یا حذف کر سکتے ہیں، اور آپ کی اجازت کے بغیر کوئی آپ کی پروفائل پر پوسٹ نہیں کر سکتا۔',langT:'زبان',saved2:'محفوظ ہو گیا',confirmDel:'کیا حذف کریں؟'});
+Object.assign(I.en,{editProfile:'Edit profile',changeCover:'📷 Change cover',about:'About',photosT:'Photos',postsT:'Posts',city:'City',work:'Work',education:'Education',noPhotos:'No photos yet.',friendsHidden:'This person keeps the friends list private.',friendBtn:'Friends ✓',reqSent:'Request sent',settingsT:'Settings',profileInfo:'Profile information',firstN:'First name',lastN:'Last name',photosSet:'Profile & cover photo',changeAvatar:'Change profile photo',privacyT:'Privacy',defAudience:'Who can see my new posts by default',friendsVis:'Who can see my friends list',pagesGroupsVis:'Who can see my liked & followed pages and groups',pagesGroupsHidden:'This person keeps liked & followed pages and groups private.',pagesGroupsT:'Pages & Groups',pEveryone:'Everyone',pFriends:'Friends',pOnlyMe:'Only me',privNote:'Only you can edit or delete your posts and photos, and nobody can post on your profile without your permission.',langT:'Language',saved2:'Saved',confirmDel:'Delete this?'});
+Object.assign(I.ur,{editProfile:'پروفائل ایڈٹ کریں',changeCover:'📷 کور بدلیں',about:'تعارف',photosT:'تصاویر',postsT:'پوسٹس',city:'شہر',work:'کام',education:'تعلیم',noPhotos:'ابھی کوئی تصویر نہیں۔',friendsHidden:'اس شخص نے دوستوں کی فہرست نجی رکھی ہے۔',friendBtn:'دوست ✓',reqSent:'درخواست بھیج دی',settingsT:'سیٹنگز',profileInfo:'پروفائل کی معلومات',firstN:'پہلا نام',lastN:'آخری نام',photosSet:'پروفائل اور کور فوٹو',changeAvatar:'پروفائل فوٹو بدلیں',privacyT:'پرائیویسی',defAudience:'میری نئی پوسٹ ڈیفالٹ طور پر کون دیکھے',friendsVis:'میرے دوستوں کی فہرست کون دیکھے',pagesGroupsVis:'میرے لائیک/فالو کیے ہوئے پیجز اور گروپس کون دیکھ سکتا ہے',pagesGroupsHidden:'اس شخص نے لائیک اور فالو کیے ہوئے پیجز اور گروپس کی فہرست نجی رکھی ہے۔',pagesGroupsT:'پیجز اور گروپس',pEveryone:'سب',pFriends:'دوست',pOnlyMe:'صرف میں',privNote:'آپ کی پوسٹس اور تصاویر صرف آپ ہی ایڈٹ یا حذف کر سکتے ہیں، اور آپ کی اجازت کے بغیر کوئی آپ کی پروفائل پر پوسٹ نہیں کر سکتا۔',langT:'زبان',saved2:'محفوظ ہو گیا',confirmDel:'کیا حذف کریں؟'});
 function setMeAv(){const e=$('#meAv');if(!e)return;e.textContent=PROFILE&&PROFILE.avatar_url?'':ini(PROFILE);e.style.backgroundImage=PROFILE&&PROFILE.avatar_url?`url('${cssUrl(PROFILE.avatar_url)}')`:'';}
 function pickFile(accept,capture){return new Promise(r=>{const i=document.createElement('input');i.type='file';i.accept=accept||'image/*';if(capture)i.setAttribute('capture',capture);i.onchange=()=>r(i.files[0]||null);i.click();});}
 Object.assign(I.en,{seeAll:'See all',takePhoto:'Take a photo',fromGallery:'Choose from gallery',intro:'Intro',addToStory:'Add to story'});
@@ -1138,6 +1153,7 @@ async function changeImg(col,ratio,table,idv,after){const src=await askSource();
 const photoBg=u=>u?`background-image:url('${cssUrl(u)}')`:'';
 async function pageProfile(id,sub){id=id||ME.id;const mine=id===ME.id;
  let {data:p}=await sb.from('profiles').select('*').eq('id',id).maybeSingle();if(!p&&mine)p=PROFILE;if(!p){$('#page').innerHTML='<div class="card empty">—</div>';return;}
+ if(mine&&PROFILE&&PROFILE.pr_pages&&!p.pr_pages)p.pr_pages=PROFILE.pr_pages;
  let rel=null;if(!mine){const {data}=await sb.from('friendships').select('id,requester,addressee,status').or(`and(requester.eq.${ME.id},addressee.eq.${id}),and(requester.eq.${id},addressee.eq.${ME.id})`).limit(1);rel=data&&data[0];}
  const isF=mine||(rel&&rel.status==='accepted');
  let act='';
@@ -1149,7 +1165,7 @@ async function pageProfile(id,sub){id=id||ME.id;const mine=id===ME.id;
  if(canFr){try{const {data:fd}=await sb.rpc('profile_friends',{uid:id});fr=fd||[];}catch(_){}}
  $('#page').innerHTML=`<div class="card" style="padding:0;overflow:hidden"><div class="cover" style="${photoBg(p.cover_url)}">${mine?`<button class="camb cam" id="cc">${esc(t('changeCover'))}</button>`:''}</div>
   <div class="phead"><div class="avw">${av(p,'big')}${mine?'<button class="camb" id="ca">📷</button>':''}</div><div class="grow"><div class="pgt fname">${esc(fullName(p))}</div>${canFr?`<div class="vis" style="font-weight:600">${fr.length} ${esc(t('navFriends'))}</div>`:''}<div style="color:var(--mut)">${esc(p.bio||'')}</div></div><div class="sbtn">${act}</div></div>
-  ${locked?'':`<div class="ptabs">${[['posts',t('postsT')],['about',t('about')],['friends',t('navFriends')],['photos',t('photosT')]].map(x=>`<button data-t="${x[0]}" class="${tab===x[0]?'on':''}">${esc(x[1])}</button>`).join('')}</div>`}</div><div id="pc"></div>`;
+  ${locked?'':`<div class="ptabs">${[['posts',t('postsT')],['about',t('about')],['friends',t('navFriends')],['photos',t('photosT')],['pgs',t('pagesGroupsT')]].map(x=>`<button data-t="${x[0]}" class="${tab===x[0]?'on':''}">${esc(x[1])}</button>`).join('')}</div>`}</div><div id="pc"></div>`;
  $$('.ptabs button').forEach(b=>b.onclick=()=>{location.hash='#/profile/'+id+'/'+b.dataset.t;});
  if(mine){$('#cc').onclick=()=>changeImg('cover',16/6,'profiles',ME.id);$('#ca').onclick=()=>changeImg('avatar',1,'profiles',ME.id);$('#np').onclick=()=>openComposer({kind:'post'});}
  else{const fa=$('#fa');if(fa)fa.onclick=async()=>{const {error}=await sb.from('friendships').insert({requester:ME.id,addressee:id,status:'pending'});if(error)toast(error.message);else route();};
@@ -1174,6 +1190,15 @@ async function pageProfile(id,sub){id=id||ME.id;const mine=id===ME.id;
   const rel={};(mr||[]).forEach(r=>{rel[r.requester===ME.id?r.addressee:r.requester]=r.status;});
   pc.innerHTML=`<div class="grid2">${(data||[]).map(f=>`<div class="card"><div class="pr" data-u="${f.id}"><a href="#/profile/${f.id}" style="text-decoration:none">${av(f)}</a><a class="grow nm" href="#/profile/${f.id}" style="text-decoration:none;color:inherit">${esc(fullName(f))}</a>${f.id===ME.id?'':rel[f.id]==='accepted'?`<span class="badge">${esc(t('friendBtn'))}</span>`:rel[f.id]?`<span class="vis">${esc(t('reqSent'))}</span>`:`<button class="btn-teal mini af">${esc(t('addF'))}</button>`}</div></div>`).join('')||`<div class="empty">${esc(t('noFriends'))}</div>`}</div>`;
   pc.onclick=async e=>{const b=e.target.closest('.af');if(!b)return;b.disabled=true;const u=b.closest('.pr').dataset.u;const {error}=await sb.from('friendships').insert({requester:ME.id,addressee:u,status:'pending'});if(error){toast(error.message);b.disabled=false;return;}b.outerHTML=`<span class="vis">${esc(t('reqSent'))}</span>`;};}
+ else if(tab==='pgs'){
+  const pvis=p.pr_pages||'public';
+  if(!mine&&(pvis==='only_me'||(pvis==='friends'&&!isF))){pc.innerHTML=`<div class="card empty">🔒 ${esc(t('pagesGroupsHidden'))}</div>`;return;}
+  const [{data:fl},{data:gm}]=await Promise.all([sb.from('page_follows').select('page_id,pages(id,name,category,avatar_url,cover_url)').eq('user_id',id),sb.from('group_members').select('group_id,groups(id,name,privacy,cover_url)').eq('user_id',id).eq('status','active')]);
+  const fp=(fl||[]).map(x=>x.pages).filter(Boolean);
+  const fg=(gm||[]).map(x=>x.groups).filter(Boolean).filter(g=>mine||g.privacy!=='private');
+  pc.innerHTML=`<div class="card"><h3>📑 ${esc(t('followedPages'))} (${fp.length})</h3>${fp.map(g=>`<a class="pr" href="#/pages/${g.id}" style="text-decoration:none;color:inherit">${av({first_name:g.name,avatar_url:g.avatar_url||g.cover_url})}<div class="grow nm">${esc(g.name)}<div class="ms">${esc(g.category||'')}</div></div></a>`).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`}</div>
+  <div class="card"><h3>👪 ${esc(t('followedGroups'))} (${fg.length})</h3>${fg.map(g=>`<a class="pr" href="#/groups/${g.id}" style="text-decoration:none;color:inherit">${av({first_name:g.name,avatar_url:g.cover_url})}<div class="grow nm">${g.privacy==='private'?'🔒 ':'🌍 '}${esc(g.name)}</div></a>`).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`}</div>`;
+ }
  else{const {data}=await sb.from('posts').select('id,media_url,media_type').eq('author_id',id).not('media_url','is',null).order('created_at',{ascending:false}).limit(60);
   const im=(data||[]).filter(x=>x.media_type!=='video');pc.innerHTML=`<div class="card"><div class="pg">${im.map(x=>`<a href="#/post/post/${x.id}" style="background-image:url('${cssUrl(x.media_url)}')"></a>`).join('')||`<div class="empty" style="grid-column:1/-1">${esc(t('noPhotos'))}</div>`}</div></div>`;}}
 async function pageSettings(){const p=PROFILE;const sel=(id,v)=>`<select id="${id}"><option value="public" ${v==='public'?'selected':''}>${esc(t('pEveryone'))}</option><option value="friends" ${v==='friends'?'selected':''}>${esc(t('pFriends'))}</option><option value="only_me" ${v==='only_me'?'selected':''}>${esc(t('pOnlyMe'))}</option></select>`;
@@ -1184,57 +1209,79 @@ async function pageSettings(){const p=PROFILE;const sel=(id,v)=>`<select id="${i
   <button class="gold" id="spi">${esc(t('save'))}</button></div>
  <div class="card"><h3>${esc(t('photosSet'))}</h3><div class="sbtn"><button class="btn-teal" id="sa">📷 ${esc(t('changeAvatar'))}</button><button class="btn-gray" id="sv">${esc(t('changeCover'))}</button></div></div>
  <div class="card"><h3>🔒 ${esc(t('privacyT'))}</h3><div class="fld"><label>${esc(t('defAudience'))}</label><select id="sd"><option value="public" ${p.pr_default==='public'?'selected':''}>${t('vPublic')}</option><option value="fof" ${p.pr_default==='fof'?'selected':''}>${t('vFof')}</option><option value="friends" ${!p.pr_default||p.pr_default==='friends'?'selected':''}>${t('vFriends')}</option><option value="only_me" ${p.pr_default==='only_me'?'selected':''}>${t('vMe')}</option></select></div>
-  <div class="fld"><label>${esc(t('friendsVis'))}</label>${sel('sfv',p.pr_friends||'friends')}</div><div class="fld"><label>🔒 ${esc(t('lockT'))}</label><select id="slk"><option value="0" ${p.locked?'':'selected'}>${esc(t('lockOff'))}</option><option value="1" ${p.locked?'selected':''}>${esc(t('lockOn'))}</option></select></div><p class="vis">${esc(t('privNote'))}</p><button class="gold" id="spp">${esc(t('save'))}</button></div>
+  <div class="fld"><label>${esc(t('friendsVis'))}</label>${sel('sfv',p.pr_friends||'friends')}</div>
+  <div class="fld"><label>${esc(t('pagesGroupsVis'))}</label>${sel('spgv',p.pr_pages||'public')}</div>
+  <div class="fld"><label>🔒 ${esc(t('lockT'))}</label><select id="slk"><option value="0" ${p.locked?'':'selected'}>${esc(t('lockOff'))}</option><option value="1" ${p.locked?'selected':''}>${esc(t('lockOn'))}</option></select></div><p class="vis">${esc(t('privNote'))}</p><button class="gold" id="spp">${esc(t('save'))}</button></div>
  <div class="card"><h3>🌐 ${esc(t('langT'))}</h3><div class="sbtn">${LANGS.map(l=>`<button class="btn-gray lg" data-l="${l[0]}">${l[1]}</button>`).join('')}</div></div>
- <div class="card"><button class="btn-gray" id="slo">${esc(t('logout'))}</button><p class="vis">Build v5 · 2026-12-14</p></div>`;
- const upd=async o=>{const {error}=await sb.from('profiles').update(o).eq('id',ME.id);if(error){toast(error.message);return;}Object.assign(PROFILE,o);$('#meNm').textContent=fullName(PROFILE);$('#who').textContent=fullName(PROFILE);toast(t('saved2'));};
+ <div class="card"><button class="btn-gray" id="slo">${esc(t('logout'))}</button><p class="vis">Build v6 · 2026-12-14</p></div>`;
+ const upd=async o=>{let {error}=await sb.from('profiles').update(o).eq('id',ME.id);
+  if(error&&'pr_pages' in o){const {pr_pages,...rest}=o;try{await sb.auth.updateUser({data:{pr_pages}});}catch(_){}({error}=await sb.from('profiles').update(rest).eq('id',ME.id));}
+  if(error){toast(error.message);return;}Object.assign(PROFILE,o);$('#meNm').textContent=fullName(PROFILE);$('#who').textContent=fullName(PROFILE);toast(t('saved2'));};
  $('#spi').onclick=()=>upd({first_name:$('#sf').value.trim()||p.first_name,last_name:$('#sl').value.trim()||p.last_name,bio:$('#sb').value.trim(),city:$('#sc').value.trim(),work:$('#sw').value.trim(),education:$('#se').value.trim()});
- $('#spp').onclick=()=>upd({pr_default:$('#sd').value,pr_friends:$('#sfv').value,locked:$('#slk').value==='1'});
+ $('#spp').onclick=()=>upd({pr_default:$('#sd').value,pr_friends:$('#sfv').value,pr_pages:$('#spgv').value,locked:$('#slk').value==='1'});
  $('#sa').onclick=()=>changeImg('avatar',1,'profiles',ME.id);$('#sv').onclick=()=>changeImg('cover',16/6,'profiles',ME.id);
  $$('.lg').forEach(b=>b.onclick=()=>setLang(b.dataset.l));$('#slo').onclick=()=>$('#logout').click();}
  
 /* ---------------- shared (pages + groups) ---------------- */
-Object.assign(I.en,{createPage:'Create a page',pageName:'Page name',category:'Category',follow:'Follow',unfollow:'Following ✓',followers:'followers',adminSet:'Admin settings',admins:'Admins',addAdmin:'Add admin',delPage:'Delete page',delGroup:'Delete group',reqJoin:'Request to join',pendingT:'Request pending',approve:'Approve',discussion:'Discussion',membersT:'Members',joinReq:'Join requests',promote:'Make admin',removeM:'Remove',discoverP:'Discover pages',myPages:'My pages',privNoteG:'This is a private group. Join to see the posts.',admin:'Admin',pickFriend:'Choose a friend…',saveCh:'Save changes',postPerm:'Who can post',pAdmins:'Admins only',pMembers:'All members',pFollowers:'All followers'});
-Object.assign(I.ur,{createPage:'پیج بنائیں',pageName:'پیج کا نام',category:'کیٹیگری',follow:'فالو کریں',unfollow:'فالو کر رہے ہیں ✓',followers:'فالوورز',adminSet:'ایڈمن سیٹنگز',admins:'ایڈمنز',addAdmin:'ایڈمن بنائیں',delPage:'پیج حذف کریں',delGroup:'گروپ حذف کریں',reqJoin:'شمولیت کی درخواست',pendingT:'درخواست زیرِ غور',approve:'منظور کریں',discussion:'گفتگو',membersT:'ممبرز',joinReq:'شمولیت کی درخواستیں',promote:'ایڈمن بنائیں',removeM:'ہٹائیں',discoverP:'پیجز تلاش کریں',myPages:'میرے پیجز',privNoteG:'یہ پرائیویٹ گروپ ہے۔ پوسٹس دیکھنے کے لیے شامل ہوں۔',admin:'ایڈمن',pickFriend:'کوئی دوست چنیں…',saveCh:'تبدیلیاں محفوظ کریں',postPerm:'پوسٹ کون کر سکتا ہے',pAdmins:'صرف ایڈمن',pMembers:'تمام ممبرز',pFollowers:'تمام فالوورز'});
+Object.assign(I.en,{createPage:'Create your New page',pageName:'Page name',category:'Category',follow:'Follow & Like',unfollow:'Following & Liked ✓',followers:'followers',adminSet:'Admin settings',admins:'Admins',addAdmin:'Add admin',delPage:'Delete page',delGroup:'Delete group',reqJoin:'Request to join',pendingT:'Request pending',approve:'Approve',discussion:'Discussion',membersT:'Members',joinReq:'Join requests',promote:'Make admin',removeM:'Remove',discoverP:'Follow & Like Pages',myPages:'My pages',followedPages:'Followings & Liked Pages',followedGroups:'Followed / Joined Groups',privNoteG:'This is a private group. Join to see the posts.',admin:'Admin',pickFriend:'Choose a friend…',saveCh:'Save changes',postPerm:'Who can post',pAdmins:'Admins only',pMembers:'All members',pFollowers:'All followers'});
+Object.assign(I.ur,{createPage:'اپنا نیا پیج بنائیں',pageName:'پیج کا نام',category:'کیٹیگری',follow:'فالو اور لائیک کریں',unfollow:'فالو اور لائیک شدہ ✓',followers:'فالوورز',adminSet:'ایڈمن سیٹنگز',admins:'ایڈمنز',addAdmin:'ایڈمن بنائیں',delPage:'پیج حذف کریں',delGroup:'گروپ حذف کریں',reqJoin:'شمولیت کی درخواست',pendingT:'درخواست زیرِ غور',approve:'منظور کریں',discussion:'گفتگو',membersT:'ممبرز',joinReq:'شمولیت کی درخواستیں',promote:'ایڈمن بنائیں',removeM:'ہٹائیں',discoverP:'فالو اور لائیک پیجز',myPages:'میرے پیجز',followedPages:'فالونگز اور لائیک شدہ پیجز',followedGroups:'فالو / جوائن کیے ہوئے گروپس',privNoteG:'یہ پرائیویٹ گروپ ہے۔ پوسٹس دیکھنے کے لیے شامل ہوں۔',admin:'ایڈمن',pickFriend:'کوئی دوست چنیں…',saveCh:'تبدیلیاں محفوظ کریں',postPerm:'پوسٹ کون کر سکتا ہے',pAdmins:'صرف ایڈمن',pMembers:'تمام ممبرز',pFollowers:'تمام فالوورز'});
 function formModal(title,fields,onSave){const m=modal(`<div class="mh"><b>${esc(title)}</b><button class="x">✕</button></div><div class="mb">${fields}</div><div class="mf"><button class="gold" id="fs" style="width:100%">${esc(t('save'))}</button></div>`,'mdl-s');m.querySelector('#fs').onclick=async()=>{const b=m.querySelector('#fs');b.disabled=true;try{await onSave(m);}catch(e){toast(e.message||String(e));}b.disabled=false;};return m;}
-/* ⚙️ menu: kind = 'page' or 'group' -> settings, create new, my list, discover */
+/* ⚙️ menu: kind = 'page' or 'group' -> settings, create new, my list, followings/likes, discover */
 function gearMenu(kind,id,isA){
  const P=kind==='page';
- const m=modal(`<div class="mh"><b>⚙️ ${esc(t(P?'tabPages':'tabGroups'))}</b><button class="x">✕</button></div><div class="mb">${isA?`<button class="btn-teal" id="gA" style="width:100%;margin-bottom:8px">⚙️ ${esc(t('adminSet'))}</button>`:''}<button class="gold" id="gN" style="width:100%">${P?'🚩 '+esc(t('createPage')):'👪 '+esc(t('createGroup'))}</button><div class="pgt" style="font-size:17px;margin-top:14px">${esc(t(P?'myPages':'myGroups'))}</div><div id="gmine"><div class="empty">…</div></div><div class="pgt" style="font-size:17px;margin-top:10px">${esc(t(P?'discoverP':'discover'))}</div><div id="gdisc"></div></div>`,'mdl-s');
+ const m=modal(`<div class="mh"><b>⚙️ ${esc(t(P?'tabPages':'tabGroups'))}</b><button class="x">✕</button></div><div class="mb">${isA?`<button class="btn-teal" id="gA" style="width:100%;margin-bottom:8px">⚙️ ${esc(t('adminSet'))}</button>`:''}<button class="gold" id="gN" style="width:100%">${P?'🚩 '+esc(t('createPage')):'👪 '+esc(t('createGroup'))}</button>
+ <div class="pgt" style="font-size:17px;margin-top:14px">${esc(t(P?'myPages':'myGroups'))}</div><div id="gmine"><div class="empty">…</div></div>
+ <div class="cardh" style="margin-top:12px"><div class="pgt" style="font-size:17px">${esc(t(P?'followedPages':'followedGroups'))}</div><a href="#/profile/${ME.id}/pgs" id="gpriv">🔒 ${esc(t('privacyT'))}</a></div><div id="gfol"><div class="empty">…</div></div>
+ <div class="pgt" style="font-size:17px;margin-top:12px">${esc(t(P?'discoverP':'discover'))}</div><div id="gdisc"></div></div>`,'mdl-s');
  const q=s=>m.querySelector(s);
  if(q('#gA'))q('#gA').onclick=()=>{m.close();location.hash='#/'+(P?'pages':'groups')+'/'+id+'/adm';};
+ if(q('#gpriv'))q('#gpriv').onclick=()=>m.close();
  q('#gN').onclick=()=>{m.close();P?newPage():newGroup();};
  m.addEventListener('click',e=>{if(e.target.closest('a.pr'))m.close();});
- const row=(g)=>`<a class="pr" href="#/${P?'pages':'groups'}/${g.id}" style="text-decoration:none;color:inherit">${av({first_name:g.name,avatar_url:g.avatar_url||g.cover_url})}<div class="grow nm">${P?'':(g.privacy==='private'?'🔒 ':'🌍 ')}${esc(g.name)}<div class="ms">${esc(g.sub||'')}</div></div></a>`;
+ const row=(g,btn)=>`<div class="pr" data-gid="${g.id}"><a href="#/${P?'pages':'groups'}/${g.id}" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;flex:1;min-width:0">${av({first_name:g.name,avatar_url:g.avatar_url||g.cover_url})}<div class="grow nm">${P?'':(g.privacy==='private'?'🔒 ':'🌍 ')}${esc(g.name)}<div class="ms">${esc(g.sub||'')}</div></div></a>${btn||''}</div>`;
  (async()=>{try{
-  let all,mine;
-  if(P){const r=await sb.from('pages').select('id,name,category,avatar_url,cover_url,page_follows(count)').order('created_at',{ascending:false}).limit(60);
+  let all,owned,followed;
+  if(P){const r=await sb.from('pages').select('id,name,category,avatar_url,cover_url,owner_id,page_follows(count)').order('created_at',{ascending:false}).limit(100);
    const [{data:ad},{data:fl}]=await Promise.all([sb.from('page_admins').select('page_id').eq('user_id',ME.id),sb.from('page_follows').select('page_id').eq('user_id',ME.id)]);
-   mine=new Set([...(ad||[]),...(fl||[])].map(x=>x.page_id));
+   owned=new Set([...(ad||[]).map(x=>x.page_id),...(r.data||[]).filter(g=>g.owner_id===ME.id).map(g=>g.id)]);
+   followed=new Set((fl||[]).map(x=>x.page_id).filter(pid=>!owned.has(pid)));
    all=(r.data||[]).map(g=>Object.assign(g,{sub:(g.category||'')+' · '+((g.page_follows&&g.page_follows[0]&&g.page_follows[0].count)||0)+' '+t('followers')}));}
-  else{const r=await sb.from('groups').select('id,name,privacy,cover_url,group_members(count)').order('created_at',{ascending:false}).limit(60);
-   const {data:mm}=await sb.from('group_members').select('group_id').eq('user_id',ME.id).eq('status','active');
-   mine=new Set((mm||[]).map(x=>x.group_id));
+  else{const r=await sb.from('groups').select('id,name,privacy,cover_url,owner_id,group_members(count)').order('created_at',{ascending:false}).limit(100);
+   const {data:mm}=await sb.from('group_members').select('group_id,role,status').eq('user_id',ME.id).eq('status','active');
+   owned=new Set([...(mm||[]).filter(x=>x.role==='admin').map(x=>x.group_id),...(r.data||[]).filter(g=>g.owner_id===ME.id).map(g=>g.id)]);
+   followed=new Set((mm||[]).map(x=>x.group_id).filter(gid=>!owned.has(gid)));
    all=(r.data||[]).map(g=>Object.assign(g,{sub:((g.group_members&&g.group_members[0]&&g.group_members[0].count)||0)+' '+t('members')}));}
-  q('#gmine').innerHTML=all.filter(g=>mine.has(g.id)).map(row).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`;
-  q('#gdisc').innerHTML=all.filter(g=>!mine.has(g.id)).map(row).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`;
+  q('#gmine').innerHTML=all.filter(g=>owned.has(g.id)).map(g=>row(g)).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`;
+  q('#gfol').innerHTML=all.filter(g=>followed.has(g.id)).map(g=>row(g)).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`;
+  q('#gdisc').innerHTML=all.filter(g=>!owned.has(g.id)&&!followed.has(g.id)).map(g=>row(g,`<button class="btn-teal mini qact">${esc(P?t('follow'):(g.privacy==='private'?t('reqJoin'):t('join')))}</button>`)).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`;
+  q('#gdisc').onclick=async e=>{const b=e.target.closest('.qact');if(!b)return;b.disabled=true;const gid=+b.closest('.pr').dataset.gid;
+   if(P){const {error}=await sb.from('page_follows').insert({page_id:gid,user_id:ME.id});if(error){toast(error.message);b.disabled=false;return;}b.textContent='✓';}
+   else{const {error}=await sb.rpc('join_group',{gid});if(error){toast(error.message);b.disabled=false;return;}b.textContent='✓';}};
  }catch(e){q('#gmine').innerHTML=`<div class="err">${esc(e.message||e)}</div>`;}})();}
 
 /* ================= PAGES ================= */
 function newPage(){formModal(t('createPage'),`<div class="fld"><input type="text" id="pn" placeholder="${esc(t('pageName'))}"></div><div class="fld"><input type="text" id="pcat" placeholder="${esc(t('category'))}"></div><div class="fld"><textarea id="pd" rows="3" placeholder="${esc(t('gDesc'))}"></textarea></div><div class="fld"><label>${esc(t('postPerm'))}</label><select id="ppp"><option value="admins">${esc(t('pAdmins'))}</option><option value="followers">${esc(t('pFollowers'))}</option></select></div>`,async m=>{const name=m.querySelector('#pn').value.trim();if(!name)return;
  const {data,error}=await sb.from('pages').insert({name,category:m.querySelector('#pcat').value.trim(),description:m.querySelector('#pd').value.trim(),post_perm:m.querySelector('#ppp').value,owner_id:ME.id}).select().single();if(error)throw error;m.close();location.hash='#/pages/'+data.id;});}
 async function pagePages(){
- const [{data:ad},{data:fl}]=await Promise.all([sb.from('page_admins').select('page_id').eq('user_id',ME.id),sb.from('page_follows').select('page_id').eq('user_id',ME.id)]);
- const ids=[...new Set([...(ad||[]),...(fl||[])].map(x=>x.page_id))];
+ const [{data:own},{data:ad},{data:allP}]=await Promise.all([
+   sb.from('pages').select('id').eq('owner_id',ME.id).order('created_at',{ascending:false}),
+   sb.from('page_admins').select('page_id').eq('user_id',ME.id),
+   sb.from('pages').select('id,name,category,avatar_url,cover_url,owner_id,page_follows(count)').order('created_at',{ascending:false}).limit(50)
+ ]);
+ const myIds=[...new Set([...(own||[]).map(x=>x.id),...(ad||[]).map(x=>x.page_id)])];
  let last=0;try{last=+localStorage.getItem('gb_last_page')||0}catch(_){}
- const pick=ids.includes(last)?last:ids[0];
+ const pick=myIds.includes(last)?last:myIds[0];
  if(pick){location.replace('#/pages/'+pick);return;}
- $('#page').innerHTML=`<div style="text-align:end"><button class="btn-gray" id="np3">⚙️</button></div><div class="card empty">${esc(t('noGroups'))}<p><button class="gold" id="np4">🚩 ${esc(t('createPage'))}</button></p></div>`;
- $('#np3').onclick=()=>gearMenu('page',0,false);$('#np4').onclick=newPage;}
+ const others=(allP||[]).filter(g=>g.owner_id!==ME.id);
+ $('#page').innerHTML=`<div style="text-align:end"><button class="btn-gray" id="np3">⚙️</button></div>
+ <div class="card empty"><h3>🚩 ${esc(t('createPage'))}</h3><p><button class="gold" id="np4">🚩 ${esc(t('createPage'))}</button></p></div>
+ <div class="card"><h3>${esc(t('discoverP'))}</h3><div id="pDiscList">${others.map(g=>`<div class="pr" data-id="${g.id}"><a href="#/pages/${g.id}" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;flex:1;min-width:0">${av({first_name:g.name,avatar_url:g.avatar_url||g.cover_url})}<div class="grow nm">${esc(g.name)}<div class="ms">${esc(g.category||'')} · ${((g.page_follows&&g.page_follows[0]&&g.page_follows[0].count)||0)} ${esc(t('followers'))}</div></div></a><button class="btn-teal mini pfl">${esc(t('follow'))}</button></div>`).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`}</div></div>`;
+ $('#np3').onclick=()=>gearMenu('page',0,false);$('#np4').onclick=newPage;
+ $('#pDiscList').onclick=async e=>{const b=e.target.closest('.pfl');if(!b)return;b.disabled=true;const pid=+b.closest('.pr').dataset.id;const {error}=await sb.from('page_follows').insert({page_id:pid,user_id:ME.id});if(error){toast(error.message);b.disabled=false;return;}b.textContent=t('unfollow');};}
 async function pagePageView(id,sub){id=+id;try{localStorage.setItem('gb_last_page',id)}catch(_){}
  const {data:g}=await sb.from('pages').select('*').eq('id',id).single();if(!g){$('#page').innerHTML='<div class="card empty">—</div>';return;}
  const [{data:ad},{data:fl}]=await Promise.all([sb.from('page_admins').select('user_id,profiles(first_name,last_name,avatar_url)').eq('page_id',id),sb.from('page_follows').select('user_id').eq('page_id',id)]);
- const admins=ad||[],isA=admins.some(x=>x.user_id===ME.id),isO=g.owner_id===ME.id,fol=(fl||[]).some(x=>x.user_id===ME.id),tab=sub||'posts';
+ const admins=ad||[],isO=g.owner_id===ME.id,isA=isO||admins.some(x=>x.user_id===ME.id),fol=(fl||[]).some(x=>x.user_id===ME.id),tab=sub||'posts';
  const canPost=isA||(g.post_perm==='followers'&&fol);
  const tabs=[['posts',t('postsT')],['about',t('about')]];if(isA)tabs.push(['adm','⚙️ '+t('adminSet')]);
  $('#page').innerHTML=`<div class="card" style="padding:0;overflow:hidden"><div class="cover" style="${photoBg(g.cover_url)}"><button class="gearb" id="pgear">⚙️</button>${isA?`<button class="camb cam" id="pc1">${esc(t('changeCover'))}</button>`:''}</div>
@@ -1263,18 +1310,29 @@ async function pagePageView(id,sub){id=+id;try{localStorage.setItem('gb_last_pag
 function newGroup(){formModal(t('createGroup'),`<div class="fld"><input type="text" id="gn" placeholder="${esc(t('gName'))}"></div><div class="fld"><textarea id="gd" rows="3" placeholder="${esc(t('gDesc'))}"></textarea></div><div class="fld"><select id="gp"><option value="public">${t('gPublic')}</option><option value="private">${t('gPrivate')}</option></select></div><div class="fld"><label>${esc(t('postPerm'))}</label><select id="gpp"><option value="members">${esc(t('pMembers'))}</option><option value="admins">${esc(t('pAdmins'))}</option></select></div>`,async m=>{const name=m.querySelector('#gn').value.trim();if(!name)return;
  const {data,error}=await sb.from('groups').insert({name,description:m.querySelector('#gd').value.trim(),privacy:m.querySelector('#gp').value,post_perm:m.querySelector('#gpp').value,owner_id:ME.id}).select().single();if(error)throw error;m.close();location.hash='#/groups/'+data.id;});}
 async function pageGroups(){
- const {data:mm}=await sb.from('group_members').select('group_id').eq('user_id',ME.id).eq('status','active');
- const ids=(mm||[]).map(x=>x.group_id);
+ const [{data:own},{data:mm},{data:allG}]=await Promise.all([
+   sb.from('groups').select('id').eq('owner_id',ME.id).order('created_at',{ascending:false}),
+   sb.from('group_members').select('group_id,role,status').eq('user_id',ME.id).eq('status','active'),
+   sb.from('groups').select('id,name,privacy,cover_url,owner_id,group_members(count)').order('created_at',{ascending:false}).limit(50)
+ ]);
+ const myIds=[...new Set([...(own||[]).map(x=>x.id),...(mm||[]).filter(x=>x.role==='admin').map(x=>x.group_id)])];
  let last=0;try{last=+localStorage.getItem('gb_last_group')||0}catch(_){}
- const pick=ids.includes(last)?last:ids[0];
+ const pick=myIds.includes(last)?last:myIds[0];
  if(pick){location.replace('#/groups/'+pick);return;}
- $('#page').innerHTML=`<div style="text-align:end"><button class="btn-gray" id="gg">⚙️</button></div><div class="card empty">${esc(t('noGroups'))}<p><button class="gold" id="gn0">👪 ${esc(t('createGroup'))}</button></p></div>`;
- $('#gg').onclick=()=>gearMenu('group',0,false);$('#gn0').onclick=newGroup;}
+ const joinedIds=new Set((mm||[]).map(x=>x.group_id));
+ const joined=(allG||[]).filter(g=>joinedIds.has(g.id));
+ const others=(allG||[]).filter(g=>!joinedIds.has(g.id)&&g.owner_id!==ME.id);
+ $('#page').innerHTML=`<div style="text-align:end"><button class="btn-gray" id="gg">⚙️</button></div>
+ <div class="card empty"><h3>👪 ${esc(t('createGroup'))}</h3><p><button class="gold" id="gn0">👪 ${esc(t('createGroup'))}</button></p></div>
+ ${joined.length?`<div class="card"><h3>${esc(t('followedGroups'))}</h3>${joined.map(g=>`<a class="pr" href="#/groups/${g.id}" style="text-decoration:none;color:inherit">${av({first_name:g.name,avatar_url:g.cover_url})}<div class="grow nm">${g.privacy==='private'?'🔒 ':'🌍 '}${esc(g.name)}</div></a>`).join('')}</div>`:''}
+ <div class="card"><h3>${esc(t('discover'))}</h3><div id="gDiscList">${others.map(g=>`<div class="pr" data-id="${g.id}"><a href="#/groups/${g.id}" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;flex:1;min-width:0">${av({first_name:g.name,avatar_url:g.cover_url})}<div class="grow nm">${g.privacy==='private'?'🔒 ':'🌍 '}${esc(g.name)}<div class="ms">${((g.group_members&&g.group_members[0]&&g.group_members[0].count)||0)} ${esc(t('members'))}</div></div></a><button class="btn-teal mini gjn">${esc(g.privacy==='private'?t('reqJoin'):t('join'))}</button></div>`).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`}</div></div>`;
+ $('#gg').onclick=()=>gearMenu('group',0,false);$('#gn0').onclick=newGroup;
+ $('#gDiscList').onclick=async e=>{const b=e.target.closest('.gjn');if(!b)return;b.disabled=true;const gid=+b.closest('.pr').dataset.id;const {error}=await sb.rpc('join_group',{gid});if(error){toast(error.message);b.disabled=false;return;}b.textContent='✓';};}
 async function pageGroup(id,sub){id=+id;try{localStorage.setItem('gb_last_group',id)}catch(_){}
  const {data:g}=await sb.from('groups').select('*').eq('id',id).single();if(!g){$('#page').innerHTML='<div class="card empty">—</div>';return;}
  const {data:mem}=await sb.from('group_members').select('user_id,role,status,profiles(first_name,last_name,avatar_url)').eq('group_id',id);
  const all=mem||[],act=all.filter(x=>x.status==='active'),pend=all.filter(x=>x.status==='pending'),me=all.find(x=>x.user_id===ME.id);
- const isM=me&&me.status==='active',isA=isM&&me.role==='admin',isO=g.owner_id===ME.id,tab=sub||'disc';
+ const isO=g.owner_id===ME.id,isM=isO||(me&&me.status==='active'),isA=isO||(isM&&me.role==='admin'),tab=sub||'disc';
  const canPost=isM&&(g.post_perm!=='admins'||isA);
  const jb=isM?`<button class="btn-gray" id="gj">${esc(t('leave'))}</button>`:me&&me.status==='pending'?`<button class="btn-gray" id="gj">${esc(t('pendingT'))} ✕</button>`:`<button class="btn-teal" id="gj">${esc(g.privacy==='private'?t('reqJoin'):t('join'))}</button>`;
  const tabs=[['disc',t('discussion')],['mem',t('membersT')],['about',t('about')]];if(isA)tabs.push(['adm','⚙️ '+t('adminSet')]);
@@ -1305,165 +1363,149 @@ async function pageMessages(peer){
   const ps=await profilesByIds(await friendIds());
   $('#page').innerHTML=`<div class="card chat ${peer?'open':''}">
     <div class="list"><div style="font-weight:800;margin:4px 8px 8px">${esc(t('chats'))}</div>
-     ${ps.map(p=>`<a href="#/messages/${p.id}" class="${p.id===peer?'on':''}">${av(p)}<span>${esc(fullName(p))}</span></a>`).join('')||`<div class="empty">${esc(t('noFriends'))}</div>`}</div>
-    <div class="pane">${peer?`<div class="ph"><a class="back glit gld bk" style="text-decoration:none" href="#/messages"><svg width="30" height="30" viewBox="0 0 48 48"><path d="M30 8L14 24l16 16" fill="none" stroke="url(#gg)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span id="cn"></span></div>
-      <div class="msgs" id="msgs"></div>
-      <form id="mf"><input type="text" id="mi" placeholder="${esc(t('typeMsg'))}" autocomplete="off" required><button class="btn-teal">${esc(t('send'))}</button></form>`
-      :`<div class="empty" style="margin:auto">${esc(t('pickChat'))}</div>`}</div></div>`;
+     ${ps.map(p=>`<a href="#/messages/${p.id}" class="${p.id===peer?'on':''}">${av(p)}<span class="grow">${esc(fullName(p))}</span></a>`).join('')||`<div class="empty">${esc(t('noFriends'))}</div>`}
+    </div>
+    <div class="pane">
+      ${peer?`<div class="ph"><a class="btn-gray back" href="#/messages" style="text-decoration:none">←</a><span id="cPeer">…</span></div>
+        <div class="msgs" id="cMsgs"></div>
+        <form id="cForm"><input type="text" id="cIn" placeholder="${esc(t('typeMsg'))}" required autocomplete="off"><button class="btn-teal">${esc(t('send'))}</button></form>`
+      :`<div class="empty" style="margin:auto">${esc(t('pickChat'))}</div>`}
+    </div></div>`;
   if(!peer)return;
-  const pp=ps.find(p=>p.id===peer)||(await profilesByIds([peer]))[0]; $('#cn').textContent=fullName(pp);
-  let last=-1;
+  const {data:pr}=await sb.from('profiles').select('id,first_name,last_name').eq('id',peer).maybeSingle();
+  $('#cPeer').textContent=pr?fullName(pr):'';
   const load=async()=>{
-    const {data}=await sb.from('messages').select('id,sender,body,created_at')
-      .or(`and(sender.eq.${ME.id},receiver.eq.${peer}),and(sender.eq.${peer},receiver.eq.${ME.id})`).order('created_at').limit(300);
-    const box=$('#msgs'); if(!box||!data)return;
-    const sig=data.length?data[data.length-1].id:0; if(sig===last)return; last=sig;
-    box.innerHTML=data.map(m=>`<div class="bub ${m.sender===ME.id?'me':'th'}">${esc(m.body)}<small>${esc(when(m.created_at))}</small></div>`).join('');
-    box.scrollTop=box.scrollHeight;
+    const {data}=await sb.from('messages').select('*').or(`and(sender.eq.${ME.id},recipient.eq.${peer}),and(sender.eq.${peer},recipient.eq.${ME.id})`).order('created_at');
+    const b=$('#cMsgs'); if(!b)return;
+    const atBottom=b.scrollHeight-b.scrollTop-b.clientHeight<60;
+    b.innerHTML=(data||[]).map(m=>`<div class="bub ${m.sender===ME.id?'me':'th'}">${esc(m.body)}<small>${esc(when(m.created_at))}</small></div>`).join('');
+    if(atBottom)b.scrollTop=b.scrollHeight;
   };
-  await load();
-  $('#mf').onsubmit=async e=>{
-    e.preventDefault(); const v=$('#mi').value.trim(); if(!v)return; $('#mi').value='';
-    const {error}=await sb.from('messages').insert({sender:ME.id,receiver:peer,body:v});
-    if(error)toast(error.message); else {last=-1;load();}
+  await load(); $('#cMsgs').scrollTop=$('#cMsgs').scrollHeight;
+  POLL=setInterval(load,4000);
+  $('#cForm').onsubmit=async e=>{
+    e.preventDefault(); const v=$('#cIn').value.trim(); if(!v)return; $('#cIn').value='';
+    const {error}=await sb.from('messages').insert({sender:ME.id,recipient:peer,body:v});
+    if(error)toast(error.message); else{await load();$('#cMsgs').scrollTop=$('#cMsgs').scrollHeight;}
   };
-  POLL=setInterval(load,3000);
 }
 
-/* ---------------- stories ---------------- */
-const BG=['linear-gradient(160deg,#0b5d66,#3aa7b0)','linear-gradient(160deg,#a87a12,#f3d36b)','linear-gradient(160deg,#7b1fa2,#e040fb)','linear-gradient(160deg,#c62828,#ff8a65)','linear-gradient(160deg,#1a237e,#5c6bc0)','linear-gradient(160deg,#212121,#616161)'];
-async function fetchStories(){
-  const since=new Date(Date.now()-864e5).toISOString();
-  const {data}=await sb.from('stories').select('id,author_id,body,bg,media_url,created_at,profiles(first_name,last_name,avatar_url)').gte('created_at',since).order('created_at');
-  const g={}; (data||[]).forEach(s=>{(g[s.author_id]=g[s.author_id]||{author:s.profiles,id:s.author_id,items:[]}).items.push(s);});
-  return Object.values(g);
+/* ---------------- stories (24h) ---------------- */
+const BG=['linear-gradient(135deg,#0b5d66,#3aa7b0)','linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)','linear-gradient(135deg,#11998e,#38ef7d)','linear-gradient(135deg,#1e3c72,#2a5298)','linear-gradient(135deg,#232526,#414345)'];
+let STORY_GROUPS=[], SV_T=null;
+function closeViewer(){ if(SV_T){clearInterval(SV_T);SV_T=null;} const v=$('#sv'); if(v)v.remove(); }
+async function loadStrip(openUid){
+  const box=$('#strip'); if(!box)return;
+  const {data}=await sb.from('stories').select('id,author_id,body,media_url,bg_color,created_at,profiles(first_name,last_name,avatar_url)').gt('expires_at',new Date().toISOString()).order('created_at');
+  const map=new Map();
+  (data||[]).forEach(s=>{if(!map.has(s.author_id))map.set(s.author_id,{author:s.profiles,uid:s.author_id,items:[]});map.get(s.author_id).items.push(s);});
+  STORY_GROUPS=[...map.values()];
+  box.innerHTML=`<a class="stc" href="#/stories" style="background:linear-gradient(145deg,#06444b,#0e7a85)"><span class="av" style="background:#f3d36b;color:#2b1f00;border:0">＋</span><span>${esc(t('newStory'))}</span></a>`
+    +STORY_GROUPS.map((g,i)=>{const last=g.items[g.items.length-1];
+      return `<div class="stc" data-i="${i}" style="${last.media_url?`background-image:url('${cssUrl(last.media_url)}')`:`background:${last.bg_color||BG[0]}`}">${av(g.author)}<span>${esc(g.uid===ME.id?t('yourStory'):fullName(g.author))}</span></div>`;}).join('');
+  $$('#strip .stc[data-i]').forEach(el=>el.onclick=()=>openStory(+el.dataset.i,0));
+  if(openUid){const idx=STORY_GROUPS.findIndex(g=>g.uid===openUid);if(idx>=0)openStory(idx,0);}
 }
-const stStyle=s=>s.media_url?`background-image:url('${encodeURI(s.media_url)}')`:`background:${s.bg||BG[0]}`;
-let STG=[];
-async function loadStrip(){
-  STG=await fetchStories(); const box=$('#strip'); if(!box)return;
-  box.innerHTML=`<div class="stc" style="background:var(--tealbg);color:var(--teal);justify-content:center;align-items:center;text-align:center" onclick="location.hash='#/stories'">＋ ${esc(t('newStory'))}</div>`+
-   STG.map((g,i)=>`<div class="stc" data-i="${i}" style="${stStyle(g.items[0])}">${av(g.author)}<span>${esc(g.author?.first_name||'')}</span></div>`).join('');
-  $$('#strip .stc[data-i]').forEach(el=>el.onclick=()=>openViewer(+el.dataset.i));
+function openStory(gi,si){
+  closeViewer(); const g=STORY_GROUPS[gi]; if(!g)return;
+  if(si>=g.items.length){ if(gi+1<STORY_GROUPS.length)openStory(gi+1,0); return; }
+  if(si<0){ if(gi>0)openStory(gi-1,STORY_GROUPS[gi-1].items.length-1); return; }
+  const s=g.items[si], v=document.createElement('div'); v.className='sv'; v.id='sv';
+  v.innerHTML=`<div class="st" style="${s.media_url?`background-image:url('${cssUrl(s.media_url)}')`:`background:${s.bg_color||BG[0]}`}">
+    <div class="bars">${g.items.map((_,i)=>`<i><b style="width:${i<si?100:0}%"></b></i>`).join('')}</div>
+    <div class="sh">${av(g.author)}<div><b>${esc(fullName(g.author))}</b><div style="font-size:11px;opacity:.85">${esc(when(s.created_at))}</div></div></div>
+    <button class="x">✕</button><button class="sshare">🔁 ${esc(t('share'))}</button><div class="pv"></div><div class="nx"></div>
+    <div style="position:relative;z-index:1;text-shadow:0 2px 8px rgba(0,0,0,.7)">${esc(s.body)}</div></div>`;
+  document.body.appendChild(v);
+  v.querySelector('.x').onclick=closeViewer;
+  v.querySelector('.sshare').onclick=()=>{clearInterval(SV_T);SV_T=null;const base=location.origin+location.pathname;sharePost({_k:'story',id:s.id,body:s.body||'',media_url:s.media_url||null,media_type:s.media_url?'image':null,profiles:g.author,custom_url:base+'#/stories/'+g.uid});};
+  v.querySelector('.nx').onclick=()=>openStory(gi,si+1);
+  v.querySelector('.pv').onclick=()=>openStory(gi,si-1);
+  let p=0; const bar=v.querySelectorAll('.bars b')[si];
+  SV_T=setInterval(()=>{p+=2; if(bar)bar.style.width=p+'%'; if(p>=100)openStory(gi,si+1);},100);
 }
-async function pageStories(){
-  let bg=BG[0], file=null;
-  $('#page').innerHTML=`<div class="card"><h3>${esc(t('newStory'))}</h3>
-   <textarea id="stt" rows="3" placeholder="${esc(t('storyText'))}"></textarea>
-   <div class="colors">${BG.map((b,i)=>`<i data-b="${i}" class="${i?'':'on'}" style="background:${b}"></i>`).join('')}</div>
-   <div class="sbtn"><label class="btn-gray" style="cursor:pointer">${esc(t('addPhoto'))}<input type="file" id="stf" accept="image/*" hidden></label><button class="gold" id="stb">${esc(t('share'))}</button></div><div class="vis" id="stn"></div></div>
-   <div class="pgt">${esc(t('stories'))}</div><div class="grid2" id="stl"></div>`;
-  $$('.colors i').forEach(i=>i.onclick=()=>{bg=BG[+i.dataset.b];$$('.colors i').forEach(x=>x.classList.toggle('on',x===i));});
-  $('#stf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const b=await editImage(f,{ratio:9/16});if(b){file=new File([b],'story.jpg',{type:'image/jpeg'});$('#stn').textContent='✔ '+f.name;}};
-  $('#stb').onclick=async()=>{
-    const body=$('#stt').value.trim(); if(!body&&!file)return;
-    $('#stb').disabled=true;
-    try{ const url=file?await upload(file,'stories'):null;
-      const {error}=await sb.from('stories').insert({author_id:ME.id,body,bg,media_url:url}); if(error)throw error;
-      route();
-    }catch(err){toast(err.message||String(err));}
-    $('#stb').disabled=false;
+async function pageStories(openUid){
+  let bg=BG[0];
+  $('#page').innerHTML=`<div class="card"><div id="strip" class="strip"></div></div>
+    <div class="card"><h3>${esc(t('newStory'))}</h3>
+      <textarea id="stBody" rows="3" placeholder="${esc(t('storyText'))}"></textarea>
+      <div class="colors">${BG.map((c,i)=>`<i data-c="${c}" class="${i===0?'on':''}" style="background:${c}"></i>`).join('')}</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <label class="btn-gray" style="cursor:pointer">${esc(t('addPhoto'))}<input type="file" id="stFile" accept="image/*" hidden></label>
+        <span id="stFn" class="vis"></span>
+        <button class="gold" id="stPost" style="margin-inline-start:auto">${esc(t('share'))}</button>
+      </div></div>`;
+  loadStrip(openUid);
+  $$('.colors i').forEach(el=>el.onclick=()=>{$$('.colors i').forEach(x=>x.classList.remove('on'));el.classList.add('on');bg=el.dataset.c;});
+  $('#stFile').onchange=e=>$('#stFn').textContent=e.target.files[0]?.name||'';
+  $('#stPost').onclick=async()=>{
+    const body=$('#stBody').value.trim(), f=$('#stFile').files[0]; if(!body&&!f)return;
+    $('#stPost').disabled=true;
+    try{const media_url=f?await upload(f,'stories'):null;
+      const {error}=await sb.from('stories').insert({author_id:ME.id,body,media_url,bg_color:bg});
+      if(error)throw error; $('#stBody').value=''; $('#stFile').value=''; $('#stFn').textContent=''; loadStrip();
+    }catch(e){toast(e.message);}
+    $('#stPost').disabled=false;
   };
-  STG=await fetchStories();
-  $('#stl').innerHTML=STG.map((g,i)=>`<div class="stc" data-i="${i}" style="width:100%;height:200px;${stStyle(g.items[0])}">${av(g.author)}<span>${esc(fullName(g.author))}${g.id===ME.id?' · '+esc(t('yourStory')):''}</span></div>`).join('')||`<div class="empty" style="grid-column:1/-1">${esc(t('noStories'))}</div>`;
-  $$('#stl .stc').forEach(el=>el.onclick=()=>openViewer(+el.dataset.i));
-}
- function openMaker(kind,auto){
- const R=kind==='reel',st={blob:null,type:'',music:null,bg:BG[0],url:''};
- const m=modal(`<div class="mh"><b>${esc(t(R?'createReel':'createStory'))}</b><button class="x">✕</button></div><div class="mb"><div id="mp" style="min-height:200px;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden"></div>
- <textarea id="mt" rows="2" style="margin-top:8px" placeholder="${esc(t(R?'caption':'storyText'))}"></textarea>
- ${R?'':`<div class="colors">${BG.map((b,i)=>`<i data-b="${i}" style="background:${b}"></i>`).join('')}</div>`}
- <div class="sbtn"><button class="btn-teal" id="mg">🖼️ ${esc(t('fromGallery'))}</button><button class="btn-gray" id="mu">🎵</button></div><div class="vis" id="mn"></div></div>
- <div class="mf"><button class="gold" id="ms" style="width:100%">${esc(t('share'))}</button></div>`,'mdl-c');
- const q=s=>m.querySelector(s),pv=q('#mp');
- const show=()=>{pv.style.background=st.blob?'#000':st.bg;pv.innerHTML=st.blob?(st.type==='video'?`<video src="${st.url}" controls playsinline style="width:100%;max-height:340px"></video>`:`<img src="${st.url}" style="width:100%;max-height:340px;object-fit:contain">`):'';};
- const pick=async()=>{const f=await pickFile(R?'video/*':'image/*,video/*');if(!f)return;
-  if(f.type.startsWith('video/')){st.blob=f;st.type='video';}else{if(R)return toast('Video only');const b=await editImage(f,{ratio:9/16});if(!b)return;st.blob=b;st.type='image';}
-  st.url=URL.createObjectURL(st.blob);show();};
- q('#mg').onclick=pick;
- q('#mu').onclick=async()=>{const f=await pickFile('audio/*');if(f){st.music=f;q('#mn').textContent='🎵 '+f.name;}};
- const cl=q('.colors');if(cl)cl.onclick=e=>{const i=e.target.closest('i');if(i){st.bg=BG[+i.dataset.b];if(!st.blob)show();}};
- q('#ms').onclick=async()=>{const body=q('#mt').value.trim();if(R&&!st.blob)return toast(t('pickFile'));if(!st.blob&&!body)return;
-  const b=q('#ms');b.disabled=true;q('#mn').textContent=t('uploading');
-  try{const f=st.blob?(st.blob instanceof File?st.blob:new File([st.blob],'story.jpg',{type:'image/jpeg'})):null;
-   const url=f?await upload(f,R?'reels':'stories'):null,mu=st.music?await upload(st.music,'music'):null;
-   const err=R?await insertRow('reels',{author_id:ME.id,caption:body,video_url:url,music_url:mu}):await insertRow('stories',{author_id:ME.id,body,bg:st.bg,media_url:url,media_type:url?st.type:null,music_url:mu});
-   if(err)throw err;m.close();toast(t('posted'));route();}catch(e){toast(e.message||String(e));}b.disabled=false;};
- show();if(auto)pick();}
-let SVT=null;
-function closeViewer(){ clearTimeout(SVT); const v=$('#sv'); if(v)v.remove(); }
-function openViewer(gi){
-  closeViewer(); let g=STG[gi], k=0; if(!g)return;
-  const v=document.createElement('div'); v.className='sv'; v.id='sv'; document.body.appendChild(v);
-  const show=()=>{
-    clearTimeout(SVT); const s=g.items[k];
-    v.innerHTML=`<div class="st" style="${stStyle(s)}"><div class="bars">${g.items.map((_,i)=>`<i><b style="width:${i<k?100:0}%"></b></i>`).join('')}</div>
-      <div class="sh">${av(g.author)}<span>${esc(fullName(g.author))} · ${esc(when(s.created_at))}</span></div>
-      <button class="x">×</button><div class="pv"></div><div class="nx"></div>${esc(s.body||'')}</div>`;
-    const cur=v.querySelectorAll('.bars i b')[k]; requestAnimationFrame(()=>{cur.style.transition='width 5s linear';cur.style.width='100%';});
-    v.querySelector('.x').onclick=closeViewer; v.querySelector('.nx').onclick=next; v.querySelector('.pv').onclick=prev;
-    SVT=setTimeout(next,5000);
-  };
-  const next=()=>{ if(k<g.items.length-1){k++;show();} else if(gi<STG.length-1){gi++;g=STG[gi];k=0;show();} else closeViewer(); };
-  const prev=()=>{ if(k>0){k--;show();} else if(gi>0){gi--;g=STG[gi];k=0;show();} };
-  show();
 }
 
 /* ---------------- reels ---------------- */
 async function pageReels(){
-  let file=null;
-  $('#page').innerHTML=`<div class="card"><h3>${esc(t('newReel'))}</h3><input type="text" id="rc" placeholder="${esc(t('caption'))}">
-    <div class="sbtn"><label class="btn-gray" style="cursor:pointer">${esc(t('chooseVideo'))}<input type="file" id="rf" accept="video/*" hidden></label><button class="gold" id="rb">${esc(t('share'))}</button></div><div class="vis" id="rn"></div></div>
-    <div class="reels" id="rl"></div>`;
-  $('#rf').onchange=e=>{file=e.target.files[0]||null;$('#rn').textContent=file?file.name:'';};
-  $('#rb').onclick=async()=>{
-    if(!file){toast(t('pickFile'));return;}
-    $('#rb').disabled=true; $('#rn').textContent=t('uploading');
-    try{ const url=await upload(file,'reels');
-      const {error}=await sb.from('reels').insert({author_id:ME.id,caption:$('#rc').value.trim(),video_url:url}); if(error)throw error; route();
-    }catch(err){toast(err.message||String(err));$('#rb').disabled=false;$('#rn').textContent='';}
+  $('#page').innerHTML=`<div class="card"><h3>🎬 ${esc(t('newReel'))}</h3>
+    <div class="fld"><input type="text" id="rCap" placeholder="${esc(t('caption'))}"></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <label class="btn-gray" style="cursor:pointer">${esc(t('chooseVideo'))}<input type="file" id="rFile" accept="video/*" hidden></label>
+      <span id="rFn" class="vis"></span>
+      <button class="gold" id="rUp" style="margin-inline-start:auto">${esc(t('post'))}</button>
+    </div></div><div class="reels" id="rList"></div>`;
+  $('#rFile').onchange=e=>$('#rFn').textContent=e.target.files[0]?.name||'';
+  $('#rUp').onclick=async()=>{
+    const f=$('#rFile').files[0]; if(!f){toast(t('pickFile'));return;}
+    const btn=$('#rUp'); btn.disabled=true; btn.textContent=t('uploading');
+    try{const url=await upload(f,'reels');
+      const {error}=await sb.from('reels').insert({author_id:ME.id,video_url:url,caption:$('#rCap').value.trim()});
+      if(error)throw error; $('#rCap').value=''; $('#rFile').value=''; $('#rFn').textContent=''; loadReels();
+    }catch(e){toast(e.message);}
+    btn.disabled=false; btn.textContent=t('post');
   };
-  const {data,error}=await sb.from('reels').select('id,caption,video_url,created_at,author_id,profiles(first_name,last_name,avatar_url),reel_likes(user_id)').order('created_at',{ascending:false}).limit(30);
-  const box=$('#rl'); if(error){box.innerHTML=`<div class="card err">${esc(error.message)}</div>`;return;}
-  if(!data.length){box.innerHTML=`<div class="empty">${esc(t('noReels'))}</div>`;return;}
-  box.innerHTML=data.map(r=>{const liked=r.reel_likes.some(l=>l.user_id===ME.id);
-    return `<div class="reel" data-id="${r.id}"><video src="${esc(r.video_url)}" loop playsinline controls preload="metadata"></video>
-     <div class="cap"><b>${esc(fullName(r.profiles))}</b><br>${esc(r.caption||'')}</div>
-     <div class="rb"><button class="lk ${liked?'liked':''}">👍 ${r.reel_likes.length||''}</button>${r.author_id===ME.id?`<button class="dl">${esc(t('del'))}</button>`:''}</div></div>`;}).join('');
-  $$('#rl .reel').forEach(el=>{const id=+el.dataset.id;
-    el.querySelector('.lk').onclick=async()=>{
-      if(el.querySelector('.lk').classList.contains('liked'))await sb.from('reel_likes').delete().eq('reel_id',id).eq('user_id',ME.id);
-      else await sb.from('reel_likes').insert({reel_id:id,user_id:ME.id});
-      route();};
-    const dl=el.querySelector('.dl'); if(dl)dl.onclick=async()=>{if(!confirm(t('confirmDel')))return;await sb.from('reels').delete().eq('id',id);route();};
+  loadReels();
+}
+async function loadReels(){
+  const {data}=await sb.from('reels').select('id,author_id,video_url,caption,created_at,profiles(first_name,last_name),reel_likes(user_id)').order('created_at',{ascending:false}).limit(25);
+  const box=$('#rList'); if(!box)return;
+  if(!data||!data.length){box.innerHTML=`<div class="card empty">${esc(t('noReels'))}</div>`;return;}
+  const rMap={};data.forEach(r=>rMap[r.id]=r);
+  box.innerHTML=data.map(r=>{const liked=(r.reel_likes||[]).some(l=>l.user_id===ME.id);
+    return `<div class="reel" data-id="${r.id}"><video src="${esc(r.video_url)}" playsinline loop controls preload="metadata"></video>
+      <div class="cap"><b>${esc(fullName(r.profiles))}</b> · ${esc(r.caption)}</div>
+      <div class="rb"><button class="rl ${liked?'liked':''}">👍 ${(r.reel_likes||[]).length}</button><button class="rsh">🔁 ${esc(t('share'))}</button>${r.author_id===ME.id?`<button class="rd">🗑</button>`:''}</div></div>`;}).join('');
+  OBS=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target; e.isIntersecting?v.play().catch(()=>{}):v.pause();}),{threshold:.6});
+  $$('.reel video').forEach(v=>OBS.observe(v));
+  $$('.reel').forEach(el=>{const id=+el.dataset.id;
+    el.querySelector('.rl').onclick=async b=>{const on=b.target.classList.contains('liked');
+      if(on)await sb.from('reel_likes').delete().eq('reel_id',id).eq('user_id',ME.id);
+      else await sb.from('reel_likes').insert({reel_id:id,user_id:ME.id}); loadReels();};
+    el.querySelector('.rsh').onclick=()=>{const r=rMap[id],base=location.origin+location.pathname;if(r)sharePost({_k:'reel',id:r.id,body:r.caption||'',media_url:r.video_url,media_type:'video',profiles:r.profiles,custom_url:base+'#/reels'});};
+    const d=el.querySelector('.rd'); if(d)d.onclick=async()=>{await sb.from('reels').delete().eq('id',id);loadReels();};
   });
-  OBS=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target; if(e.isIntersecting)v.play().catch(()=>{}); else v.pause();}),{threshold:.7});
-  $$('#rl video').forEach(v=>OBS.observe(v));
 }
 
-/* ---------------- language menu ---------------- */
-const LANGS=[['en','English'],['ur','اردو'],['ar','العربية']];
-const LANG_SVG='<svg width="34" height="34" viewBox="0 0 48 48"><rect x="22" y="14" width="24" height="28" rx="5" fill="#fff" stroke="url(#gg)" stroke-width="3"/><text x="34" y="36" font-size="19" text-anchor="middle" fill="url(#gg)" font-weight="700">文</text><rect x="2" y="4" width="30" height="34" rx="5" fill="url(#gg)"/><text x="17" y="28" font-size="17" text-anchor="middle" fill="#2b1f00" font-family="Inter,sans-serif" font-weight="800">GB</text></svg>';
-function setLang(c){const s=$('#lang');s.value=c;s.dispatchEvent(new Event('change'));if(ME)route();}
-function langMenu(anchor){const old=$('.lmenu');if(old){old.remove();return;}const m=document.createElement('div');m.className='lmenu';m.innerHTML=LANGS.map(l=>`<button data-l="${l[0]}" class="${l[0]===lang?'on':''}">${l[1]}</button>`).join('');document.body.appendChild(m);
- const r=anchor.getBoundingClientRect();m.style.top=(r.bottom+6)+'px';m.style.left=Math.min(Math.max(8,r.left),innerWidth-m.offsetWidth-8)+'px';
- m.onclick=e=>{const b=e.target.closest('button');if(b){setLang(b.dataset.l);m.remove();}};setTimeout(()=>document.addEventListener('click',()=>m.remove(),{once:true}),0);}
-/* ---------------- password show/hide ---------------- */
-function pwEye(inp){const w=document.createElement('div');w.className='pwrap';inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
- const b=document.createElement('button');b.type='button';b.className='pweye';b.textContent='🙈';
- b.onclick=()=>{const show=inp.type==='password';inp.type=show?'text':'password';b.textContent=show?'🙉':'🙈';};w.appendChild(b);}
- document.addEventListener('contextmenu',e=>{if(e.target.closest('.arow,.rpk,button'))e.preventDefault();});
+/* ---------------- language button ---------------- */
+const LANGS=[['en','English'],['ur','اردو'],['ar','العربية'],['hi','हिन्दी'],['bn','বাংলা'],['tr','Türkçe'],['fa','فارسی'],['id','Bahasa Indonesia'],['es','Español'],['fr','Français'],['de','Deutsch'],['ru','Русский'],['zh','中文']];
+const GLOBE_SVG='<svg width="30" height="30" viewBox="0 0 48 48"><g fill="none" stroke="url(#tg)" stroke-width="4"><circle cx="24" cy="24" r="18"/><ellipse cx="24" cy="24" rx="8" ry="18"/><path d="M6 24h36M9 15h30M9 33h30"/></g></svg>';
+['#langBtn','#langBtn2'].forEach(s=>{const b=$(s);if(!b)return;b.innerHTML=GLOBE_SVG;b.onclick=e=>{e.stopPropagation();const ex=$('#lmenu');if(ex){ex.remove();return;}
+ const m=document.createElement('div');m.className='lmenu';m.id='lmenu';m.innerHTML=LANGS.map(l=>`<button data-l="${l[0]}" class="${l[0]===lang?'on':''}">${l[1]}</button>`).join('');document.body.appendChild(m);
+ const r=b.getBoundingClientRect();m.style.top=(r.bottom+6)+'px';m.style.left=Math.min(Math.max(8,r.left),innerWidth-165)+'px';
+ m.onclick=ev=>{const bt=ev.target.closest('button');if(!bt)return;m.remove();setLang(bt.dataset.l);};
+ setTimeout(()=>document.addEventListener('click',()=>m.remove(),{once:true}),0);};});
+async function setLang(l){try{localStorage.setItem('gb_lang_set','1')}catch(_){}applyLang(l);if(ME)route();if(ME&&PROFILE){await sb.from('profiles').update({language:l}).eq('id',ME.id);PROFILE.language=l;}}
 /* ---------------- start ---------------- */
-(async function init(){
-  let l='en'; try{l=localStorage.getItem('gb_lang')||'en'}catch(_){}
-  $('#lang').addEventListener('change',()=>{try{localStorage.setItem('gb_lang_set','1')}catch(_){}});
-  applyLang(I[l]?l:'en');
-  $$('input[type=password]').forEach(pwEye);
-  $$('.langbtn').forEach(b=>{b.innerHTML=LANG_SVG;b.onclick=e=>{e.stopPropagation();langMenu(b);};});
-  $('#tlang').value=TERMS[lang]?lang:'en'; renderTerms();
+(async()=>{
+  let saved='en'; try{saved=localStorage.getItem('gb_lang')||'en'}catch(_){}
+  applyLang(saved);
   if(!sb){showAuth('login');$('#lErr').textContent=t('errCfg');return;}
   const {data:{session}}=await sb.auth.getSession();
-  if(session) await boot(); else showAuth('login');
+  if(session)await boot(); else showAuth('login');
 })();
 </script>
 </body>
