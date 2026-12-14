@@ -1450,8 +1450,8 @@ function langMenu(anchor){const old=$('.lmenu');if(old){old.remove();return;}con
  m.onclick=e=>{const b=e.target.closest('button');if(b){setLang(b.dataset.l);m.remove();}};setTimeout(()=>document.addEventListener('click',()=>m.remove(),{once:true}),0);}
 /* ---------------- password show/hide ---------------- */
 function pwEye(inp){const w=document.createElement('div');w.className='pwrap';inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
- const b=document.createElement('button');b.type='button';b.className='pweye';b.textContent='🙉';
- b.onclick=()=>{const show=inp.type==='password';inp.type=show?'text':'password';b.textContent=show?'🙈':'🙉';};w.appendChild(b);}
+ const b=document.createElement('button');b.type='button';b.className='pweye';b.textContent='🙈';
+ b.onclick=()=>{const show=inp.type==='password';inp.type=show?'text':'password';b.textContent=show?'🙉':'🙉';};w.appendChild(b);}
  document.addEventListener('contextmenu',e=>{if(e.target.closest('.arow,.rpk,button'))e.preventDefault();});
 /* ---------------- start ---------------- */
 (async function init(){
