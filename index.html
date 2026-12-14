@@ -196,7 +196,7 @@ header.top .langbtn{background:rgba(255,255,255,.95)!important}
 .cover{height:clamp(130px,30vw,260px);background:linear-gradient(135deg,#06444b,#3aa7b0);background-size:cover;background-position:center;border-radius:10px 10px 0 0;position:relative}
 .cover .cam{position:absolute;bottom:10px;inset-inline-end:10px}
 .phead{margin-top:-46px;padding:0 14px 10px;display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
-.phead .av.big{border:4px solid #fff;position:relative}
+.phead .av.big{width:96px;height:96px;font-size:40px;border:4px solid #fff;position:relative}
 .camb{background:#e4e6eb;border:0;border-radius:18px;padding:6px 12px;font-weight:600;cursor:pointer}
 .avw{position:relative}.avw .camb{position:absolute;bottom:0;inset-inline-end:-4px;border-radius:50%;padding:6px 8px}
 .ptabs{display:flex;gap:4px;border-top:1px solid var(--ln);padding:4px 8px;overflow-x:auto}
@@ -263,8 +263,8 @@ header.top .logo b{background:linear-gradient(100deg,#fff2a8 0%,#f7c948 28%,#c98
 .cover{height:clamp(170px,40vw,320px)}
 .cover .cam{background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .phead{margin-top:-64px;padding:0 16px 12px;gap:16px;align-items:flex-end}
-.phead .av.big{width:128px;height:128px;font-size:52px;border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-.avw .camb{bottom:6px;inset-inline-end:2px;width:34px;height:34px;padding:0;display:grid;place-items:center;border:2px solid #fff;font-size:15px}
+.phead .av.big{width:132px;height:132px;font-size:52px;border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.avw .camb{bottom:6px;inset-inline-end:2px;width:30px;height:30px;padding:0;display:grid;place-items:center;border:2px solid #fff;font-size:13px}
 .phead .pgt.fname{font-size:34px;margin:0}
 .phead .grow{min-width:0}
 .ptabs{display:flex;overflow-x:auto;border-top:1px solid var(--ln);padding:0 8px;scrollbar-width:none}
@@ -272,14 +272,12 @@ header.top .logo b{background:linear-gradient(100deg,#fff2a8 0%,#f7c948 28%,#c98
 .ptabs button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:14px 16px;font-weight:700;font-size:15px;color:var(--mut);cursor:pointer;white-space:nowrap}
 .ptabs button.on{color:var(--teal);border-bottom-color:var(--teal)}
 @media(max-width:700px){
- .phead{flex-direction:column;align-items:center;text-align:center;margin-top:-70px}
- .phead .sbtn{width:100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
- .phead .sbtn>*{flex:1 1 140px;text-align:center}
- .phead .pgt.fname{font-size:30px}
+ .phead{flex-direction:column;align-items:flex-start;text-align:start;margin-top:-66px}
+ .phead .sbtn{width:100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
+ .phead .sbtn>*{flex:0 1 auto}
 }
 /* small camera badges */
 .hhero .hme .avw .camb{width:22px;height:22px;font-size:11px;bottom:0;inset-inline-end:-2px;border-width:2px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
-.phead .avw .camb{width:30px;height:30px;font-size:13px;bottom:8px;inset-inline-end:4px}
 /* home: no bottom bar, one-row quick actions */
 .layout.solo{padding-bottom:16px}
 .card .cq{flex-wrap:nowrap;gap:2px}
@@ -294,22 +292,18 @@ header.top .logo b{background:linear-gradient(100deg,#fff2a8 0%,#f7c948 28%,#c98
 .fsq .fp{display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:var(--teal) center/cover;color:#fff;font-size:30px;font-weight:700}
 .fsq small{display:block;margin-top:3px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pg3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px}.pg3 a{aspect-ratio:1;background:#ddd center/cover;border-radius:6px;display:block}
-.phead .av.big{width:132px;height:132px}
-@media(max-width:700px){
- .phead{flex-direction:column;align-items:flex-start;text-align:start;margin-top:-66px}
- .phead .sbtn{justify-content:flex-start}
- .phead .sbtn>*{flex:0 1 auto}
-}
 /* no bottom bar anywhere */
 .mnav{display:none!important}
 .layout,.layout.wide,.layout.solo{padding-bottom:16px}
 header.top{gap:8px}
 header.top .logo{margin-inline-end:auto}
- .arow,.arow *,.rpk,.rpk *,.cq,.htabs,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.arow,.arow *,.rpk,.rpk *,.cq,.htabs,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pmain>.card:has(#hc),#np{display:none}
-.gearb{position:absolute;top:10px;inset-inline-end:10px;z-index:3;background:rgba(255,255,255,.92);border:0;border-radius:50%;width:42px;height:42px;font-size:21px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.underbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px 4px;flex-wrap:wrap}
+.gearb{background:#e4e6eb;border:0;border-radius:50%;width:36px;height:36px;font-size:19px;cursor:pointer;display:grid;place-items:center}
 [dir=rtl] .bk svg{transform:scaleX(-1)}
 #backBtn{padding:2px 6px}
+.gb-badge{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#f3d36b;font-weight:800;font-size:12px;letter-spacing:-.5px;line-height:1}
 </style>
 </head>
 <body>
@@ -328,7 +322,7 @@ header.top .logo{margin-inline-end:auto}
 
   <div class="acard">
     <div class="topbar">
-      <button type="button" class="glit gld langbtn" id="langBtn"></button><select id="lang" class="hide">
+      <button type="button" class="langbtn" id="langBtn" aria-label="Language"></button><select id="lang" class="hide">
         <option value="en">English</option><option value="ur">اردو</option><option value="ar">العربية</option>
       </select>
       <span id="modeSw"></span>
@@ -339,7 +333,7 @@ header.top .logo{margin-inline-end:auto}
       <div class="fld"><input type="email" id="lEmail" data-ph="email" autocomplete="email" required></div>
       <div class="fld"><input type="password" id="lPass" data-ph="password" autocomplete="current-password" required></div>
       <div class="err" id="lErr"></div>
-      <button class="gold" style="width:100%" data-i="login"></button>
+      <button class="btn-teal" style="width:100%" data-i="login"></button>
       <p style="text-align:center"><button type="button" class="link" id="toSignup" data-i="createNew"></button></p>
       <p style="text-align:center"><button type="button" class="link" id="toVerify" data-i="haveCode"></button></p>
     </form>
@@ -353,7 +347,7 @@ header.top .logo{margin-inline-end:auto}
           <div class="fld"><input type="text" id="ln" data-ph="last" autocomplete="family-name" required></div>
         </div>
         <div class="err" id="e1"></div>
-        <button class="gold" style="width:100%" data-i="next"></button>
+        <button class="btn-teal" style="width:100%" data-i="next"></button>
         <p style="text-align:center"><button type="button" class="link" id="toLogin" data-i="have"></button></p>
       </form>
       <form id="s2" class="hide">
@@ -369,13 +363,13 @@ header.top .logo{margin-inline-end:auto}
         <div class="fld"><input type="email" id="em" data-ph="email" autocomplete="email" required></div>
         <div class="fld"><input type="password" id="pw" data-ph="newPass" minlength="8" autocomplete="new-password" required></div>
         <div class="err" id="e2"></div>
-        <div style="display:flex;gap:8px"><button type="button" class="btn-gray back" data-to="s1" data-i="back"></button><button class="gold" style="flex:1" data-i="next"></button></div>
+        <div style="display:flex;gap:8px"><button type="button" class="btn-gray back" data-to="s1" data-i="back"></button><button class="btn-teal" style="flex:1" data-i="next"></button></div>
       </form>
       <form id="s3" class="hide">
         <h2 data-i="contactsT"></h2><p class="sub" data-i="contactsD"></p>
         <label class="opt on" id="oAllow"><input type="radio" name="ct" value="1" checked><div><b data-i="allow"></b><div class="sub" style="margin:2px 0 0" data-i="allowD"></div></div></label>
         <label class="opt" id="oDeny"><input type="radio" name="ct" value="0"><div><b data-i="deny"></b><div class="sub" style="margin:2px 0 0" data-i="denyD"></div></div></label>
-        <div style="display:flex;gap:8px"><button type="button" class="btn-gray back" data-to="s2" data-i="back"></button><button class="gold" style="flex:1" data-i="next"></button></div>
+        <div style="display:flex;gap:8px"><button type="button" class="btn-gray back" data-to="s2" data-i="back"></button><button class="btn-teal" style="flex:1" data-i="next"></button></div>
       </form>
       <form id="s4" class="hide">
         <h2 data-i="termsT"></h2>
@@ -385,16 +379,15 @@ header.top .logo{margin-inline-end:auto}
         <p style="margin:8px 0"><button type="button" class="link hide" id="trBtn" data-i="transBtn"></button></p>
         <label class="chk"><input type="checkbox" id="agree"><span data-i="agree"></span></label>
         <div class="err" id="e4"></div>
-        <div style="display:flex;gap:8px"><button type="button" class="btn-gray back" data-to="s3" data-i="back"></button><button class="gold" style="flex:1" id="signBtn" data-i="signup" disabled></button></div>
+        <div style="display:flex;gap:8px"><button type="button" class="btn-gray back" data-to="s3" data-i="back"></button><button class="btn-teal" style="flex:1" id="signBtn" data-i="signup" disabled></button></div>
       </form>
-      <!-- verification code step -->
       <form id="sVerify" class="hide" autocomplete="off">
         <h2 data-i="checkMail"></h2>
         <p class="sub" data-i="checkMailD2"></p>
         <div class="fld"><input type="email" id="vEmail" data-ph="email" dir="ltr" autocomplete="email" required></div>
         <div class="fld"><input type="text" id="otp" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="12" data-ph="code" dir="ltr" required></div>
         <div class="err" id="eV"></div>
-        <button class="gold" style="width:100%" id="vBtn" data-i="verify"></button>
+        <button class="btn-teal" style="width:100%" id="vBtn" data-i="verify"></button>
         <p style="text-align:center"><button type="button" class="link" id="resend" data-i="resend"></button></p>
         <p style="text-align:center"><button type="button" class="link" id="vBack" data-i="back"></button></p>
       </form>
@@ -405,8 +398,8 @@ header.top .logo{margin-inline-end:auto}
 <!-- ===================== APP ===================== -->
 <div id="app" class="hide">
   <header class="top">
-    <button type="button" id="backBtn" class="glit gld bk" style="display:none" aria-label="back"><svg width="30" height="30" viewBox="0 0 48 48"><path d="M30 8L14 24l16 16" fill="none" stroke="url(#gg)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="logo" id="logo">Great <b>Book</b></div>
-    <div class="hdr-r"><button type="button" class="glit gld langbtn" id="langBtn2"></button><a class="btn-gray" href="#/settings" style="text-decoration:none">⚙️</a><span class="who" id="who" style="display:none"></span><button class="btn-gray" id="logout" style="display:none" data-i="logout"></button></div>
+    <button type="button" id="backBtn" class="btn-gray bk" style="display:none" aria-label="back"><svg width="24" height="24" viewBox="0 0 48 48"><path d="M30 8L14 24l16 16" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="logo" id="logo">Great <b>Book</b></div>
+    <div class="hdr-r"><button type="button" class="langbtn" id="langBtn2" aria-label="Language"></button><a class="btn-gray" href="#/settings" style="text-decoration:none">⚙️</a><span class="who" id="who" style="display:none"></span><button class="btn-gray" id="logout" style="display:none" data-i="logout"></button></div>
   </header>
   <div class="layout" id="layout">
     <aside class="col left">
@@ -433,7 +426,6 @@ header.top .logo{margin-inline-end:auto}
     <a data-page="messages" href="#/messages">💬</a><a data-page="reels" href="#/reels">🎬</a><a data-page="stories" href="#/stories">⭕</a><a data-page="profile" href="#/profile">👤</a>
   </nav>
 </div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>const SB_URL='https://rhjwtfosttbzexfdpkkm.supabase.co';
 const SB_KEY='sb_publishable_YLcBeQCBPEYA5IIcXY-axg_rys7a36R';
@@ -449,25 +441,53 @@ del:'Delete',report:'Report',reported:'Report sent. Thank you.',reportWhy:'Why a
 createGroup:'Create your New Group',gName:'Group name',gDesc:'Description',gPublic:'🌍 Public group',gPrivate:'🔒 Private group',myGroups:'My groups',discover:'Discover groups',join:'Join',leave:'Leave',members:'members',noGroups:'Nothing here yet.',writeGroup:'Write something to the group…',joinFirst:'Join the group to post.',open:'Open',
 chats:'Chats',typeMsg:'Type a message…',send:'Send',pickChat:'Choose a friend to start chatting.',
 newStory:'Create a story',storyText:'Write your story…',addPhoto:'📷 Add photo',share:'Share',noStories:'No stories in the last 24 hours.',yourStory:'Your story',stories:'Stories',
-newReel:'Upload a reel',caption:'Caption…',chooseVideo:'🎬 Choose video',noReels:'No reels yet.',uploading:'Uploading…',reels:'Reels',pickFile:'Please choose a file first.',checkMailD2:'Enter the verification code we sent to this email.',haveCode:'I already have a verification code',alreadyReg:'This email is already registered. Please log in.',rateLimit:'Too many emails were requested. Please wait a few minutes and try again.'},
+newReel:'Upload a reel',caption:'Caption…',chooseVideo:'🎬 Choose video',noReels:'No reels yet.',uploading:'Uploading…',reels:'Reels',pickFile:'Please choose a file first.',checkMailD2:'Enter the verification code we sent to this email.',haveCode:'I already have a verification code',alreadyReg:'This email is already registered. Please log in.',rateLimit:'Too many emails were requested. Please wait a few minutes and try again.',
+lockT:'Lock my profile',lockOff:'Off (public profile)',lockOn:'On (only friends see my posts, info and friends)',lockedMsg:'This profile is locked.',lockedHint:'Send a friend request to see their posts and details.',
+yourName:'Please enter your name',createYourPost:'Create your post',createPost:'Create post',addToPost:'Add to your post',photoVideo:'Photo/Video',designPost:'Design a post',greatFeelings:'Great Feelings',fonts:'Fonts & colors',feeling:'feeling',typeEmoji:'Type or paste any emoji from your keyboard',posted:'Posted',reply:'Reply',reactions:'Reactions',copyLink:'Copy link',copied:'Copied',invite:'Join me on GreatBook:',shareTimeline:'Share on my GreatBook timeline',more:'More apps…',editor:'Edit',done:'Done',filters:'Filters',adjust:'Adjust',crop:'Crop',draw:'Draw',text:'Text',stickers:'Stickers',background:'Background',addText:'＋ Add text',brightness:'Brightness',contrast:'Contrast',saturation:'Saturation',warmth:'Warmth',fade:'Fade',blur:'Blur',vignette:'Vignette',reset:'Reset',undo:'Undo',clear:'Clear',size:'Size',zoom:'Zoom',original:'Original',bold:'Bold',highlight:'Box',shadow:'Shadow',closeSel:'OK',defFont:'Default font',navPages:'Pages',navSettings:'Settings',noMedia:'Pick a photo or video',deletePost:'Delete',reportPost:'Report',
+addCover:'Add cover',tabHome:'Home',tabProfile:'Profile',tabFriends:'Friends',tabPages:'Pages',tabGroups:'Groups',tabReels:'Reels',tabStories:'Stories',tabMsgr:'Great Messenger',createReel:'Create a Reel',createStory:'Create a Story',watchReels:'Watch reels',sugFriends:'Suggested Friends',sugPages:'Suggested Pages',sugGroups:'Suggested Groups',pymkT:'People you may know',homeFeed:'Home Feed',nothingYet:'Nothing to suggest yet.',
+editProfile:'Edit profile',changeCover:'Add cover',about:'About',photosT:'Photos',postsT:'Posts',city:'City',work:'Work',education:'Education',noPhotos:'No photos yet.',friendsHidden:'This person keeps the friends list private.',friendBtn:'Friends ✓',reqSent:'Request sent',settingsT:'Settings',profileInfo:'Profile information',firstN:'First name',lastN:'Last name',photosSet:'Profile & cover photo',changeAvatar:'Change profile photo',privacyT:'Privacy',defAudience:'Who can see my new posts by default',friendsVis:'Who can see my friends list',pagesGroupsVis:'Who can see my liked & followed pages and groups',pagesGroupsHidden:'This person keeps liked & followed pages and groups private.',pagesGroupsT:'Pages & Groups',pEveryone:'Everyone',pFriends:'Friends',pOnlyMe:'Only me',privNote:'Only you can edit or delete your posts and photos, and nobody can post on your profile without your permission.',langT:'Language',saved2:'Saved',seeAll:'See all',takePhoto:'Take a photo',fromGallery:'Choose from gallery',intro:'Intro',addToStory:'Add to story',
+createPage:'Create your New page',pageName:'Page name',category:'Category',follow:'Follow & Like',unfollow:'Following & Liked ✓',followers:'followers',adminSet:'Admin settings',admins:'Admins',addAdmin:'Add admin',delPage:'Delete page',delGroup:'Delete group',reqJoin:'Join',pendingT:'Request pending',approve:'Approve',discussion:'Discussion',membersT:'Members',joinReq:'Join requests',promote:'Make admin',removeM:'Remove',discoverP:'Follow & Like Pages',myPages:'My pages',followedPages:'Followings & Liked Pages',followedGroups:'Followed / Joined Groups',privNoteG:'This is a private group. Join to see the posts.',admin:'Admin',pickFriend:'Choose a friend…',saveCh:'Save changes',postPerm:'Who can post',pAdmins:'Admins only',pMembers:'All members',pFollowers:'All followers'},
 ur:{tagline:'اپنے پیاروں سے جڑیں، شیئر کریں اور قریب رہیں۔',poster:'پوسٹر جلد آ رہا ہے',login:'لاگ اِن',createNew:'نیا اکاؤنٹ بنائیں',createAcc:'نیا اکاؤنٹ بنائیں',quick:'یہ آسان اور تیز ہے۔',first:'پہلا نام',last:'آخری نام',next:'آگے',have:'پہلے سے اکاؤنٹ ہے؟',aboutYou:'اپنے بارے میں',country:'ملک',birthday:'تاریخ پیدائش',gender:'جنس',female:'خاتون',male:'مرد',other:'دیگر',email:'ای میل',password:'پاس ورڈ',newPass:'نیا پاس ورڈ (کم از کم 8 حروف)',back:'پیچھے',contactsT:'رابطے',contactsD:'کیا گریٹ بک کو آپ کے رابطے استعمال کر کے دوست ڈھونڈنے کی اجازت ہے؟',allow:'اجازت دیں',allowD:'رابطوں سے جان پہچان کے لوگ تجویز ہوں گے۔',deny:'اجازت نہ دیں',denyD:'آپ بعد میں سیٹنگز میں بدل سکتے ہیں۔',termsT:'شرائط اور پالیسیاں',termsLang:'پڑھنے کی زبان (A–Z)',agree:'میں نے گریٹ بک کی شرائطِ استعمال اور پالیسیاں پڑھ لی ہیں اور قبول کرتا/کرتی ہوں۔',signup:'اکاؤنٹ بنائیں',checkMail:'اپنا ای میل دیکھیں',checkMailD:'ہم نے تصدیقی کوڈ بھیجا ہے:',code:'تصدیقی کوڈ',verify:'تصدیق کریں اور آگے بڑھیں',resend:'کوڈ دوبارہ بھیجیں',resent:'نیا کوڈ بھیج دیا گیا۔',badCode:'کوڈ غلط ہے یا اس کی میعاد ختم ہو گئی۔',wait:'{n} سیکنڈ انتظار کریں',transBtn:'🌐 گوگل ٹرانسلیٹ سے ترجمہ کریں',noNative:'مکمل سرکاری متن اردو، انگریزی اور عربی میں موجود ہے۔ یہاں انگریزی دکھائی جا رہی ہے؛ اپنی زبان میں ترجمے کے لیے نیچے دیا گیا لنک استعمال کریں۔',logout:'لاگ آؤٹ',navHome:'ہوم',navFriends:'دوست',navGroups:'گروپس',navMsg:'میسنجر',navReels:'ریلز',navStories:'سٹوریز',whatsOn:'آپ کیا سوچ رہے ہیں؟',vPublic:'🌍 پبلک',vFof:'👥 دوستوں کے دوست',vFriends:'👫 دوست',vMe:'🔒 صرف میں',post:'پوسٹ',requests:'دوستی کی درخواستیں',pymk:'جنہیں آپ جانتے ہوں گے',addF:'دوست بنائیں',sent:'درخواست بھیج دی',accept:'قبول کریں',decline:'حذف کریں',noReq:'کوئی درخواست نہیں۔',noPeople:'ابھی کوئی تجویز نہیں۔',like:'لائک',comment:'کمنٹ',writeC:'کمنٹ لکھیں…',mutual:'مشترکہ دوست',noPosts:'ابھی کوئی پوسٹ نہیں۔ پہلی پوسٹ آپ لکھیں!',errUnder:'منتخب ملک میں اکاؤنٹ بنانے کے لیے کم از کم {n} سال عمر ضروری ہے۔',errAge:'براہِ کرم تاریخ پیدائش چیک کریں۔',errTerms:'جاری رکھنے کے لیے ایگریمنٹ قبول کریں۔',errGeneric:'کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔',errCfg:'سرور سے رابطہ نہیں ہو سکا۔',invalid:'ای میل یا پاس ورڈ غلط ہے۔',unconfirmed:'پہلے اپنا ای میل تصدیق کریں۔',
 del:'حذف',report:'رپورٹ',reported:'رپورٹ بھیج دی گئی۔ شکریہ۔',reportWhy:'آپ اسے رپورٹ کیوں کر رہے ہیں؟',confirmDel:'کیا یہ پوسٹ حذف کریں؟',save:'محفوظ کریں',saved:'محفوظ ہو گیا',bio:'تعارف',bioPh:'اپنے بارے میں کچھ لکھیں…',myFriends:'میرے دوست',search:'لوگوں کو تلاش کریں…',msgBtn:'پیغام',unfriend:'ہٹائیں',noFriends:'ابھی کوئی دوست نہیں۔',noResults:'کوئی نتیجہ نہیں۔',
 createGroup:'اپنا نیا گروپ بنائیں',gName:'گروپ کا نام',gDesc:'تفصیل',gPublic:'🌍 پبلک گروپ',gPrivate:'🔒 پرائیویٹ گروپ',myGroups:'میرے گروپس',discover:'گروپس تلاش کریں',join:'شامل ہوں',leave:'چھوڑیں',members:'ممبرز',noGroups:'ابھی یہاں کچھ نہیں۔',writeGroup:'گروپ میں کچھ لکھیں…',joinFirst:'پوسٹ کرنے کے لیے گروپ میں شامل ہوں۔',open:'کھولیں',
 chats:'چیٹس',typeMsg:'پیغام لکھیں…',send:'بھیجیں',pickChat:'چیٹ شروع کرنے کے لیے کوئی دوست چنیں۔',
 newStory:'سٹوری بنائیں',storyText:'اپنی سٹوری لکھیں…',addPhoto:'📷 تصویر شامل کریں',share:'شیئر کریں',noStories:'پچھلے 24 گھنٹوں میں کوئی سٹوری نہیں۔',yourStory:'آپ کی سٹوری',stories:'سٹوریز',
-newReel:'ریل اپ لوڈ کریں',caption:'کیپشن…',chooseVideo:'🎬 ویڈیو چنیں',noReels:'ابھی کوئی ریل نہیں۔',uploading:'اپ لوڈ ہو رہا ہے…',reels:'ریلز',pickFile:'پہلے فائل منتخب کریں۔',checkMailD2:'اس ای میل پر بھیجا گیا تصدیقی کوڈ درج کریں۔',haveCode:'میرے پاس تصدیقی کوڈ پہلے سے ہے',alreadyReg:'یہ ای میل پہلے سے رجسٹرڈ ہے۔ لاگ اِن کریں۔',rateLimit:'بہت زیادہ ای میلز مانگی گئیں۔ چند منٹ بعد دوبارہ کوشش کریں۔'},
+newReel:'ریل اپ لوڈ کریں',caption:'کیپشن…',chooseVideo:'🎬 ویڈیو چنیں',noReels:'ابھی کوئی ریل نہیں۔',uploading:'اپ لوڈ ہو رہا ہے…',reels:'ریلز',pickFile:'پہلے فائل منتخب کریں۔',checkMailD2:'اس ای میل پر بھیجا گیا تصدیقی کوڈ درج کریں۔',haveCode:'میرے پاس تصدیقی کوڈ پہلے سے ہے',alreadyReg:'یہ ای میل پہلے سے رجسٹرڈ ہے۔ لاگ اِن کریں۔',rateLimit:'بہت زیادہ ای میلز مانگی گئیں۔ چند منٹ بعد دوبارہ کوشش کریں۔',
+lockT:'میری پروفائل لاک کریں',lockOff:'بند (پروفائل عام)',lockOn:'آن (صرف دوست میری پوسٹس، معلومات اور دوست دیکھیں)',lockedMsg:'یہ پروفائل لاک ہے۔',lockedHint:'ان کی پوسٹس اور تفصیلات دیکھنے کے لیے فرینڈ ریکوئسٹ بھیجیں۔',
+yourName:'براہِ کرم اپنا نام لکھیں',createYourPost:'اپنی پوسٹ بنائیں',createPost:'پوسٹ بنائیں',addToPost:'اپنی پوسٹ میں شامل کریں',photoVideo:'تصویر/ویڈیو',designPost:'پوسٹ ڈیزائن کریں',greatFeelings:'گریٹ فیلنگز',fonts:'فونٹ اور رنگ',feeling:'محسوس کر رہے ہیں',typeEmoji:'اپنے کی بورڈ سے کوئی بھی اموجی لکھیں یا پیسٹ کریں',posted:'پوسٹ ہو گئی',reply:'جواب',reactions:'ری ایکشنز',copyLink:'لنک کاپی کریں',copied:'کاپی ہو گیا',invite:'گریٹ بک پر میرے ساتھ شامل ہوں:',shareTimeline:'اپنی گریٹ بک ٹائم لائن پر شیئر کریں',more:'مزید ایپس…',editor:'ایڈٹ',done:'مکمل',filters:'فلٹرز',adjust:'ایڈجسٹ',crop:'کراپ',draw:'ڈرا',text:'ٹیکسٹ',stickers:'اسٹیکرز',background:'بیک گراؤنڈ',addText:'＋ ٹیکسٹ شامل کریں',brightness:'روشنی',contrast:'کنٹراسٹ',saturation:'رنگ گہرائی',warmth:'گرمی',fade:'پھیکا پن',blur:'دھندلاہٹ',vignette:'کناروں کا اندھیرا',reset:'ری سیٹ',undo:'واپس',clear:'صاف',size:'سائز',zoom:'زوم',original:'اصل',bold:'موٹا',highlight:'ڈبہ',shadow:'سایہ',closeSel:'ٹھیک',defFont:'ڈیفالٹ فونٹ',navPages:'پیجز',navSettings:'سیٹنگز',noMedia:'تصویر یا ویڈیو چنیں',deletePost:'حذف',reportPost:'رپورٹ',
+addCover:'ایڈ کور',tabHome:'ہوم',tabProfile:'پروفائل',tabFriends:'دوست',tabPages:'پیجز',tabGroups:'گروپس',tabReels:'ریلز',tabStories:'اسٹوریز',tabMsgr:'گریٹ میسنجر',createReel:'ریل بنائیں',createStory:'اسٹوری بنائیں',watchReels:'ریلز دیکھیں',sugFriends:'تجویز کردہ دوست',sugPages:'تجویز کردہ پیجز',sugGroups:'تجویز کردہ گروپس',pymkT:'جنہیں آپ جانتے ہوں',homeFeed:'ہوم فیڈ',nothingYet:'ابھی کوئی تجویز نہیں۔',
+editProfile:'پروفائل ایڈٹ کریں',changeCover:'ایڈ کور',about:'تعارف',photosT:'تصاویر',postsT:'پوسٹس',city:'شہر',work:'کام',education:'تعلیم',noPhotos:'ابھی کوئی تصویر نہیں۔',friendsHidden:'اس شخص نے دوستوں کی فہرست نجی رکھی ہے۔',friendBtn:'دوست ✓',reqSent:'درخواست بھیج دی',settingsT:'سیٹنگز',profileInfo:'پروفائل کی معلومات',firstN:'پہلا نام',lastN:'آخری نام',photosSet:'پروفائل اور کور فوٹو',changeAvatar:'پروفائل فوٹو بدلیں',privacyT:'پرائیویسی',defAudience:'میری نئی پوسٹ ڈیفالٹ طور پر کون دیکھے',friendsVis:'میرے دوستوں کی فہرست کون دیکھے',pagesGroupsVis:'میرے لائیک/فالو کیے ہوئے پیجز اور گروپس کون دیکھ سکتا ہے',pagesGroupsHidden:'اس شخص نے لائیک اور فالو کیے ہوئے پیجز اور گروپس کی فہرست نجی رکھی ہے۔',pagesGroupsT:'پیجز اور گروپس',pEveryone:'سب',pFriends:'دوست',pOnlyMe:'صرف میں',privNote:'آپ کی پوسٹس اور تصاویر صرف آپ ہی ایڈٹ یا حذف کر سکتے ہیں، اور آپ کی اجازت کے بغیر کوئی آپ کی پروفائل پر پوسٹ نہیں کر سکتا۔',langT:'زبان',saved2:'محفوظ ہو گیا',seeAll:'سب دیکھیں',takePhoto:'کیمرے سے تصویر لیں',fromGallery:'گیلری سے چنیں',intro:'تعارف',addToStory:'اسٹوری میں شامل کریں',
+createPage:'اپنا نیا پیج بنائیں',pageName:'پیج کا نام',category:'کیٹیگری',follow:'فالو اور لائیک کریں',unfollow:'فالو اور لائیک شدہ ✓',followers:'فالوورز',adminSet:'ایڈمن سیٹنگز',admins:'ایڈمنز',addAdmin:'ایڈمن بنائیں',delPage:'پیج حذف کریں',delGroup:'گروپ حذف کریں',reqJoin:'شامل ہوں',pendingT:'درخواست زیرِ غور',approve:'منظور کریں',discussion:'گفتگو',membersT:'ممبرز',joinReq:'شمولیت کی درخواستیں',promote:'ایڈمن بنائیں',removeM:'ہٹائیں',discoverP:'فالو اور لائیک پیجز',myPages:'میرے پیجز',followedPages:'فالونگز اور لائیک شدہ پیجز',followedGroups:'فالو / جوائن کیے ہوئے گروپس',privNoteG:'یہ پرائیویٹ گروپ ہے۔ پوسٹس دیکھنے کے لیے شامل ہوں۔',admin:'ایڈمن',pickFriend:'کوئی دوست چنیں…',saveCh:'تبدیلیاں محفوظ کریں',postPerm:'پوسٹ کون کر سکتا ہے',pAdmins:'صرف ایڈمن',pMembers:'تمام ممبرز',pFollowers:'تمام فالوورز'},
 ar:{tagline:'تواصل وشارك وابقَ قريباً ممن يهمّونك.',poster:'الملصق قريباً',login:'تسجيل الدخول',createNew:'إنشاء حساب جديد',createAcc:'إنشاء حساب جديد',quick:'إنه سريع وسهل.',first:'الاسم الأول',last:'اسم العائلة',next:'التالي',have:'لديك حساب بالفعل؟',aboutYou:'نبذة عنك',country:'الدولة',birthday:'تاريخ الميلاد',gender:'الجنس',female:'أنثى',male:'ذكر',other:'آخر',email:'البريد الإلكتروني',password:'كلمة المرور',newPass:'كلمة مرور جديدة (8 أحرف على الأقل)',back:'رجوع',contactsT:'جهات الاتصال',contactsD:'هل تسمح لـ GreatBook باستخدام جهات اتصالك لمساعدتك في إيجاد الأصدقاء؟',allow:'السماح',allowD:'اقتراح أشخاص قد تعرفهم من جهات اتصالك.',deny:'عدم السماح',denyD:'يمكنك تغيير ذلك لاحقاً من الإعدادات.',termsT:'الشروط والسياسات',termsLang:'لغة القراءة (A–Z)',agree:'لقد قرأت شروط الخدمة وسياسات GreatBook وأوافق عليها.',signup:'إنشاء الحساب',checkMail:'تحقق من بريدك',checkMailD:'أرسلنا رمز التحقق إلى',code:'رمز التحقق',verify:'تحقق وتابع',resend:'إعادة إرسال الرمز',resent:'تم إرسال رمز جديد.',badCode:'الرمز خاطئ أو منتهي الصلاحية.',wait:'انتظر {n} ثانية',transBtn:'🌐 الترجمة عبر Google Translate',noNative:'النص الرسمي الكامل متوفر بالأردية والإنجليزية والعربية. يُعرض هنا الإنجليزي؛ استخدم الرابط أدناه لترجمته إلى لغتك.',logout:'تسجيل الخروج',navHome:'الرئيسية',navFriends:'الأصدقاء',navGroups:'المجموعات',navMsg:'ماسنجر',navReels:'ريلز',navStories:'القصص',whatsOn:'بماذا تفكر؟',vPublic:'🌍 عام',vFof:'👥 أصدقاء الأصدقاء',vFriends:'👫 الأصدقاء',vMe:'🔒 أنا فقط',post:'نشر',requests:'طلبات الصداقة',pymk:'أشخاص قد تعرفهم',addF:'إضافة صديق',sent:'تم إرسال الطلب',accept:'قبول',decline:'حذف',noReq:'لا توجد طلبات.',noPeople:'لا توجد اقتراحات بعد.',like:'أعجبني',comment:'تعليق',writeC:'اكتب تعليقاً…',mutual:'أصدقاء مشتركون',noPosts:'لا توجد منشورات بعد. اكتب أول منشور!',errUnder:'يجب أن يكون عمرك {n} سنة على الأقل في الدولة المختارة.',errAge:'يرجى التحقق من تاريخ الميلاد.',errTerms:'يرجى قبول الاتفاقية للمتابعة.',errGeneric:'حدث خطأ. حاول مرة أخرى.',errCfg:'تعذّر الاتصال بالخادم.',invalid:'البريد أو كلمة المرور غير صحيحة.',unconfirmed:'يرجى تأكيد بريدك أولاً.',
 del:'حذف',report:'إبلاغ',reported:'تم إرسال البلاغ. شكراً.',reportWhy:'لماذا تبلّغ عن هذا؟',confirmDel:'حذف هذا المنشور؟',save:'حفظ',saved:'تم الحفظ',bio:'نبذة',bioPh:'اكتب شيئاً عن نفسك…',myFriends:'أصدقائي',search:'ابحث عن أشخاص…',msgBtn:'رسالة',unfriend:'إزالة',noFriends:'لا أصدقاء بعد.',noResults:'لا نتائج.',
 createGroup:'إنشاء مجموعتك الجديدة',gName:'اسم المجموعة',gDesc:'الوصف',gPublic:'🌍 مجموعة عامة',gPrivate:'🔒 مجموعة خاصة',myGroups:'مجموعاتي',discover:'اكتشف المجموعات',join:'انضمام',leave:'مغادرة',members:'أعضاء',noGroups:'لا شيء هنا بعد.',writeGroup:'اكتب شيئاً للمجموعة…',joinFirst:'انضم إلى المجموعة للنشر.',open:'فتح',
 chats:'المحادثات',typeMsg:'اكتب رسالة…',send:'إرسال',pickChat:'اختر صديقاً لبدء المحادثة.',
 newStory:'إنشاء قصة',storyText:'اكتب قصتك…',addPhoto:'📷 إضافة صورة',share:'مشاركة',noStories:'لا قصص خلال آخر 24 ساعة.',yourStory:'قصتك',stories:'القصص',
-newReel:'رفع ريل',caption:'التعليق…',chooseVideo:'🎬 اختر فيديو',noReels:'لا ريلز بعد.',uploading:'جارٍ الرفع…',reels:'ريلز',pickFile:'اختر ملفاً أولاً.',checkMailD2:'أدخل رمز التحقق الذي أرسلناه إلى هذا البريد.',haveCode:'لدي رمز تحقق بالفعل',alreadyReg:'هذا البريد مسجّل بالفعل. سجّل الدخول.',rateLimit:'تم طلب رسائل كثيرة. انتظر بضع دقائق وحاول مجدداً.'}
+newReel:'رفع ريل',caption:'التعليق…',chooseVideo:'🎬 اختر فيديو',noReels:'لا ريلز بعد.',uploading:'جارٍ الرفع…',reels:'ريلز',pickFile:'اختر ملفاً أولاً.',checkMailD2:'أدخل رمز التحقق الذي أرسلناه إلى هذا البريد.',haveCode:'لدي رمز تحقق بالفعل',alreadyReg:'هذا البريد مسجّل بالفعل. سجّل الدخول.',rateLimit:'تم طلب رسائل كثيرة. انتظر بضع دقائق وحاول مجدداً.',
+lockT:'قفل ملفي الشخصي',lockOff:'إيقاف (الملف عام)',lockOn:'تشغيل (الأصدقاء فقط يرون منشوراتي ومعلوماتي وأصدقائي)',lockedMsg:'هذا الملف الشخصي مقفل.',lockedHint:'أرسل طلب صداقة لرؤية المنشورات والتفاصيل.',
+yourName:'الرجاء إدخال اسمك',createYourPost:'أنشئ منشورك',createPost:'إنشاء منشور',addToPost:'أضف إلى منشورك',photoVideo:'صورة/فيديو',designPost:'تصميم منشور',greatFeelings:'مشاعر رائعة',fonts:'الخطوط والألوان',feeling:'يشعر بـ',typeEmoji:'اكتب أو الصق أي رمز تعبيري من لوحة المفاتيح',posted:'تم النشر',reply:'رد',reactions:'التفاعلات',copyLink:'نسخ الرابط',copied:'تم النسخ',invite:'انضم إليّ على GreatBook:',shareTimeline:'مشاركة على يومياتي في GreatBook',more:'تطبيقات أخرى…',editor:'تحرير',done:'تم',filters:'فلاتر',adjust:'تعديل',crop:'قص',draw:'رسم',text:'نص',stickers:'ملصقات',background:'خلفية',addText:'＋ إضافة نص',brightness:'السطوع',contrast:'التباين',saturation:'التشبع',warmth:'الدفء',fade:'بهتان',blur:'ضبابية',vignette:'تظليل الحواف',reset:'إعادة ضبط',undo:'تراجع',clear:'مسح',size:'الحجم',zoom:'تكبير',original:'الأصلي',bold:'عريض',highlight:'إطار',shadow:'ظل',closeSel:'موافق',defFont:'الخط الافتراضي',navPages:'الصفحات',navSettings:'الإعدادات',noMedia:'اختر صورة أو فيديو',deletePost:'حذف',reportPost:'إبلاغ',
+addCover:'إضافة غلاف',tabHome:'الرئيسية',tabProfile:'الملف الشخصي',tabFriends:'الأصدقاء',tabPages:'الصفحات',tabGroups:'المجموعات',tabReels:'ريلز',tabStories:'القصص',tabMsgr:'ماسنجر Great',createReel:'إنشاء ريل',createStory:'إنشاء قصة',watchReels:'مشاهدة الريلز',sugFriends:'أصدقاء مقترحون',sugPages:'صفحات مقترحة',sugGroups:'مجموعات مقترحة',pymkT:'أشخاص قد تعرفهم',homeFeed:'الخلاصة الرئيسية',nothingYet:'لا توجد اقتراحات بعد.',
+editProfile:'تعديل الملف الشخصي',changeCover:'إضافة غلاف',about:'حول',photosT:'الصور',postsT:'المنشورات',city:'المدينة',work:'العمل',education:'التعليم',noPhotos:'لا توجد صور بعد.',friendsHidden:'هذا الشخص يحتفظ بقائمة الأصدقاء خاصة.',friendBtn:'أصدقاء ✓',reqSent:'تم إرسال الطلب',settingsT:'الإعدادات',profileInfo:'معلومات الملف الشخصي',firstN:'الاسم الأول',lastN:'اسم العائلة',photosSet:'الصورة الشخصية والغلاف',changeAvatar:'تغيير الصورة الشخصية',privacyT:'الخصوصية',defAudience:'من يمكنه رؤية منشوراتي الجديدة افتراضياً',friendsVis:'من يمكنه رؤية قائمة أصدقائي',pagesGroupsVis:'من يمكنه رؤية الصفحات والمجموعات التي أعجبت بها أو تابعتها',pagesGroupsHidden:'يحتفظ هذا الشخص بقائمة الصفحات والمجموعات خاصة.',pagesGroupsT:'الصفحات والمجموعات',pEveryone:'الجميع',pFriends:'الأصدقاء',pOnlyMe:'أنا فقط',privNote:'أنت وحدك من يمكنه تعديل أو حذف منشوراتك وصورك، ولا يمكن لأحد النشر على ملفك الشخصي دون إذنك.',langT:'اللغة',saved2:'تم الحفظ',seeAll:'عرض الكل',takePhoto:'التقاط صورة',fromGallery:'اختيار من المعرض',intro:'نبذة مختصرة',addToStory:'إضافة إلى القصة',
+createPage:'أنشئ صفحتك الجديدة',pageName:'اسم الصفحة',category:'الفئة',follow:'متابعة وإعجاب',unfollow:'متابَع ومعجَب به ✓',followers:'متابعون',adminSet:'إعدادات المشرف',admins:'المشرفون',addAdmin:'إضافة مشرف',delPage:'حذف الصفحة',delGroup:'حذف المجموعة',reqJoin:'انضمام',pendingT:'الطلب قيد المراجعة',approve:'موافقة',discussion:'النقاش',membersT:'الأعضاء',joinReq:'طلبات الانضمام',promote:'جعله مشرفاً',removeM:'إزالة',discoverP:'متابعة وإعجاب بالصفحات',myPages:'صفحاتي',followedPages:'الصفحات المتابعة والمعجب بها',followedGroups:'المجموعات المتابعة والمنضم إليها',privNoteG:'هذه مجموعة خاصة. انضم لرؤية المنشورات.',admin:'مشرف',pickFriend:'اختر صديقاً…',saveCh:'حفظ التغييرات',postPerm:'من يمكنه النشر',pAdmins:'المشرفون فقط',pMembers:'جميع الأعضاء',pFollowers:'جميع المتابعين'}
 };
-const t=(k,v)=>{let s=(I[lang]&&I[lang][k])||I.en[k]||k; if(v)for(const x in v)s=s.replace('{'+x+'}',v[x]); return s;};
+const LANG_EXT={
+hi:{tagline:'जुड़ें, साझा करें और अपनों के करीब रहें।',login:'लॉग इन',createNew:'नया खाता बनाएं',logout:'लॉग आउट',navHome:'होम',navFriends:'दोस्त',navGroups:'ग्रुप्स',navMsg:'मैसेंजर',navReels:'रील्स',navStories:'स्टोरीज',navPages:'पेजेस',navSettings:'सेटिंग्स',save:'सहेजें',saved2:'सहेजा गया',follow:'फॉलो और लाइक करें',unfollow:'फॉलो और लाइक किया गया ✓',join:'जुड़ें',reqJoin:'जुड़ें',createPage:'अपना नया पेज बनाएं',createGroup:'अपना नया ग्रुप बनाएं',privacyT:'गोपनीयता',pagesGroupsVis:'मेरे लाइक और फॉलो किए गए पेज व ग्रुप कौन देख सकता है',pEveryone:'सभी',pFriends:'दोस्त',pOnlyMe:'केवल मैं',addCover:'कवर जोड़ें'},
+bn:{tagline:'যুক্ত হন, শেয়ার করুন এবং কাছের মানুষদের পাশে থাকুন।',login:'লগ ইন',createNew:'নতুন অ্যাকাউন্ট তৈরি করুন',logout:'লগ আউট',navHome:'হোম',navFriends:'বন্ধু',navGroups:'গ্রুপ',navMsg:'মেসেঞ্জার',navReels:'রিলস',navStories:'স্টোরিজ',navPages:'পেজ',navSettings:'সেটিংস',save:'সংরক্ষণ করুন',saved2:'সংরক্ষিত হয়েছে',follow:'ফলো ও লাইক করুন',unfollow:'ফলো ও লাইক করা হয়েছে ✓',join:'যোগ দিন',reqJoin:'যোগ দিন',createPage:'আপনার নতুন পেজ তৈরি করুন',createGroup:'আপনার নতুন গ্রুপ তৈরি করুন',privacyT:'গোপনীয়তা',pagesGroupsVis:'আমার লাইক ও ফলো করা পেজ এবং গ্রুপ কে দেখতে পাবে',pEveryone:'সবাই',pFriends:'বন্ধু',pOnlyMe:'শুধু আমি',addCover:'কভার যোগ করুন'},
+tr:{tagline:'Bağlanın, paylaşın ve sevdiklerinize yakın kalın.',login:'Giriş yap',createNew:'Yeni hesap oluştur',logout:'Çıkış yap',navHome:'Ana Sayfa',navFriends:'Arkadaşlar',navGroups:'Gruplar',navMsg:'Messenger',navReels:'Reels',navStories:'Hikayeler',navPages:'Sayfalar',navSettings:'Ayarlar',save:'Kaydet',saved2:'Kaydedildi',follow:'Takip et ve beğen',unfollow:'Takip ediliyor ve beğenildi ✓',join:'Katıl',reqJoin:'Katıl',createPage:'Yeni sayfanızı oluşturun',createGroup:'Yeni grubunuzu oluşturun',privacyT:'Gizlilik',pagesGroupsVis:'Beğendiğim ve takip ettiğim sayfa ve grupları kimler görebilir',pEveryone:'Herkes',pFriends:'Arkadaşlar',pOnlyMe:'Yalnızca ben',addCover:'Kapak ekle'},
+fa:{tagline:'ارتباط بگیرید، به اشتراک بگذارید و نزدیک بمانید.',login:'ورود',createNew:'ایجاد حساب جدید',logout:'خروج',navHome:'خانه',navFriends:'دوستان',navGroups:'گروه‌ها',navMsg:'مسنجر',navReels:'ریلز',navStories:'استوری‌ها',navPages:'صفحات',navSettings:'تنظیمات',save:'ذخیره',saved2:'ذخیره شد',follow:'دنبال و لایک کنید',unfollow:'دنبال و لایک شده ✓',join:'عضویت',reqJoin:'عضویت',createPage:'صفحه جدید خود را بسازید',createGroup:'گروه جدید خود را بسازید',privacyT:'حریم خصوصی',pagesGroupsVis:'چه کسی بتواند صفحات و گروه‌های لایک و دنبال‌شده من را ببیند',pEveryone:'همه',pFriends:'دوستان',pOnlyMe:'فقط من',addCover:'افزودن کاور'},
+id:{tagline:'Terhubung, berbagi, dan tetap dekat dengan orang terdekat.',login:'Masuk',createNew:'Buat akun baru',logout:'Keluar',navHome:'Beranda',navFriends:'Teman',navGroups:'Grup',navMsg:'Messenger',navReels:'Reels',navStories:'Cerita',navPages:'Halaman',navSettings:'Pengaturan',save:'Simpan',saved2:'Tersimpan',follow:'Ikuti & Sukai',unfollow:'Diikuti & Disukai ✓',join:'Gabung',reqJoin:'Gabung',createPage:'Buat Halaman Baru Anda',createGroup:'Buat Grup Baru Anda',privacyT:'Privasi',pagesGroupsVis:'Siapa yang dapat melihat halaman & grup yang disukai dan diikuti',pEveryone:'Semua orang',pFriends:'Teman',pOnlyMe:'Hanya saya',addCover:'Tambah sampul'},
+es:{tagline:'Conéctate, comparte y mantente cerca de quienes importan.',login:'Iniciar sesión',createNew:'Crear cuenta nueva',logout:'Cerrar sesión',navHome:'Inicio',navFriends:'Amigos',navGroups:'Grupos',navMsg:'Messenger',navReels:'Reels',navStories:'Historias',navPages:'Páginas',navSettings:'Configuración',save:'Guardar',saved2:'Guardado',follow:'Seguir y dar Me gusta',unfollow:'Siguiendo y Me gusta ✓',join:'Unirse',reqJoin:'Unirse',createPage:'Crea tu nueva página',createGroup:'Crea tu nuevo grupo',privacyT:'Privacidad',pagesGroupsVis:'Quién puede ver mis páginas y grupos que me gustan y sigo',pEveryone:'Todos',pFriends:'Amigos',pOnlyMe:'Solo yo',addCover:'Añadir portada'},
+fr:{tagline:'Connectez-vous, partagez et restez proche de vos proches.',login:'Connexion',createNew:'Créer un compte',logout:'Déconnexion',navHome:'Accueil',navFriends:'Amis',navGroups:'Groupes',navMsg:'Messenger',navReels:'Reels',navStories:'Stories',navPages:'Pages',navSettings:'Paramètres',save:'Enregistrer',saved2:'Enregistré',follow:'Suivre et aimer',unfollow:'Suivi et aimé ✓',join:'Rejoindre',reqJoin:'Rejoindre',createPage:'Créer votre nouvelle page',createGroup:'Créer votre nouveau groupe',privacyT:'Confidentialité',pagesGroupsVis:'Qui peut voir mes pages et groupes aimés et suivis',pEveryone:'Tout le monde',pFriends:'Amis',pOnlyMe:'Moi uniquement',addCover:'Ajouter une couverture'},
+de:{tagline:'Verbinde dich, teile und bleib den Menschen nah, die zählen.',login:'Anmelden',createNew:'Neues Konto erstellen',logout:'Abmelden',navHome:'Startseite',navFriends:'Freunde',navGroups:'Gruppen',navMsg:'Messenger',navReels:'Reels',navStories:'Storys',navPages:'Seiten',navSettings:'Einstellungen',save:'Speichern',saved2:'Gespeichert',follow:'Folgen & Liken',unfollow:'Gefolgt & Geliked ✓',join:'Beitreten',reqJoin:'Beitreten',createPage:'Neue Seite erstellen',createGroup:'Neue Gruppe erstellen',privacyT:'Privatsphäre',pagesGroupsVis:'Wer meine gelikten und gefolgten Seiten und Gruppen sehen kann',pEveryone:'Alle',pFriends:'Freunde',pOnlyMe:'Nur ich',addCover:'Titelbild hinzufügen'},
+ru:{tagline:'Общайтесь, делитесь и оставайтесь ближе к важным людям.',login:'Войти',createNew:'Создать аккаунт',logout:'Выйти',navHome:'Главная',navFriends:'Друзья',navGroups:'Группы',navMsg:'Мессенджер',navReels:'Клипы',navStories:'Истории',navPages:'Страницы',navSettings:'Настройки',save:'Сохранить',saved2:'Сохранено',follow:'Подписаться и оценить',unfollow:'Подписан и оценено ✓',join:'Вступить',reqJoin:'Вступить',createPage:'Создать новую страницу',createGroup:'Создать новую группу',privacyT:'Конфиденциальность',pagesGroupsVis:'Кто может видеть мои лайкнутые и отслеживаемые страницы и группы',pEveryone:'Все',pFriends:'Друзья',pOnlyMe:'Только я',addCover:'Добавить обложку'},
+zh:{tagline:'连接、分享，与重要的人保持亲近。',login:'登录',createNew:'创建新账号',logout:'退出登录',navHome:'首页',navFriends:'好友',navGroups:'群组',navMsg:'信使',navReels:'短视频',navStories:'快拍',navPages:'主页',navSettings:'设置',save:'保存',saved2:'已保存',follow:'关注并点赞',unfollow:'已关注并点赞 ✓',join:'加入',reqJoin:'加入',createPage:'创建您的新主页',createGroup:'创建您的新群组',privacyT:'隐私设置',pagesGroupsVis:'谁可以查看我点赞和关注的主页与群组',pEveryone:'公开',pFriends:'好友',pOnlyMe:'仅自己',addCover:'添加封面'}
+};
+const t=(k,v)=>{let s=(I[lang]&&I[lang][k])||(LANG_EXT[lang]&&LANG_EXT[lang][k])||I.en[k]||k; if(v)for(const x in v)s=s.replace('{'+x+'}',v[x]); return s;};
+const RTL_SET=new Set(['ar','ur','fa','he','ps','sd','ug','ckb','dv']);
 function applyLang(l){
   lang=l; try{localStorage.setItem('gb_lang',l)}catch(_){}
-  document.documentElement.lang=l; document.documentElement.dir=(l==='ur'||l==='ar')?'rtl':'ltr';
-  $('#lang').value=l;
+  document.documentElement.lang=l; document.documentElement.dir=RTL_SET.has(l)?'rtl':'ltr';
+  if($('#lang'))$('#lang').value=l;
   $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
   $$('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
   fillCountries(); renderTerms();
@@ -485,10 +505,9 @@ function fillCountries(){
 
 /* ---------------- terms languages: every country's languages, A–Z ---------------- */
 const LANG_CODES='af ak am ar az be bg bm bn bs ca ckb cs cy da de dv el en es et eu fa ff fi fil fj fr ga gl gu ha he hi hr ht hu hy id ig is it ja jv ka kk kl km kn ko ku ky lb lg ln lo lt lv mg mi mk ml mn mr ms mt my ne nl no ny om or pa pl ps pt qu rn ro ru rw sd si sk sl sm sn so sq sr ss st su sv sw ta te tg th ti tk tn to tr ts tt ug uk ur uz ve vi wo xh yo zh zu'.split(' ');
-const RTL=new Set(['ar','ur','fa','he','ps','sd','ug','ckb','dv']);
+const RTL=RTL_SET;
 const TR_MAP={fil:'tl',ckb:'ckb',zh:'zh-CN'};
 function buildTermLangs(){
-  let en,loc;
   const mk=(loc)=>{try{return new Intl.DisplayNames([loc],{type:'language'})}catch(_){return null}};
   const dEn=mk('en');
   const items=LANG_CODES.map(c=>{
@@ -602,7 +621,7 @@ $('#s4').onsubmit=async e=>{
   PENDING=email; startCooldown(); gotoStep('sVerify');
 };
 
-/* ----- email code verification (paste here) ----- */
+/* ----- email code verification ----- */
 $('#otp').addEventListener('input',e=>{ e.target.value=e.target.value.replace(/[^0-9A-Za-z]/g,''); });
 $('#otp').addEventListener('paste',e=>{
   e.preventDefault();
@@ -672,7 +691,7 @@ async function upload(file,folder){
 }
 
 /* ---------------- boot + router ---------------- */
-function askName(){return new Promise(res=>{const m=document.createElement('div');m.className='mdl mdl-s';m.innerHTML=`<div class="mbox"><div class="mh"><b>${esc(t('yourName'))}</b></div><div class="mb"><div class="srow"><input type="text" id="an1" placeholder="${esc(t('first'))}"><input type="text" id="an2" placeholder="${esc(t('last'))}"></div></div><div class="mf"><button class="gold" id="anb" style="width:100%">${esc(t('save'))}</button></div></div>`;document.body.appendChild(m);
+function askName(){return new Promise(res=>{const m=document.createElement('div');m.className='mdl mdl-s';m.innerHTML=`<div class="mbox"><div class="mh"><b>${esc(t('yourName'))}</b></div><div class="mb"><div class="srow"><input type="text" id="an1" placeholder="${esc(t('first'))}"><input type="text" id="an2" placeholder="${esc(t('last'))}"></div></div><div class="mf"><button class="btn-teal" id="anb" style="width:100%">${esc(t('save'))}</button></div></div>`;document.body.appendChild(m);
  m.querySelector('#anb').onclick=()=>{const a=m.querySelector('#an1').value.trim(),b=m.querySelector('#an2').value.trim();if(!a)return;m.remove();res({first:a,last:b});};});}
 async function ensureProfile(p){
  const ck='gb_name_'+ME.id;
@@ -688,8 +707,10 @@ async function ensureProfile(p){
 async function boot(){
   const {data:{user}}=await sb.auth.getUser(); if(!user){showAuth('login');return;}
   ME=user;
-  let {data:p}=await sb.from('profiles').select('*').eq('id',ME.id).maybeSingle(); p=await ensureProfile(p); {const mdm=ME.user_metadata||{};if(!p.cover_url&&mdm.cover_url)p.cover_url=mdm.cover_url;if(!p.avatar_url&&mdm.avatar_url)p.avatar_url=mdm.avatar_url;if(!p.pr_pages&&mdm.pr_pages)p.pr_pages=mdm.pr_pages;} PROFILE=p;
-  if(p?.language&&I[p.language]&&!localStorage.getItem('gb_lang_set')) applyLang(p.language);
+  let {data:p}=await sb.from('profiles').select('*').eq('id',ME.id).maybeSingle(); p=await ensureProfile(p);
+  const mdm=ME.user_metadata||{};if(!p.cover_url&&mdm.cover_url)p.cover_url=mdm.cover_url;if(!p.avatar_url&&mdm.avatar_url)p.avatar_url=mdm.avatar_url;if(!p.pr_pages&&mdm.pr_pages)p.pr_pages=mdm.pr_pages;
+  PROFILE=p;
+  if(p?.language&&(I[p.language]||LANG_EXT[p.language])&&!localStorage.getItem('gb_lang_set')) applyLang(p.language);
   $('#auth').classList.add('hide'); $('#app').classList.remove('hide'); loadFont('Dancing Script');loadFont('Noto Nastaliq Urdu');
   $('#meNm').textContent=fullName(p); setMeAv(); $('#who').textContent=fullName(p);
   loadRequests('#reqs'); loadPymk('#pymk');
@@ -706,23 +727,16 @@ function route(){
   stopPoll(); closeViewer();
   const [,page='home',arg,arg2]=location.hash.replace('#','').split('/');
   const nav=['messages','groups','pages','reels','stories','friends','profile','settings','post'].includes(page)?page:'home';
-  $$('#nav a,#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.page===nav&&!(a.dataset.page==='profile'&&arg&&arg!==ME.id&&false)));
+  $$('#nav a,#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.page===nav));
   $('#layout').classList.toggle('wide',nav!=='home');$('#layout').classList.toggle('solo',nav==='home');$('#mnav').style.display='none';$('#backBtn').style.display=nav==='home'?'none':'';
   const box=$('#page'); box.scrollTop=0; window.scrollTo(0,0);
   const fn={home:pageHome,profile:pageProfile,friends:pageFriends,groups:arg?pageGroup:pageGroups,pages:arg?pagePageView:pagePages,settings:pageSettings,post:pageSinglePost,messages:pageMessages,reels:pageReels,stories:pageStories}[nav]||pageHome;
   fn(arg,arg2).catch(e=>{console.error(e);box.innerHTML=`<div class="card err">${esc(e.message||e)}</div>`;});
 }
 
-/* ---------------- HOME / posts (v3) ---------------- */
-Object.assign(I.en,{lockT:'Lock my profile',lockOff:'Off (public profile)',lockOn:'On (only friends see my posts, info and friends)',lockedMsg:'This profile is locked.',lockedHint:'Send a friend request to see their posts and details.'});
-Object.assign(I.ur,{lockT:'میری پروفائل لاک کریں',lockOff:'بند (پروفائل عام)',lockOn:'آن (صرف دوست میری پوسٹس، معلومات اور دوست دیکھیں)',lockedMsg:'یہ پروفائل لاک ہے۔',lockedHint:'ان کی پوسٹس اور تفصیلات دیکھنے کے لیے فرینڈ ریکوئسٹ بھیجیں۔'});
-Object.assign(I.en,{yourName:'Please enter your name',whatsOn:'Create your post…',createYourPost:'Create your post',createPost:'Create post',addToPost:'Add to your post',photoVideo:'Photo/Video',designPost:'Design a post',greatFeelings:'Great Feelings',fonts:'Fonts & colors',feeling:'feeling',typeEmoji:'Type or paste any emoji from your keyboard',posted:'Posted',reply:'Reply',reactions:'Reactions',share:'Share',copyLink:'Copy link',copied:'Copied',invite:'Join me on GreatBook:',shareTimeline:'Share on my GreatBook timeline',more:'More apps…',editor:'Edit',done:'Done',filters:'Filters',adjust:'Adjust',crop:'Crop',draw:'Draw',text:'Text',stickers:'Stickers',background:'Background',addText:'＋ Add text',brightness:'Brightness',contrast:'Contrast',saturation:'Saturation',warmth:'Warmth',fade:'Fade',blur:'Blur',vignette:'Vignette',reset:'Reset',undo:'Undo',clear:'Clear',size:'Size',zoom:'Zoom',original:'Original',bold:'Bold',highlight:'Box',shadow:'Shadow',closeSel:'OK',defFont:'Default font',navPages:'Pages',navSettings:'Settings',noMedia:'Pick a photo or video',deletePost:'Delete',reportPost:'Report'});
-Object.assign(I.ar,{whatsOn:'أنشئ منشورك…',createYourPost:'أنشئ منشورك',yourName:'الرجاء إدخال اسمك',createPage:'أنشئ صفحتك الجديدة',followedPages:'الصفحات المتابعة والمعجب بها',followedGroups:'المجموعات المتابعة والمنضم إليها',pagesGroupsT:'الصفحات والمجموعات',pagesGroupsVis:'من يمكنه رؤية الصفحات والمجموعات التي أعجبت بها أو تابعتها',pagesGroupsHidden:'يحتفظ هذا الشخص بقائمة الصفحات والمجموعات خاصة.'});
-Object.assign(I.ur,{yourName:'براہِ کرم اپنا نام لکھیں',whatsOn:'اپنی پوسٹ بنائیں…',createYourPost:'اپنی پوسٹ بنائیں',createPost:'پوسٹ بنائیں',addToPost:'اپنی پوسٹ میں شامل کریں',photoVideo:'تصویر/ویڈیو',designPost:'پوسٹ ڈیزائن کریں',greatFeelings:'گریٹ فیلنگز',fonts:'فونٹ اور رنگ',feeling:'محسوس کر رہے ہیں',typeEmoji:'اپنے کی بورڈ سے کوئی بھی اموجی لکھیں یا پیسٹ کریں',posted:'پوسٹ ہو گئی',reply:'جواب',reactions:'ری ایکشنز',share:'شیئر',copyLink:'لنک کاپی کریں',copied:'کاپی ہو گیا',invite:'گریٹ بک پر میرے ساتھ شامل ہوں:',shareTimeline:'اپنی گریٹ بک ٹائم لائن پر شیئر کریں',more:'مزید ایپس…',editor:'ایڈٹ',done:'مکمل',filters:'فلٹرز',adjust:'ایڈجسٹ',crop:'کراپ',draw:'ڈرا',text:'ٹیکسٹ',stickers:'اسٹیکرز',background:'بیک گراؤنڈ',addText:'＋ ٹیکسٹ شامل کریں',brightness:'روشنی',contrast:'کنٹراسٹ',saturation:'رنگ گہرائی',warmth:'گرمی',fade:'پھیکا پن',blur:'دھندلاہٹ',vignette:'کناروں کا اندھیرا',reset:'ری سیٹ',undo:'واپس',clear:'صاف',size:'سائز',zoom:'زوم',original:'اصل',bold:'موٹا',highlight:'ڈبہ',shadow:'سایہ',closeSel:'ٹھیک',defFont:'ڈیفالٹ فونٹ',navPages:'پیجز',navSettings:'سیٹنگز',noMedia:'تصویر یا ویڈیو چنیں',deletePost:'حذف',reportPost:'رپورٹ'});
-
+/* ---------------- HOME / posts ---------------- */
 const cssUrl=u=>encodeURI(u).replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29');
 const enc=encodeURIComponent;
-/* fonts */
 const FONTS_EN=['Inter','Roboto','Montserrat','Poppins','Playfair Display','Merriweather','Oswald','Bebas Neue','Anton','Lobster','Pacifico','Dancing Script','Satisfy','Great Vibes','Caveat','Permanent Marker','Indie Flower','Amatic SC','Righteous','Cinzel','Abril Fatface','Bangers','Shadows Into Light','Kaushan Script'];
 const FONTS_AR=['Noto Nastaliq Urdu','Noto Naskh Arabic','Amiri','Lateef','Scheherazade New','Reem Kufi','Cairo','Tajawal','Aref Ruqaa','Rakkas','Katibeh','Mirza','Markazi Text','El Messiri','Lalezar','Harmattan','Changa','Almarai','Vibes','Jomhuria','Mada','Kufam','Gulzar','Lemonada'];
 const FONT_P={};
@@ -734,10 +748,8 @@ const mk=(a,b,tc)=>[a===b?a:`linear-gradient(135deg,${a},${b})`,tc,a,b];
 const TBG={g1:mk('#ff5f6d','#ffc371','#fff'),g2:mk('#667eea','#764ba2','#fff'),g3:mk('#11998e','#38ef7d','#fff'),g4:mk('#fc4a1a','#f7b733','#fff'),g5:mk('#232526','#414345','#fff'),g6:mk('#00c6ff','#0072ff','#fff'),g7:mk('#f953c6','#b91d73','#fff'),g8:mk('#0b5d66','#3aa7b0','#fff'),g9:mk('#a87a12','#f3d36b','#2b1f00'),g10:mk('#d32f2f','#d32f2f','#fff'),g11:mk('#1565c0','#1565c0','#fff'),g12:mk('#2e7d32','#2e7d32','#fff'),g13:mk('#6a1b9a','#6a1b9a','#fff'),g14:mk('#000000','#000000','#fff'),g15:mk('#ff9a9e','#fad0c4','#4a1c28'),g16:mk('#a18cd1','#fbc2eb','#2d1b4e')};
 const FEEL=[['happy','😊','Happy','خوش'],['loved','🥰','Loved','پیار میں'],['blessed','😇','Blessed','بابرکت'],['grateful','🙏','Grateful','شکر گزار'],['excited','🤩','Excited','پرجوش'],['cool','😎','Cool','زبردست'],['sad','😢','Sad','اداس'],['angry','😡','Angry','غصے میں'],['tired','😴','Tired','تھکا ہوا'],['sick','🤒','Sick','بیمار'],['funny','😂','Funny','ہنستا ہوا'],['amazed','😮','Amazed','حیران'],['proud','💪','Proud','فخر سے بھرا'],['lucky','🍀','Lucky','خوش قسمت'],['relaxed','😌','Relaxed','پرسکون'],['hopeful','🌟','Hopeful','پرامید'],['celebrating','🎉','Celebrating','جشن میں'],['cherished','💖','Cherished','عزیز'],['thoughtful','🤔','Thoughtful','سوچ میں'],['hungry','😋','Hungry','بھوکا'],['crazy','🤪','Crazy','دیوانہ'],['emotional','🥹','Emotional','جذباتی'],['motivated','🔥','Motivated','پرعزم'],['loving','😘','Kissy','چومتا ہوا']];
 const feelLbl=f=>lang==='ur'?f[3]:f[2];
-/* emoji list */
 let EMO=null;
 function allEmoji(){if(EMO)return EMO;const out=['❤️','☺️','✌️','☝️','✍️','♥️','☀️','☁️','✈️','✔️','❣️','☎️','✂️','✉️','☘️','❄️','☄️','⚔️','⚖️','⛑️'];const re=/\p{Emoji_Presentation}/u;[[0x1F600,0x1F64F],[0x1F900,0x1F9FF],[0x1F300,0x1F5FF],[0x1F680,0x1F6FF],[0x1FA70,0x1FAFF],[0x2600,0x27BF],[0x1F1E6,0x1F1FF]].forEach(([a,b])=>{for(let c=a;c<=b;c++){const s=String.fromCodePoint(c);try{if(re.test(s))out.push(s)}catch(_){}}});EMO=out;return out;}
-/* sounds (synthesised, sweet tones) */
 let AC=null;
 function ac(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!AC)AC=new C();if(AC.state==='suspended')AC.resume();return AC;}
 function tone(f,t0,d,type,g,f2){const a=ac();if(!a)return;const n=a.currentTime+t0,o=a.createOscillator(),v=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);v.gain.setValueAtTime(.0001,n);v.gain.exponentialRampToValueAtTime(g||.2,n+.02);v.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(v);v.connect(a.destination);o.start(n);o.stop(n+d+.05);}
@@ -760,7 +772,6 @@ function playEmoji(e){try{ac();
  else if(/[😎]/u.test(e)){tone(196,0,.15,'sawtooth',.1,260);tone(262,.14,.3,'sawtooth',.1,330);}
  else{const cp=e.codePointAt(0);bell(PENT[cp%5],0,.7,.17);bell(PENT[(cp>>3)%6],.12,.8,.14);if(cp%3===0)bell(PENT[(cp>>5)%6],.25,.8,.1);}
 }catch(_){}}
-/* modal / pickers */
 function modal(inner,cls){const m=document.createElement('div');m.className='mdl '+(cls||'');m.innerHTML='<div class="mbox">'+inner+'</div>';document.body.appendChild(m);m.addEventListener('mousedown',e=>{if(e.target===m)m.remove()});m.close=()=>m.remove();const x=m.querySelector('.mh .x');if(x)x.onclick=m.close;return m;}
 function emojiPanel(onPick){const m=modal(`<div class="mh"><b>😊</b><button class="x">✕</button></div><div class="mb"><input type="text" id="ek" placeholder="${esc(t('typeEmoji'))}"><div class="egrid" id="eg"></div></div>`,'mdl-s');
  const g=m.querySelector('#eg');g.innerHTML=allEmoji().map(e=>`<button type="button">${e}</button>`).join('');
@@ -792,7 +803,7 @@ async function fetchPosts(kind,o){o=o||{};
  data.forEach(p=>{p._rx=(rx.data||[]).filter(r=>r.ref_id===p.id);p._cc=(rp.data||[]).filter(r=>r.ref_id===p.id).length;p._k=kind;P[kind+':'+p.id]=p;});
  return data;}
 function sumHTML(rx){const c={};rx.forEach(r=>c[r.emoji]=(c[r.emoji]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([e,n])=>`<span>${n}${e}</span>`).join('');}
-const SHARE_SVG='<svg width="26" height="26" viewBox="0 0 48 48"><g stroke="url(#tg)" stroke-width="4.5" stroke-linecap="round"><path d="M12 24L36 10M12 24L36 38"/></g><g fill="url(#tg)"><circle cx="36" cy="10" r="7"/><circle cx="36" cy="38" r="7"/><circle cx="12" cy="24" r="7"/></g></svg>';
+const SHARE_SVG='<svg width="24" height="24" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="4.5" stroke-linecap="round"><path d="M12 24L36 10M12 24L36 38"/></g><g fill="currentColor"><circle cx="36" cy="10" r="7"/><circle cx="36" cy="38" r="7"/><circle cx="12" cy="24" r="7"/></g></svg>';
 function postCard(p){const k=p._k,isPage=k==='page',isGroup=k==='group';
  const who=isPage?{first_name:(p.pages&&p.pages.name)||'',last_name:'',avatar_url:p.pages&&p.pages.avatar_url}:p.profiles;
  const mine=p.author_id===ME.id,my=p._rx.find(r=>r.user_id===ME.id),fe=p.feeling?FEEL.find(f=>f[0]===p.feeling):null;
@@ -805,7 +816,7 @@ function postCard(p){const k=p._k,isPage=k==='page',isGroup=k==='group';
  return `<div class="card post" data-k="${k}" data-id="${p.id}" style="margin-bottom:12px">
  <div class="head"><a href="${link}">${av(who)}</a><div class="grow"><div class="nm2"><a href="${link}">${esc(isPage?who.first_name:fullName(who))}</a>${grpTag}${fe?` <span class="fl">— ${fe[1]} ${esc(t('feeling'))} ${esc(feelLbl(fe))}</span>`:''}</div><div class="vis">${k==='post'?(VIS[p.visibility]||'')+' · ':isPage?'📑 · ':''}${esc(when(p.created_at))}</div></div><button class="btn-gray mn" title="${esc(mine?t('deletePost'):t('reportPost'))}">${mine?'🗑':'🚩'}</button></div>
  ${body}
- <div class="arow"><button class="sum">${sumHTML(p._rx)}</button><div class="ar2"><button class="shb glit teal" aria-label="share">${SHARE_SVG}</button><button class="cmb">💬<small>${p._cc||''}</small></button><button class="rcb ${my?'on':''}">${my?my.emoji:'👍'}</button></div></div>
+ <div class="arow"><button class="sum">${sumHTML(p._rx)}</button><div class="ar2"><button class="shb btn-gray" style="background:none" aria-label="share">${SHARE_SVG}</button><button class="cmb">💬<small>${p._cc||''}</small></button><button class="rcb ${my?'on':''}">${my?my.emoji:'👍'}</button></div></div>
  <div class="cmbox hide"></div></div>`;}
 function renderPosts(box,list){if(!list.length){box.innerHTML=`<div class="card empty">${esc(t('noPosts'))}</div>`;return;}box.innerHTML=list.map(postCard).join('');bindPosts(box);}
 function bindPosts(box){box.onclick=async e=>{const card=e.target.closest('.post');if(!card)return;const k=card.dataset.k,id=+card.dataset.id,p=P[k+':'+id];if(!p)return;
@@ -855,11 +866,10 @@ async function loadFeed(sel,o){o=o||{home:1};const box=$(sel);if(!box)return;
 async function pageSinglePost(kind,id){const list=await fetchPosts(kind||'post',{id:+id});const b=$('#page');b.innerHTML='<div id="one"></div>';renderPosts($('#one'),list);if(list[0]){const c=$('#one .post');c.querySelector('.cmb').click();}}
 
 /* ---------- home page ---------- */
-Object.assign(I.en,{addCover:'Add cover',tabHome:'Home',tabProfile:'Profile',tabFriends:'Friends',tabPages:'Pages',tabGroups:'Groups',tabReels:'Reels',tabStories:'Stories',tabMsgr:'Great Messenger',createReel:'Create a Reel',createStory:'Create a Story',watchReels:'Watch reels',sugFriends:'Suggested Friends',sugPages:'Suggested Pages',sugGroups:'Suggested Groups',pymkT:'People you may know',homeFeed:'Home Feed',nothingYet:'Nothing to suggest yet.'});
-Object.assign(I.ur,{addCover:'کور شامل کریں',tabHome:'ہوم',tabProfile:'پروفائل',tabFriends:'دوست',tabPages:'پیجز',tabGroups:'گروپس',tabReels:'ریلز',tabStories:'اسٹوریز',tabMsgr:'گریٹ میسنجر',createReel:'ریل بنائیں',createStory:'اسٹوری بنائیں',watchReels:'ریلز دیکھیں',sugFriends:'تجویز کردہ دوست',sugPages:'تجویز کردہ پیجز',sugGroups:'تجویز کردہ گروپس',pymkT:'جنہیں آپ جانتے ہوں',homeFeed:'ہوم فیڈ',nothingYet:'ابھی کوئی تجویز نہیں۔'});
 const HTABS=[['home','🏠','tabHome'],['profile','🤵','tabProfile'],['friends','👩‍❤️‍👨','tabFriends'],['pages','📑','tabPages'],['groups','🧑‍🤝‍🧑','tabGroups'],['reels','🎞️','tabReels'],['stories','🌝','tabStories'],['messages','💬','tabMsgr']];
 async function pageHome(){
- $('#page').innerHTML=`<div class="card hhero"><div class="cover" style="${photoBg(PROFILE.cover_url)}"><div class="hme"><div class="avw">${av(PROFILE,'big')}<button class="camb" id="hca">📷</button></div><a href="#/profile" class="fname">${esc(fullName(PROFILE))}</a></div><button class="camb cam" id="hcc">📷 ${esc(t('addCover'))}</button></div>
+ $('#page').innerHTML=`<div class="card hhero"><div class="cover" style="${photoBg(PROFILE.cover_url)}"><div class="hme"><div class="avw">${av(PROFILE,'big')}<button class="camb" id="hca">📷</button></div><a href="#/profile" class="fname">${esc(fullName(PROFILE))}</a></div></div>
+ <div class="underbar"><span></span><button class="btn-gray" id="hcc">${esc(t('addCover'))}</button></div>
  <div class="htabs">${HTABS.map(x=>`<a href="#/${x[0]}" class="${x[0]==='home'?'on':''}"><span>${x[1]}</span><small>${esc(t(x[2]))}</small></a>`).join('')}</div></div>
  <div class="card"><div class="crow">${av(PROFILE)}<div class="grow"><div class="nm" style="font-weight:700;margin-bottom:4px">${esc(fullName(PROFILE))}</div><button class="cbtn" id="hc">${esc(t('createYourPost'))}</button></div></div>
  <div class="cq"><button data-a="ph">🖼️ ${esc(t('photoVideo'))}</button><button data-a="ds">🎨 ${esc(t('designPost'))}</button><button data-a="fe">😊 ${esc(t('greatFeelings'))}</button></div></div>
@@ -870,7 +880,7 @@ async function pageHome(){
  $('#hcc').onclick=()=>changeImg('cover',16/6,'profiles',ME.id);$('#hca').onclick=()=>changeImg('avatar',1,'profiles',ME.id);
  $$('.cq button').forEach(b=>b.onclick=()=>openComposer({kind:'post',start:b.dataset.a}));
  loadRequests('#hReqs').then(n=>{const c=$('#hReqCard');if(c)c.classList.toggle('hide',!n);});sugFriends($('#sugF'));loadHomeFeed($('#feed'));}
-/* suggestion cards */
+
 function sugCard(o){const img=o.img?`background-image:url('${cssUrl(o.img)}')`:'';return `<div class="hc2" data-id="${o.id}"><a href="${o.href}" class="pic" style="${img}">${o.img?'':esc(o.ini||'?')}</a><div class="tt"><a href="${o.href}">${esc(o.title)}</a></div><div class="sb">${esc(o.sub||'')}</div><button class="btn-teal sg">${esc(o.btn)}</button></div>`;}
 function sugBind(box,fn){box.onclick=async e=>{const b=e.target.closest('.sg');if(!b)return;const c=b.closest('.hc2');b.disabled=true;const ok=await fn(c.dataset.id,b);if(ok===false)b.disabled=false;};}
 async function sugFriends(box){if(!box)return;
@@ -888,7 +898,7 @@ async function sugGroups(box){if(!box)return;
  const [{data:all},{data:mm}]=await Promise.all([sb.from('groups').select('id,name,description,privacy,cover_url,owner_id,group_members(count)').order('created_at',{ascending:false}).limit(40),sb.from('group_members').select('group_id').eq('user_id',ME.id)]);
  const have=new Set((mm||[]).map(x=>x.group_id));const list=(all||[]).filter(g=>!have.has(g.id)&&g.owner_id!==ME.id).slice(0,20);
  if(!list.length){box.innerHTML=`<small style="color:var(--mut)">${esc(t('nothingYet'))}</small>`;return;}
- box.innerHTML=list.map(g=>sugCard({id:g.id,href:'#/groups/'+g.id,img:g.cover_url,ini:(g.name||'?')[0],title:g.name,sub:((g.group_members&&g.group_members[0]&&g.group_members[0].count)||0)+' '+t('members'),btn:g.privacy==='private'?t('reqJoin'):t('join')})).join('');
+ box.innerHTML=list.map(g=>sugCard({id:g.id,href:'#/groups/'+g.id,img:g.cover_url,ini:(g.name||'?')[0],title:g.name,sub:((g.group_members&&g.group_members[0]&&g.group_members[0].count)||0)+' '+t('members'),btn:t('reqJoin')})).join('');
  sugBind(box,async(id,b)=>{const {error}=await sb.rpc('join_group',{gid:+id});if(error){toast(error.message);return false;}b.textContent='✓';});}
 async function reelsBlock(box){if(!box)return;
  const {data}=await sb.from('reels').select('id,video_url').order('created_at',{ascending:false}).limit(8);
@@ -935,7 +945,7 @@ function openComposer(target){target=target||{kind:'post'};
  <div id="cbg" class="bgs hide"></div><div id="cmed"></div><div id="cfo" class="fpanel hide"></div>
  <div class="addbar"><span>${esc(t('addToPost'))}</span><div><button type="button" id="bPh" title="${esc(t('photoVideo'))}">🖼️</button><button type="button" id="bDs" title="${esc(t('designPost'))}">🎨</button><button type="button" id="bBg" title="Aa">🅰️</button><button type="button" id="bFe" title="${esc(t('greatFeelings'))}">😊</button><button type="button" id="bFo" title="${esc(t('fonts'))}">🔤</button></div></div>
  <input type="file" id="cf" accept="image/*,video/*" hidden></div>
- <div class="mf"><button class="gold" id="cp" style="width:100%">${esc(t('post'))}</button></div>`,'mdl-c');
+ <div class="mf"><button class="btn-teal" id="cp" style="width:100%">${esc(t('post'))}</button></div>`,'mdl-c');
  const q=s=>m.querySelector(s),ta=q('#ct'),stg=q('#cst');
  if(q('#cv'))q('#cv').value=(PROFILE&&PROFILE.pr_default)||'friends';
  function stage(){const b=st.bg&&TBG[st.bg]&&!st.blob;stg.classList.toggle('bgon',!!b);stg.style.background=b?TBG[st.bg][0]:'';ta.style.color=st.tcolor||(b?TBG[st.bg][1]:'');ta.style.fontFamily=st.font?`'${st.font}',sans-serif`:'';if(st.font)loadFont(st.font);}
@@ -984,7 +994,7 @@ function editImage(file,opt){opt=opt||{};return new Promise(async resolve=>{
  const MAXD=1400,S={src:null,rot:0,fx:false,fy:false,ratio:opt.ratio||0,zoom:1,adj:{},filt:'none',items:[],strokes:[],sel:-1,tool:opt.blank?'bg':'filt',pen:{color:'#ff3b30',size:6},bg:'g8',raw:null,cache:null,dBase:true,dAdj:true};
  const ov=document.createElement('div');ov.className='edt';
  const tabs=[['filt','🎞️',t('filters')],['adj','☀️',t('adjust')],['crop','✂️',t('crop')],['draw','✏️',t('draw')],['text','🔤',t('text')],['stick','😊',t('stickers')]];if(opt.blank)tabs.unshift(['bg','🎨',t('background')]);
- ov.innerHTML=`<div class="eh"><button class="x" id="eX">✕</button><b>${esc(t('editor'))}</b><button class="gold" id="eD">${esc(t('done'))}</button></div><div class="ecv"><canvas id="ec" width="10" height="10"></canvas></div><div class="ep" id="eP"></div><div class="etabs" id="eT">${tabs.map(a=>`<button data-t="${a[0]}"><span>${a[1]}</span>${esc(a[2])}</button>`).join('')}</div>`;
+ ov.innerHTML=`<div class="eh"><button class="x" id="eX">✕</button><b>${esc(t('editor'))}</b><button class="btn-teal" id="eD">${esc(t('done'))}</button></div><div class="ecv"><canvas id="ec" width="10" height="10"></canvas></div><div class="ep" id="eP"></div><div class="etabs" id="eT">${tabs.map(a=>`<button data-t="${a[0]}"><span>${a[1]}</span>${esc(a[2])}</button>`).join('')}</div>`;
  document.body.appendChild(ov);const ec=ov.querySelector('#ec'),Pn=ov.querySelector('#eP');
  function blankSrc(){const c=document.createElement('canvas');c.width=c.height=1080;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,1080,1080);g.addColorStop(0,TBG[S.bg][2]);g.addColorStop(1,TBG[S.bg][3]);x.fillStyle=g;x.fillRect(0,0,1080,1080);S.src=c;S.dBase=true;}
  if(file){const url=URL.createObjectURL(file),img=new Image();await new Promise(r=>{img.onload=r;img.onerror=r;img.src=url});if(!img.width){ov.remove();resolve(null);return;}S.src=img;}else blankSrc();
@@ -1034,7 +1044,6 @@ function editImage(file,opt){opt=opt||{};return new Promise(async resolve=>{
    Pn.querySelector('.egrid').onclick=e=>{const b=e.target.closest('button');if(b)addItem({kind:'emoji',text:b.textContent,size:.16});};Pn.querySelector('#more').onclick=()=>emojiPanel(e=>addItem({kind:'emoji',text:e,size:.16}));}
   else if(tl==='bg'){Pn.innerHTML=`<div class="bgs">${Object.keys(TBG).map(k=>`<i data-k="${k}" style="background:${TBG[k][0]}" class="${S.bg===k?'on':''}"></i>`).join('')}</div>`;Pn.querySelector('.bgs').onclick=e=>{const i=e.target.closest('i');if(i){S.bg=i.dataset.k;blankSrc();panel();draw();}};}}
  ov.querySelector('#eT').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tool=b.dataset.t;S.sel=-1;Pn.onclick=null;panel();draw();};
- /* pointer interaction: drag, pinch (resize+rotate), draw */
  const ptr=new Map();let drag=null,pinch=null,stroke=null,moved=false,hadSel=false;
  const pos=e=>{const r=ec.getBoundingClientRect();return[(e.clientX-r.left)*ec.width/r.width,(e.clientY-r.top)*ec.height/r.height];};
  function hit(px,py){const W=ec.width,H=ec.height;for(let i=S.items.length-1;i>=0;i--){const it=S.items[i];if(!it._b)continue;const dx=px-it.x*W,dy=py-it.y*H,c=Math.cos(-(it.rot||0)),s=Math.sin(-(it.rot||0)),lx=dx*c-dy*s,ly=dx*s+dy*c,pd=it._b.fs*.4;if(Math.abs(lx)<=it._b.w/2+pd&&Math.abs(ly)<=it._b.h/2+pd)return i;}return-1;}
@@ -1130,13 +1139,9 @@ async function pageFriends(){
   },300); };
 }
 
-/* ---------------- profile + settings (v3) ---------------- */
-Object.assign(I.en,{editProfile:'Edit profile',changeCover:'📷 Change cover',about:'About',photosT:'Photos',postsT:'Posts',city:'City',work:'Work',education:'Education',noPhotos:'No photos yet.',friendsHidden:'This person keeps the friends list private.',friendBtn:'Friends ✓',reqSent:'Request sent',settingsT:'Settings',profileInfo:'Profile information',firstN:'First name',lastN:'Last name',photosSet:'Profile & cover photo',changeAvatar:'Change profile photo',privacyT:'Privacy',defAudience:'Who can see my new posts by default',friendsVis:'Who can see my friends list',pagesGroupsVis:'Who can see my liked & followed pages and groups',pagesGroupsHidden:'This person keeps liked & followed pages and groups private.',pagesGroupsT:'Pages & Groups',pEveryone:'Everyone',pFriends:'Friends',pOnlyMe:'Only me',privNote:'Only you can edit or delete your posts and photos, and nobody can post on your profile without your permission.',langT:'Language',saved2:'Saved',confirmDel:'Delete this?'});
-Object.assign(I.ur,{editProfile:'پروفائل ایڈٹ کریں',changeCover:'📷 کور بدلیں',about:'تعارف',photosT:'تصاویر',postsT:'پوسٹس',city:'شہر',work:'کام',education:'تعلیم',noPhotos:'ابھی کوئی تصویر نہیں۔',friendsHidden:'اس شخص نے دوستوں کی فہرست نجی رکھی ہے۔',friendBtn:'دوست ✓',reqSent:'درخواست بھیج دی',settingsT:'سیٹنگز',profileInfo:'پروفائل کی معلومات',firstN:'پہلا نام',lastN:'آخری نام',photosSet:'پروفائل اور کور فوٹو',changeAvatar:'پروفائل فوٹو بدلیں',privacyT:'پرائیویسی',defAudience:'میری نئی پوسٹ ڈیفالٹ طور پر کون دیکھے',friendsVis:'میرے دوستوں کی فہرست کون دیکھے',pagesGroupsVis:'میرے لائیک/فالو کیے ہوئے پیجز اور گروپس کون دیکھ سکتا ہے',pagesGroupsHidden:'اس شخص نے لائیک اور فالو کیے ہوئے پیجز اور گروپس کی فہرست نجی رکھی ہے۔',pagesGroupsT:'پیجز اور گروپس',pEveryone:'سب',pFriends:'دوست',pOnlyMe:'صرف میں',privNote:'آپ کی پوسٹس اور تصاویر صرف آپ ہی ایڈٹ یا حذف کر سکتے ہیں، اور آپ کی اجازت کے بغیر کوئی آپ کی پروفائل پر پوسٹ نہیں کر سکتا۔',langT:'زبان',saved2:'محفوظ ہو گیا',confirmDel:'کیا حذف کریں؟'});
+/* ---------------- profile + settings ---------------- */
 function setMeAv(){const e=$('#meAv');if(!e)return;e.textContent=PROFILE&&PROFILE.avatar_url?'':ini(PROFILE);e.style.backgroundImage=PROFILE&&PROFILE.avatar_url?`url('${cssUrl(PROFILE.avatar_url)}')`:'';}
 function pickFile(accept,capture){return new Promise(r=>{const i=document.createElement('input');i.type='file';i.accept=accept||'image/*';if(capture)i.setAttribute('capture',capture);i.onchange=()=>r(i.files[0]||null);i.click();});}
-Object.assign(I.en,{seeAll:'See all',takePhoto:'Take a photo',fromGallery:'Choose from gallery',intro:'Intro',addToStory:'Add to story'});
-Object.assign(I.ur,{seeAll:'سب دیکھیں',takePhoto:'کیمرے سے تصویر لیں',fromGallery:'گیلری سے چنیں',intro:'تعارف',addToStory:'اسٹوری میں شامل کریں'});
 function askSource(){return new Promise(res=>{const m=modal(`<div class="mh"><b>📷</b><button class="x">✕</button></div><div class="mb"><div class="fgrid"><button data-s="cam"><span>📷</span>${esc(t('takePhoto'))}</button><button data-s="gal"><span>🖼️</span>${esc(t('fromGallery'))}</button></div></div>`,'mdl-s');m.querySelector('.fgrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;m.close();res(b.dataset.s);};});}
 async function changeImg(col,ratio,table,idv,after){const src=await askSource();if(!src)return;const f=await pickFile('image/*',src==='cam'?(col==='avatar'?'user':'environment'):null);if(!f)return;const b=await editImage(f,{ratio});if(!b)return;
  try{const url=await upload(new File([b],col+'.jpg',{type:'image/jpeg'}),col);
@@ -1146,7 +1151,7 @@ async function changeImg(col,ratio,table,idv,after){const src=await askSource();
    if(r.error)dbErr=r.error;else if(!r.data||!r.data.length)dbErr=new Error('no row updated');}
   if(table==='profiles'&&idv===ME.id){
    if(dbErr){try{const {data:ud}=await sb.auth.updateUser({data:{[col+'_url']:url}});if(ud&&ud.user)ME=ud.user;}catch(_){}
-    alert('⚠️ Database: '+dbErr.message+'\n\nRun the SQL fix in Supabase so photos save for everyone.');}
+    alert('⚠️ Database: '+dbErr.message);}
    PROFILE[col+'_url']=url;setMeAv();}
   else if(dbErr)throw dbErr;
   (after||route)();}catch(e){alert('❌ '+(e.message||String(e)));}}
@@ -1157,13 +1162,14 @@ async function pageProfile(id,sub){id=id||ME.id;const mine=id===ME.id;
  let rel=null;if(!mine){const {data}=await sb.from('friendships').select('id,requester,addressee,status').or(`and(requester.eq.${ME.id},addressee.eq.${id}),and(requester.eq.${id},addressee.eq.${ME.id})`).limit(1);rel=data&&data[0];}
  const isF=mine||(rel&&rel.status==='accepted');
  let act='';
- if(mine)act=`<button class="gold" id="np">➕ ${esc(t('createYourPost'))}</button><a class="btn-teal" style="text-decoration:none" href="#/stories">⭕ ${esc(t('addToStory'))}</a><a class="btn-gray" style="text-decoration:none" href="#/settings">✏️ ${esc(t('editProfile'))}</a>`;
+ if(mine)act=`<button class="btn-teal" id="np">➕ ${esc(t('createYourPost'))}</button><a class="btn-teal" style="text-decoration:none" href="#/stories">⭕ ${esc(t('addToStory'))}</a><a class="btn-gray" style="text-decoration:none" href="#/settings">✏️ ${esc(t('editProfile'))}</a>`;
  else{act=!rel?`<button class="btn-teal" id="fa">${esc(t('addF'))}</button>`:rel.status==='accepted'?`<button class="btn-gray" id="fu">${esc(t('friendBtn'))}</button>`:rel.requester===ME.id?`<button class="btn-gray" disabled>${esc(t('reqSent'))}</button>`:`<button class="btn-teal" id="fc">${esc(t('accept'))}</button>`;
   if(isF)act+=`<a class="btn-gray" style="text-decoration:none" href="#/messages/${id}">💬 ${esc(t('msgBtn'))}</a>`;}
  const tab=sub||'posts';
  let fr=[];const fvis=p.pr_friends||'friends',locked=!mine&&!isF&&!!p.locked,canFr=!locked&&(mine||!(fvis==='only_me'||(fvis==='friends'&&!isF)));
  if(canFr){try{const {data:fd}=await sb.rpc('profile_friends',{uid:id});fr=fd||[];}catch(_){}}
- $('#page').innerHTML=`<div class="card" style="padding:0;overflow:hidden"><div class="cover" style="${photoBg(p.cover_url)}">${mine?`<button class="camb cam" id="cc">${esc(t('changeCover'))}</button>`:''}</div>
+ $('#page').innerHTML=`<div class="card" style="padding:0;overflow:hidden"><div class="cover" style="${photoBg(p.cover_url)}"></div>
+  <div class="underbar"><span></span>${mine?`<button class="btn-gray" id="cc">${esc(t('changeCover'))}</button>`:''}</div>
   <div class="phead"><div class="avw">${av(p,'big')}${mine?'<button class="camb" id="ca">📷</button>':''}</div><div class="grow"><div class="pgt fname">${esc(fullName(p))}</div>${canFr?`<div class="vis" style="font-weight:600">${fr.length} ${esc(t('navFriends'))}</div>`:''}<div style="color:var(--mut)">${esc(p.bio||'')}</div></div><div class="sbtn">${act}</div></div>
   ${locked?'':`<div class="ptabs">${[['posts',t('postsT')],['about',t('about')],['friends',t('navFriends')],['photos',t('photosT')],['pgs',t('pagesGroupsT')]].map(x=>`<button data-t="${x[0]}" class="${tab===x[0]?'on':''}">${esc(x[1])}</button>`).join('')}</div>`}</div><div id="pc"></div>`;
  $$('.ptabs button').forEach(b=>b.onclick=()=>{location.hash='#/profile/'+id+'/'+b.dataset.t;});
@@ -1206,14 +1212,14 @@ async function pageSettings(){const p=PROFILE;const sel=(id,v)=>`<select id="${i
  <div class="card"><h3>${esc(t('profileInfo'))}</h3><div class="srow"><input type="text" id="sf" placeholder="${esc(t('firstN'))}" value="${esc(p.first_name)}"><input type="text" id="sl" placeholder="${esc(t('lastN'))}" value="${esc(p.last_name)}"></div>
   <div class="fld"><textarea id="sb" rows="3" placeholder="${esc(t('bioPh'))}">${esc(p.bio||'')}</textarea></div>
   <div class="srow"><input type="text" id="sc" placeholder="${esc(t('city'))}" value="${esc(p.city||'')}"><input type="text" id="sw" placeholder="${esc(t('work'))}" value="${esc(p.work||'')}"><input type="text" id="se" placeholder="${esc(t('education'))}" value="${esc(p.education||'')}"></div>
-  <button class="gold" id="spi">${esc(t('save'))}</button></div>
- <div class="card"><h3>${esc(t('photosSet'))}</h3><div class="sbtn"><button class="btn-teal" id="sa">📷 ${esc(t('changeAvatar'))}</button><button class="btn-gray" id="sv">${esc(t('changeCover'))}</button></div></div>
+  <button class="btn-teal" id="spi">${esc(t('save'))}</button></div>
+ <div class="card"><h3>${esc(t('photosSet'))}</h3><div class="sbtn"><button class="btn-teal" id="sa">📷 ${esc(t('changeAvatar'))}</button><button class="btn-gray" id="sv">📷 ${esc(t('changeCover'))}</button></div></div>
  <div class="card"><h3>🔒 ${esc(t('privacyT'))}</h3><div class="fld"><label>${esc(t('defAudience'))}</label><select id="sd"><option value="public" ${p.pr_default==='public'?'selected':''}>${t('vPublic')}</option><option value="fof" ${p.pr_default==='fof'?'selected':''}>${t('vFof')}</option><option value="friends" ${!p.pr_default||p.pr_default==='friends'?'selected':''}>${t('vFriends')}</option><option value="only_me" ${p.pr_default==='only_me'?'selected':''}>${t('vMe')}</option></select></div>
   <div class="fld"><label>${esc(t('friendsVis'))}</label>${sel('sfv',p.pr_friends||'friends')}</div>
   <div class="fld"><label>${esc(t('pagesGroupsVis'))}</label>${sel('spgv',p.pr_pages||'public')}</div>
-  <div class="fld"><label>🔒 ${esc(t('lockT'))}</label><select id="slk"><option value="0" ${p.locked?'':'selected'}>${esc(t('lockOff'))}</option><option value="1" ${p.locked?'selected':''}>${esc(t('lockOn'))}</option></select></div><p class="vis">${esc(t('privNote'))}</p><button class="gold" id="spp">${esc(t('save'))}</button></div>
- <div class="card"><h3>🌐 ${esc(t('langT'))}</h3><div class="sbtn">${LANGS.map(l=>`<button class="btn-gray lg" data-l="${l[0]}">${l[1]}</button>`).join('')}</div></div>
- <div class="card"><button class="btn-gray" id="slo">${esc(t('logout'))}</button><p class="vis">Build v6 · 2026-12-14</p></div>`;
+  <div class="fld"><label>🔒 ${esc(t('lockT'))}</label><select id="slk"><option value="0" ${p.locked?'':'selected'}>${esc(t('lockOff'))}</option><option value="1" ${p.locked?'selected':''}>${esc(t('lockOn'))}</option></select></div><p class="vis">${esc(t('privNote'))}</p><button class="btn-teal" id="spp">${esc(t('save'))}</button></div>
+ <div class="card"><h3>🌐 ${esc(t('langT'))}</h3><div class="sbtn">${LANGS.map(l=>`<button class="btn-gray lg ${l[0]===lang?'on':''}" data-l="${l[0]}">${l[1]}</button>`).join('')}</div></div>
+ <div class="card"><button class="btn-gray" id="slo">${esc(t('logout'))}</button><p class="vis">Build v7 · 2026-12-14</p></div>`;
  const upd=async o=>{let {error}=await sb.from('profiles').update(o).eq('id',ME.id);
   if(error&&'pr_pages' in o){const {pr_pages,...rest}=o;try{await sb.auth.updateUser({data:{pr_pages}});}catch(_){}({error}=await sb.from('profiles').update(rest).eq('id',ME.id));}
   if(error){toast(error.message);return;}Object.assign(PROFILE,o);$('#meNm').textContent=fullName(PROFILE);$('#who').textContent=fullName(PROFILE);toast(t('saved2'));};
@@ -1221,12 +1227,9 @@ async function pageSettings(){const p=PROFILE;const sel=(id,v)=>`<select id="${i
  $('#spp').onclick=()=>upd({pr_default:$('#sd').value,pr_friends:$('#sfv').value,pr_pages:$('#spgv').value,locked:$('#slk').value==='1'});
  $('#sa').onclick=()=>changeImg('avatar',1,'profiles',ME.id);$('#sv').onclick=()=>changeImg('cover',16/6,'profiles',ME.id);
  $$('.lg').forEach(b=>b.onclick=()=>setLang(b.dataset.l));$('#slo').onclick=()=>$('#logout').click();}
- 
+
 /* ---------------- shared (pages + groups) ---------------- */
-Object.assign(I.en,{createPage:'Create your New page',pageName:'Page name',category:'Category',follow:'Follow & Like',unfollow:'Following & Liked ✓',followers:'followers',adminSet:'Admin settings',admins:'Admins',addAdmin:'Add admin',delPage:'Delete page',delGroup:'Delete group',reqJoin:'Request to join',pendingT:'Request pending',approve:'Approve',discussion:'Discussion',membersT:'Members',joinReq:'Join requests',promote:'Make admin',removeM:'Remove',discoverP:'Follow & Like Pages',myPages:'My pages',followedPages:'Followings & Liked Pages',followedGroups:'Followed / Joined Groups',privNoteG:'This is a private group. Join to see the posts.',admin:'Admin',pickFriend:'Choose a friend…',saveCh:'Save changes',postPerm:'Who can post',pAdmins:'Admins only',pMembers:'All members',pFollowers:'All followers'});
-Object.assign(I.ur,{createPage:'اپنا نیا پیج بنائیں',pageName:'پیج کا نام',category:'کیٹیگری',follow:'فالو اور لائیک کریں',unfollow:'فالو اور لائیک شدہ ✓',followers:'فالوورز',adminSet:'ایڈمن سیٹنگز',admins:'ایڈمنز',addAdmin:'ایڈمن بنائیں',delPage:'پیج حذف کریں',delGroup:'گروپ حذف کریں',reqJoin:'شمولیت کی درخواست',pendingT:'درخواست زیرِ غور',approve:'منظور کریں',discussion:'گفتگو',membersT:'ممبرز',joinReq:'شمولیت کی درخواستیں',promote:'ایڈمن بنائیں',removeM:'ہٹائیں',discoverP:'فالو اور لائیک پیجز',myPages:'میرے پیجز',followedPages:'فالونگز اور لائیک شدہ پیجز',followedGroups:'فالو / جوائن کیے ہوئے گروپس',privNoteG:'یہ پرائیویٹ گروپ ہے۔ پوسٹس دیکھنے کے لیے شامل ہوں۔',admin:'ایڈمن',pickFriend:'کوئی دوست چنیں…',saveCh:'تبدیلیاں محفوظ کریں',postPerm:'پوسٹ کون کر سکتا ہے',pAdmins:'صرف ایڈمن',pMembers:'تمام ممبرز',pFollowers:'تمام فالوورز'});
 function formModal(title,fields,onSave){const m=modal(`<div class="mh"><b>${esc(title)}</b><button class="x">✕</button></div><div class="mb">${fields}</div><div class="mf"><button class="gold" id="fs" style="width:100%">${esc(t('save'))}</button></div>`,'mdl-s');m.querySelector('#fs').onclick=async()=>{const b=m.querySelector('#fs');b.disabled=true;try{await onSave(m);}catch(e){toast(e.message||String(e));}b.disabled=false;};return m;}
-/* ⚙️ menu: kind = 'page' or 'group' -> settings, create new, my list, followings/likes, discover */
 function gearMenu(kind,id,isA){
  const P=kind==='page';
  const m=modal(`<div class="mh"><b>⚙️ ${esc(t(P?'tabPages':'tabGroups'))}</b><button class="x">✕</button></div><div class="mb">${isA?`<button class="btn-teal" id="gA" style="width:100%;margin-bottom:8px">⚙️ ${esc(t('adminSet'))}</button>`:''}<button class="gold" id="gN" style="width:100%">${P?'🚩 '+esc(t('createPage')):'👪 '+esc(t('createGroup'))}</button>
@@ -1253,7 +1256,7 @@ function gearMenu(kind,id,isA){
    all=(r.data||[]).map(g=>Object.assign(g,{sub:((g.group_members&&g.group_members[0]&&g.group_members[0].count)||0)+' '+t('members')}));}
   q('#gmine').innerHTML=all.filter(g=>owned.has(g.id)).map(g=>row(g)).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`;
   q('#gfol').innerHTML=all.filter(g=>followed.has(g.id)).map(g=>row(g)).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`;
-  q('#gdisc').innerHTML=all.filter(g=>!owned.has(g.id)&&!followed.has(g.id)).map(g=>row(g,`<button class="btn-teal mini qact">${esc(P?t('follow'):(g.privacy==='private'?t('reqJoin'):t('join')))}</button>`)).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`;
+  q('#gdisc').innerHTML=all.filter(g=>!owned.has(g.id)&&!followed.has(g.id)).map(g=>row(g,`<button class="btn-teal mini qact">${esc(P?t('follow'):t('reqJoin'))}</button>`)).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`;
   q('#gdisc').onclick=async e=>{const b=e.target.closest('.qact');if(!b)return;b.disabled=true;const gid=+b.closest('.pr').dataset.gid;
    if(P){const {error}=await sb.from('page_follows').insert({page_id:gid,user_id:ME.id});if(error){toast(error.message);b.disabled=false;return;}b.textContent='✓';}
    else{const {error}=await sb.rpc('join_group',{gid});if(error){toast(error.message);b.disabled=false;return;}b.textContent='✓';}};
@@ -1273,8 +1276,8 @@ async function pagePages(){
  const pick=myIds.includes(last)?last:myIds[0];
  if(pick){location.replace('#/pages/'+pick);return;}
  const others=(allP||[]).filter(g=>g.owner_id!==ME.id);
- $('#page').innerHTML=`<div style="text-align:end"><button class="btn-gray" id="np3">⚙️</button></div>
- <div class="card empty"><h3>🚩 ${esc(t('createPage'))}</h3><p><button class="gold" id="np4">🚩 ${esc(t('createPage'))}</button></p></div>
+ $('#page').innerHTML=`<div class="underbar"><span></span><button class="gearb" id="np3">⚙️</button></div>
+ <div class="card empty"><button class="gold" id="np4">🚩 ${esc(t('createPage'))}</button></div>
  <div class="card"><h3>${esc(t('discoverP'))}</h3><div id="pDiscList">${others.map(g=>`<div class="pr" data-id="${g.id}"><a href="#/pages/${g.id}" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;flex:1;min-width:0">${av({first_name:g.name,avatar_url:g.avatar_url||g.cover_url})}<div class="grow nm">${esc(g.name)}<div class="ms">${esc(g.category||'')} · ${((g.page_follows&&g.page_follows[0]&&g.page_follows[0].count)||0)} ${esc(t('followers'))}</div></div></a><button class="btn-teal mini pfl">${esc(t('follow'))}</button></div>`).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`}</div></div>`;
  $('#np3').onclick=()=>gearMenu('page',0,false);$('#np4').onclick=newPage;
  $('#pDiscList').onclick=async e=>{const b=e.target.closest('.pfl');if(!b)return;b.disabled=true;const pid=+b.closest('.pr').dataset.id;const {error}=await sb.from('page_follows').insert({page_id:pid,user_id:ME.id});if(error){toast(error.message);b.disabled=false;return;}b.textContent=t('unfollow');};}
@@ -1284,13 +1287,15 @@ async function pagePageView(id,sub){id=+id;try{localStorage.setItem('gb_last_pag
  const admins=ad||[],isO=g.owner_id===ME.id,isA=isO||admins.some(x=>x.user_id===ME.id),fol=(fl||[]).some(x=>x.user_id===ME.id),tab=sub||'posts';
  const canPost=isA||(g.post_perm==='followers'&&fol);
  const tabs=[['posts',t('postsT')],['about',t('about')]];if(isA)tabs.push(['adm','⚙️ '+t('adminSet')]);
- $('#page').innerHTML=`<div class="card" style="padding:0;overflow:hidden"><div class="cover" style="${photoBg(g.cover_url)}"><button class="gearb" id="pgear">⚙️</button>${isA?`<button class="camb cam" id="pc1">${esc(t('changeCover'))}</button>`:''}</div>
-  <div class="phead"><div class="avw">${av({first_name:g.name,avatar_url:g.avatar_url},'big')}${isA?'<button class="camb" id="pc2">📷</button>':''}</div><div class="grow"><div class="pgt fname">${esc(g.name)}</div><div class="vis">${esc(g.category||'')} · ${(fl||[]).length} ${esc(t('followers'))}</div></div><div class="sbtn"><button class="${fol?'btn-gray':'btn-teal'}" id="pf">${esc(fol?t('unfollow'):t('follow'))}</button></div></div>
+ const folBtn=!isA?`<button class="${fol?'btn-gray':'btn-teal'}" id="pf">${esc(fol?t('unfollow'):t('follow'))}</button>`:'';
+ $('#page').innerHTML=`<div class="card" style="padding:0;overflow:hidden"><div class="cover" style="${photoBg(g.cover_url)}"></div>
+  <div class="underbar"><button class="gearb" id="pgear">⚙️</button>${isA?`<button class="btn-gray" id="pc1">${esc(t('changeCover'))}</button>`:'<span></span>'}</div>
+  <div class="phead"><div class="avw">${av({first_name:g.name,avatar_url:g.avatar_url},'big')}${isA?'<button class="camb" id="pc2">📷</button>':''}</div><div class="grow"><div class="pgt fname">${esc(g.name)}</div><div class="vis">${esc(g.category||'')} · ${(fl||[]).length} ${esc(t('followers'))}</div></div><div class="sbtn">${folBtn}</div></div>
   <div class="ptabs">${tabs.map(x=>`<button data-t="${x[0]}" class="${tab===x[0]?'on':''}">${x[1]}</button>`).join('')}</div></div><div id="gc2"></div>`;
  $$('.ptabs button').forEach(b=>b.onclick=()=>{location.hash='#/pages/'+id+'/'+b.dataset.t;});
  if(isA){$('#pc1').onclick=()=>changeImg('cover',16/6,'pages',id);$('#pc2').onclick=()=>changeImg('avatar',1,'pages',id);}
  $('#pgear').onclick=()=>gearMenu('page',id,isA);
- $('#pf').onclick=async()=>{if(fol)await sb.from('page_follows').delete().eq('page_id',id).eq('user_id',ME.id);else await sb.from('page_follows').insert({page_id:id,user_id:ME.id});route();};
+ const pf=$('#pf');if(pf)pf.onclick=async()=>{if(fol)await sb.from('page_follows').delete().eq('page_id',id).eq('user_id',ME.id);else await sb.from('page_follows').insert({page_id:id,user_id:ME.id});route();};
  const c=$('#gc2');
  if(tab==='posts'){c.innerHTML=`${canPost?`<div class="card"><div class="crow">${av({first_name:g.name,avatar_url:g.avatar_url})}<button class="cbtn" id="hc">${esc(t('createYourPost'))}</button></div></div>`:''}<div id="feed"></div>`;
   if(canPost)$('#hc').onclick=()=>openComposer({kind:'page',id,label:g.name,after:route});
@@ -1322,191 +1327,219 @@ async function pageGroups(){
  const joinedIds=new Set((mm||[]).map(x=>x.group_id));
  const joined=(allG||[]).filter(g=>joinedIds.has(g.id));
  const others=(allG||[]).filter(g=>!joinedIds.has(g.id)&&g.owner_id!==ME.id);
- $('#page').innerHTML=`<div style="text-align:end"><button class="btn-gray" id="gg">⚙️</button></div>
- <div class="card empty"><h3>👪 ${esc(t('createGroup'))}</h3><p><button class="gold" id="gn0">👪 ${esc(t('createGroup'))}</button></p></div>
+ $('#page').innerHTML=`<div class="underbar"><span></span><button class="gearb" id="gg">⚙️</button></div>
+ <div class="card empty"><button class="gold" id="gn0">👪 ${esc(t('createGroup'))}</button></div>
  ${joined.length?`<div class="card"><h3>${esc(t('followedGroups'))}</h3>${joined.map(g=>`<a class="pr" href="#/groups/${g.id}" style="text-decoration:none;color:inherit">${av({first_name:g.name,avatar_url:g.cover_url})}<div class="grow nm">${g.privacy==='private'?'🔒 ':'🌍 '}${esc(g.name)}</div></a>`).join('')}</div>`:''}
- <div class="card"><h3>${esc(t('discover'))}</h3><div id="gDiscList">${others.map(g=>`<div class="pr" data-id="${g.id}"><a href="#/groups/${g.id}" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;flex:1;min-width:0">${av({first_name:g.name,avatar_url:g.cover_url})}<div class="grow nm">${g.privacy==='private'?'🔒 ':'🌍 '}${esc(g.name)}<div class="ms">${((g.group_members&&g.group_members[0]&&g.group_members[0].count)||0)} ${esc(t('members'))}</div></div></a><button class="btn-teal mini gjn">${esc(g.privacy==='private'?t('reqJoin'):t('join'))}</button></div>`).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`}</div></div>`;
+ <div class="card"><h3>${esc(t('discover'))}</h3><div id="gDiscList">${others.map(g=>`<div class="pr" data-id="${g.id}"><a href="#/groups/${g.id}" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;flex:1;min-width:0">${av({first_name:g.name,avatar_url:g.cover_url})}<div class="grow nm">${g.privacy==='private'?'🔒 ':'🌍 '}${esc(g.name)}<div class="ms">${((g.group_members&&g.group_members[0]&&g.group_members[0].count)||0)} ${esc(t('members'))}</div></div></a><button class="btn-teal mini gjn">${esc(t('reqJoin'))}</button></div>`).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`}</div></div>`;
  $('#gg').onclick=()=>gearMenu('group',0,false);$('#gn0').onclick=newGroup;
  $('#gDiscList').onclick=async e=>{const b=e.target.closest('.gjn');if(!b)return;b.disabled=true;const gid=+b.closest('.pr').dataset.id;const {error}=await sb.rpc('join_group',{gid});if(error){toast(error.message);b.disabled=false;return;}b.textContent='✓';};}
 async function pageGroup(id,sub){id=+id;try{localStorage.setItem('gb_last_group',id)}catch(_){}
  const {data:g}=await sb.from('groups').select('*').eq('id',id).single();if(!g){$('#page').innerHTML='<div class="card empty">—</div>';return;}
- const {data:mem}=await sb.from('group_members').select('user_id,role,status,profiles(first_name,last_name,avatar_url)').eq('group_id',id);
- const all=mem||[],act=all.filter(x=>x.status==='active'),pend=all.filter(x=>x.status==='pending'),me=all.find(x=>x.user_id===ME.id);
- const isO=g.owner_id===ME.id,isM=isO||(me&&me.status==='active'),isA=isO||(isM&&me.role==='admin'),tab=sub||'disc';
- const canPost=isM&&(g.post_perm!=='admins'||isA);
- const jb=isM?`<button class="btn-gray" id="gj">${esc(t('leave'))}</button>`:me&&me.status==='pending'?`<button class="btn-gray" id="gj">${esc(t('pendingT'))} ✕</button>`:`<button class="btn-teal" id="gj">${esc(g.privacy==='private'?t('reqJoin'):t('join'))}</button>`;
- const tabs=[['disc',t('discussion')],['mem',t('membersT')],['about',t('about')]];if(isA)tabs.push(['adm','⚙️ '+t('adminSet')]);
- $('#page').innerHTML=`<div class="card" style="padding:0;overflow:hidden"><div class="cover" style="${photoBg(g.cover_url)}"><button class="gearb" id="gg">⚙️</button>${isA?`<button class="camb cam" id="gc">${esc(t('changeCover'))}</button>`:''}</div>
-  <div style="padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="grow"><div class="pgt">${g.privacy==='private'?'🔒 ':'🌍 '}${esc(g.name)}</div><div class="vis">${act.length} ${esc(t('members'))}</div></div><div class="sbtn">${jb}</div></div>
+ const {data:mm}=await sb.from('group_members').select('user_id,role,status,profiles(first_name,last_name,avatar_url)').eq('group_id',id);
+ const rows=mm||[],act=rows.filter(x=>x.status==='active'),pend=rows.filter(x=>x.status==='pending');
+ const meM=rows.find(x=>x.user_id===ME.id),isO=g.owner_id===ME.id,isA=isO||(meM&&meM.status==='active'&&meM.role==='admin'),isM=isA||(meM&&meM.status==='active'),isP=!isM&&meM&&meM.status==='pending';
+ const canPost=isA||(isM&&g.post_perm!=='admins'),canSee=g.privacy!=='private'||isM;
+ const tab=sub||'posts',tabs=[['posts',t('discussion')],['members',t('membersT')]];if(isA){tabs.push(['req',`${t('joinReq')} (${pend.length})`]);tabs.push(['adm','⚙️ '+t('adminSet')]);}
+ let jBtn='';if(!isO){if(isM)jBtn=`<button class="btn-gray" id="gl">${esc(t('leave'))}</button>`;else if(isP)jBtn=`<button class="btn-gray" disabled>${esc(t('pendingT'))}</button>`;else jBtn=`<button class="btn-teal" id="gj">${esc(t('reqJoin'))}</button>`;}
+ $('#page').innerHTML=`<div class="card" style="padding:0;overflow:hidden"><div class="cover" style="${photoBg(g.cover_url)}"></div>
+  <div class="underbar"><button class="gearb" id="ggear">⚙️</button>${isA?`<button class="btn-gray" id="gc1">${esc(t('changeCover'))}</button>`:'<span></span>'}</div>
+  <div class="phead"><div class="grow"><div class="pgt fname">${g.privacy==='private'?'🔒 ':'🌍 '}${esc(g.name)}</div><div class="vis">${act.length} ${esc(t('members'))}</div><div>${esc(g.description||'')}</div></div><div class="sbtn">${jBtn}</div></div>
   <div class="ptabs">${tabs.map(x=>`<button data-t="${x[0]}" class="${tab===x[0]?'on':''}">${x[1]}</button>`).join('')}</div></div><div id="gc2"></div>`;
  $$('.ptabs button').forEach(b=>b.onclick=()=>{location.hash='#/groups/'+id+'/'+b.dataset.t;});
- if(isA)$('#gc').onclick=()=>changeImg('cover',16/6,'groups',id);
- $('#gg').onclick=()=>gearMenu('group',id,isA);
- $('#gj').onclick=async()=>{if(isM||(me&&me.status==='pending')){await sb.from('group_members').delete().eq('group_id',id).eq('user_id',ME.id);}else{const {error}=await sb.rpc('join_group',{gid:id});if(error){toast(error.message);return;}}route();};
- const c=$('#gc2'),pr=x=>`<div class="pr">${av(x.profiles)}<div class="grow"><a class="nm" href="#/profile/${x.user_id}" style="text-decoration:none;color:inherit">${esc(fullName(x.profiles))}</a>${x.role==='admin'?` <span class="badge">${esc(t('admin'))}</span>`:''}</div>`;
- if(tab==='disc'){if(!isM&&g.privacy==='private'){c.innerHTML=`<div class="card empty">🔒 ${esc(t('privNoteG'))}</div>`;return;}
-  c.innerHTML=`${canPost?`<div class="card"><div class="crow">${av(PROFILE)}<button class="cbtn" id="hc">${esc(t('createYourPost'))}</button></div></div>`:`<div class="card empty">${esc(isM?t('pAdmins'):t('joinFirst'))}</div>`}<div id="feed"></div>`;
+ if(isA)$('#gc1').onclick=()=>changeImg('cover',16/6,'groups',id);
+ $('#ggear').onclick=()=>gearMenu('group',id,isA);
+ if($('#gj'))$('#gj').onclick=async()=>{const {error}=await sb.rpc('join_group',{gid:id});if(error)toast(error.message);else route();};
+ if($('#gl'))$('#gl').onclick=async()=>{await sb.from('group_members').delete().eq('group_id',id).eq('user_id',ME.id);route();};
+ const c=$('#gc2');
+ if(!canSee){c.innerHTML=`<div class="card empty">🔒 ${esc(t('privNoteG'))}</div>`;return;}
+ if(tab==='posts'){c.innerHTML=`${canPost?`<div class="card"><div class="crow">${av(PROFILE)}<button class="cbtn" id="hc">${esc(t('createYourPost'))}</button></div></div>`:''}<div id="feed"></div>`;
   if(canPost)$('#hc').onclick=()=>openComposer({kind:'group',id,label:g.name,after:route});
   try{renderPosts($('#feed'),await fetchPosts('group',{ref:id}));}catch(e){$('#feed').innerHTML=`<div class="card err">${esc(e.message)}</div>`;}}
- else if(tab==='mem'){c.innerHTML=`<div class="card">${act.map(x=>pr(x)+(isA&&x.user_id!==ME.id&&x.user_id!==g.owner_id?`<div class="sbtn">${x.role!=='admin'?`<button class="btn-teal pm" data-u="${x.user_id}">${esc(t('promote'))}</button>`:''}<button class="btn-gray rm" data-u="${x.user_id}">${esc(t('removeM'))}</button></div>`:'')+'</div>').join('')}</div>`;
-  c.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const u=b.dataset.u;if(b.classList.contains('pm'))await sb.from('group_members').update({role:'admin'}).eq('group_id',id).eq('user_id',u);else if(b.classList.contains('rm'))await sb.from('group_members').delete().eq('group_id',id).eq('user_id',u);route();};}
- else if(tab==='about'){c.innerHTML=`<div class="card"><h3>${esc(t('about'))}</h3><p>${esc(g.description||'—')}</p><div class="vis">${g.privacy==='private'?t('gPrivate'):t('gPublic')}</div></div>`;}
- else if(tab==='adm'&&isA){c.innerHTML=`<div class="card"><h3>${esc(t('joinReq'))}</h3>${pend.map(x=>pr(x)+`<div class="sbtn"><button class="btn-teal ap" data-u="${x.user_id}">${esc(t('approve'))}</button><button class="btn-gray dn" data-u="${x.user_id}">${esc(t('decline'))}</button></div></div>`).join('')||`<div class="empty">${esc(t('noReq'))}</div>`}</div>
-  <div class="card"><h3>${esc(t('adminSet'))}</h3><div class="fld"><input type="text" id="en" value="${esc(g.name)}"></div><div class="fld"><textarea id="ed" rows="3">${esc(g.description||'')}</textarea></div><div class="fld"><select id="ep"><option value="public" ${g.privacy==='public'?'selected':''}>${t('gPublic')}</option><option value="private" ${g.privacy==='private'?'selected':''}>${t('gPrivate')}</option></select></div><div class="fld"><label>${esc(t('postPerm'))}</label><select id="ep2"><option value="members" ${g.post_perm!=='admins'?'selected':''}>${esc(t('pMembers'))}</option><option value="admins" ${g.post_perm==='admins'?'selected':''}>${esc(t('pAdmins'))}</option></select></div><button class="gold" id="es">${esc(t('saveCh'))}</button></div>
-  ${isO?`<div class="card"><button class="btn-gray" id="dg" style="color:#b3261e">🗑 ${esc(t('delGroup'))}</button></div>`:''}`;
-  c.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const u=b.dataset.u;if(b.classList.contains('ap')){await sb.from('group_members').update({status:'active'}).eq('group_id',id).eq('user_id',u);route();}else if(b.classList.contains('dn')){await sb.from('group_members').delete().eq('group_id',id).eq('user_id',u);route();}};
+ else if(tab==='members'){c.innerHTML=`<div class="card">${act.map(x=>`<div class="pr" data-u="${x.user_id}">${av(x.profiles)}<div class="grow nm">${esc(fullName(x.profiles))}${x.role==='admin'||x.user_id===g.owner_id?` <span class="badge">${esc(t('admin'))}</span>`:''}</div>${isA&&x.user_id!==g.owner_id&&x.user_id!==ME.id?`<button class="btn-gray mini prm">${esc(x.role==='admin'?t('removeM'):t('promote'))}</button><button class="btn-gray mini rmm">${esc(t('removeM'))}</button>`:''}</div>`).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`}</div>`;
+  c.onclick=async e=>{const r=e.target.closest('.pr');if(!r)return;const u=r.dataset.u;
+   if(e.target.closest('.prm')){const m=act.find(x=>x.user_id===u);await sb.from('group_members').update({role:m&&m.role==='admin'?'member':'admin'}).eq('group_id',id).eq('user_id',u);route();}
+   else if(e.target.closest('.rmm')){await sb.from('group_members').delete().eq('group_id',id).eq('user_id',u);route();}};}
+ else if(tab==='req'&&isA){c.innerHTML=`<div class="card">${pend.map(x=>`<div class="pr" data-u="${x.user_id}">${av(x.profiles)}<div class="grow nm">${esc(fullName(x.profiles))}</div><button class="btn-teal mini ap">${esc(t('approve'))}</button><button class="btn-gray mini rj">${esc(t('decline'))}</button></div>`).join('')||`<div class="empty">${esc(t('noReq'))}</div>`}</div>`;
+  c.onclick=async e=>{const r=e.target.closest('.pr');if(!r)return;const u=r.dataset.u;
+   if(e.target.closest('.ap'))await sb.from('group_members').update({status:'active'}).eq('group_id',id).eq('user_id',u);
+   else if(e.target.closest('.rj'))await sb.from('group_members').delete().eq('group_id',id).eq('user_id',u);route();};}
+ else if(tab==='adm'&&isA){c.innerHTML=`<div class="card"><h3>${esc(t('adminSet'))}</h3><div class="fld"><input type="text" id="en" value="${esc(g.name)}"></div><div class="fld"><textarea id="ed" rows="3">${esc(g.description||'')}</textarea></div><div class="fld"><select id="ep"><option value="public" ${g.privacy==='public'?'selected':''}>${t('gPublic')}</option><option value="private" ${g.privacy==='private'?'selected':''}>${t('gPrivate')}</option></select></div><div class="fld"><label>${esc(t('postPerm'))}</label><select id="ep2"><option value="members" ${g.post_perm!=='admins'?'selected':''}>${esc(t('pMembers'))}</option><option value="admins" ${g.post_perm==='admins'?'selected':''}>${esc(t('pAdmins'))}</option></select></div><button class="gold" id="es">${esc(t('saveCh'))}</button></div>${isO?`<div class="card"><button class="btn-gray" id="dg" style="color:#b3261e">🗑 ${esc(t('delGroup'))}</button></div>`:''}`;
   $('#es').onclick=async()=>{const {error}=await sb.from('groups').update({name:$('#en').value.trim()||g.name,description:$('#ed').value.trim(),privacy:$('#ep').value,post_perm:$('#ep2').value}).eq('id',id);toast(error?error.message:t('saved2'));if(!error)route();};
   if(isO)$('#dg').onclick=async()=>{if(!confirm(t('confirmDel')))return;const {error}=await sb.from('groups').delete().eq('id',id);if(error)toast(error.message);else location.hash='#/groups';};}}
 
 /* ---------------- messenger ---------------- */
-async function pageMessages(peer){
+async function pageMessages(peerId){
   const ps=await profilesByIds(await friendIds());
-  $('#page').innerHTML=`<div class="card chat ${peer?'open':''}">
-    <div class="list"><div style="font-weight:800;margin:4px 8px 8px">${esc(t('chats'))}</div>
-     ${ps.map(p=>`<a href="#/messages/${p.id}" class="${p.id===peer?'on':''}">${av(p)}<span class="grow">${esc(fullName(p))}</span></a>`).join('')||`<div class="empty">${esc(t('noFriends'))}</div>`}
-    </div>
-    <div class="pane">
-      ${peer?`<div class="ph"><a class="btn-gray back" href="#/messages" style="text-decoration:none">←</a><span id="cPeer">…</span></div>
-        <div class="msgs" id="cMsgs"></div>
-        <form id="cForm"><input type="text" id="cIn" placeholder="${esc(t('typeMsg'))}" required autocomplete="off"><button class="btn-teal">${esc(t('send'))}</button></form>`
-      :`<div class="empty" style="margin:auto">${esc(t('pickChat'))}</div>`}
-    </div></div>`;
-  if(!peer)return;
-  const {data:pr}=await sb.from('profiles').select('id,first_name,last_name').eq('id',peer).maybeSingle();
-  $('#cPeer').textContent=pr?fullName(pr):'';
+  $('#page').innerHTML=`<div class="card chat ${peerId?'open':''}">
+    <div class="list"><h3 style="margin:0 0 8px">${esc(t('chats'))}</h3>${ps.map(p=>`<a data-id="${p.id}" class="${p.id===peerId?'on':''}" href="#/messages/${p.id}">${av(p)}<span class="grow nm">${esc(fullName(p))}</span></a>`).join('')||`<div class="empty">${esc(t('noFriends'))}</div>`}</div>
+    <div class="pane" id="pane">${peerId?'':`<div class="empty">${esc(t('pickChat'))}</div>`}</div></div>`;
+  if(!peerId)return;
+  const peer=ps.find(x=>x.id===peerId)||(await profilesByIds([peerId]))[0];
+  $('#pane').innerHTML=`<div class="ph"><button class="btn-gray back" id="mBack">←</button>${av(peer)}<span>${esc(fullName(peer))}</span></div>
+    <div class="msgs" id="msgs"></div>
+    <form id="mForm"><input type="text" id="mIn" placeholder="${esc(t('typeMsg'))}" autocomplete="off" required><button class="btn-teal">${esc(t('send'))}</button></form>`;
+  $('#mBack').onclick=()=>{location.hash='#/messages'};
+  const box=$('#msgs'); let lastIds='';
   const load=async()=>{
-    const {data}=await sb.from('messages').select('*').or(`and(sender.eq.${ME.id},recipient.eq.${peer}),and(sender.eq.${peer},recipient.eq.${ME.id})`).order('created_at');
-    const b=$('#cMsgs'); if(!b)return;
-    const atBottom=b.scrollHeight-b.scrollTop-b.clientHeight<60;
-    b.innerHTML=(data||[]).map(m=>`<div class="bub ${m.sender===ME.id?'me':'th'}">${esc(m.body)}<small>${esc(when(m.created_at))}</small></div>`).join('');
-    if(atBottom)b.scrollTop=b.scrollHeight;
+    const {data}=await sb.from('messages').select('id,sender_id,body,created_at').or(`and(sender_id.eq.${ME.id},recipient_id.eq.${peerId}),and(sender_id.eq.${peerId},recipient_id.eq.${ME.id})`).order('created_at').limit(100);
+    const list=data||[]; const sig=list.map(m=>m.id).join(',');
+    if(sig===lastIds)return; lastIds=sig;
+    const atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<60;
+    box.innerHTML=list.map(m=>`<div class="bub ${m.sender_id===ME.id?'me':'th'}">${esc(m.body)}<small>${esc(when(m.created_at))}</small></div>`).join('');
+    if(atBottom||!lastIds)box.scrollTop=box.scrollHeight;
   };
-  await load(); $('#cMsgs').scrollTop=$('#cMsgs').scrollHeight;
-  POLL=setInterval(load,4000);
-  $('#cForm').onsubmit=async e=>{
-    e.preventDefault(); const v=$('#cIn').value.trim(); if(!v)return; $('#cIn').value='';
-    const {error}=await sb.from('messages').insert({sender:ME.id,recipient:peer,body:v});
-    if(error)toast(error.message); else{await load();$('#cMsgs').scrollTop=$('#cMsgs').scrollHeight;}
-  };
+  await load(); box.scrollTop=box.scrollHeight;
+  POLL=setInterval(load,2500);
+  $('#mForm').onsubmit=async e=>{e.preventDefault(); const v=$('#mIn').value.trim(); if(!v)return; $('#mIn').value='';
+    const {error}=await sb.from('messages').insert({sender_id:ME.id,recipient_id:peerId,body:v});
+    if(error){toast(error.message);return;} lastIds=''; await load(); box.scrollTop=box.scrollHeight;};
 }
 
-/* ---------------- stories (24h) ---------------- */
-const BG=['linear-gradient(135deg,#0b5d66,#3aa7b0)','linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)','linear-gradient(135deg,#11998e,#38ef7d)','linear-gradient(135deg,#1e3c72,#2a5298)','linear-gradient(135deg,#232526,#414345)'];
-let STORY_GROUPS=[], SV_T=null;
-function closeViewer(){ if(SV_T){clearInterval(SV_T);SV_T=null;} const v=$('#sv'); if(v)v.remove(); }
-async function loadStrip(openUid){
-  const box=$('#strip'); if(!box)return;
-  const {data}=await sb.from('stories').select('id,author_id,body,media_url,bg_color,created_at,profiles(first_name,last_name,avatar_url)').gt('expires_at',new Date().toISOString()).order('created_at');
-  const map=new Map();
-  (data||[]).forEach(s=>{if(!map.has(s.author_id))map.set(s.author_id,{author:s.profiles,uid:s.author_id,items:[]});map.get(s.author_id).items.push(s);});
-  STORY_GROUPS=[...map.values()];
-  box.innerHTML=`<a class="stc" href="#/stories" style="background:linear-gradient(145deg,#06444b,#0e7a85)"><span class="av" style="background:#f3d36b;color:#2b1f00;border:0">＋</span><span>${esc(t('newStory'))}</span></a>`
-    +STORY_GROUPS.map((g,i)=>{const last=g.items[g.items.length-1];
-      return `<div class="stc" data-i="${i}" style="${last.media_url?`background-image:url('${cssUrl(last.media_url)}')`:`background:${last.bg_color||BG[0]}`}">${av(g.author)}<span>${esc(g.uid===ME.id?t('yourStory'):fullName(g.author))}</span></div>`;}).join('');
-  $$('#strip .stc[data-i]').forEach(el=>el.onclick=()=>openStory(+el.dataset.i,0));
-  if(openUid){const idx=STORY_GROUPS.findIndex(g=>g.uid===openUid);if(idx>=0)openStory(idx,0);}
-}
-function openStory(gi,si){
-  closeViewer(); const g=STORY_GROUPS[gi]; if(!g)return;
-  if(si>=g.items.length){ if(gi+1<STORY_GROUPS.length)openStory(gi+1,0); return; }
-  if(si<0){ if(gi>0)openStory(gi-1,STORY_GROUPS[gi-1].items.length-1); return; }
-  const s=g.items[si], v=document.createElement('div'); v.className='sv'; v.id='sv';
-  v.innerHTML=`<div class="st" style="${s.media_url?`background-image:url('${cssUrl(s.media_url)}')`:`background:${s.bg_color||BG[0]}`}">
-    <div class="bars">${g.items.map((_,i)=>`<i><b style="width:${i<si?100:0}%"></b></i>`).join('')}</div>
-    <div class="sh">${av(g.author)}<div><b>${esc(fullName(g.author))}</b><div style="font-size:11px;opacity:.85">${esc(when(s.created_at))}</div></div></div>
-    <button class="x">✕</button><button class="sshare">🔁 ${esc(t('share'))}</button><div class="pv"></div><div class="nx"></div>
-    <div style="position:relative;z-index:1;text-shadow:0 2px 8px rgba(0,0,0,.7)">${esc(s.body)}</div></div>`;
-  document.body.appendChild(v);
-  v.querySelector('.x').onclick=closeViewer;
-  v.querySelector('.sshare').onclick=()=>{clearInterval(SV_T);SV_T=null;const base=location.origin+location.pathname;sharePost({_k:'story',id:s.id,body:s.body||'',media_url:s.media_url||null,media_type:s.media_url?'image':null,profiles:g.author,custom_url:base+'#/stories/'+g.uid});};
-  v.querySelector('.nx').onclick=()=>openStory(gi,si+1);
-  v.querySelector('.pv').onclick=()=>openStory(gi,si-1);
-  let p=0; const bar=v.querySelectorAll('.bars b')[si];
-  SV_T=setInterval(()=>{p+=2; if(bar)bar.style.width=p+'%'; if(p>=100)openStory(gi,si+1);},100);
-}
-async function pageStories(openUid){
-  let bg=BG[0];
-  $('#page').innerHTML=`<div class="card"><div id="strip" class="strip"></div></div>
-    <div class="card"><h3>${esc(t('newStory'))}</h3>
-      <textarea id="stBody" rows="3" placeholder="${esc(t('storyText'))}"></textarea>
-      <div class="colors">${BG.map((c,i)=>`<i data-c="${c}" class="${i===0?'on':''}" style="background:${c}"></i>`).join('')}</div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <label class="btn-gray" style="cursor:pointer">${esc(t('addPhoto'))}<input type="file" id="stFile" accept="image/*" hidden></label>
-        <span id="stFn" class="vis"></span>
-        <button class="gold" id="stPost" style="margin-inline-start:auto">${esc(t('share'))}</button>
-      </div></div>`;
-  loadStrip(openUid);
-  $$('.colors i').forEach(el=>el.onclick=()=>{$$('.colors i').forEach(x=>x.classList.remove('on'));el.classList.add('on');bg=el.dataset.c;});
-  $('#stFile').onchange=e=>$('#stFn').textContent=e.target.files[0]?.name||'';
-  $('#stPost').onclick=async()=>{
-    const body=$('#stBody').value.trim(), f=$('#stFile').files[0]; if(!body&&!f)return;
-    $('#stPost').disabled=true;
-    try{const media_url=f?await upload(f,'stories'):null;
-      const {error}=await sb.from('stories').insert({author_id:ME.id,body,media_url,bg_color:bg});
-      if(error)throw error; $('#stBody').value=''; $('#stFile').value=''; $('#stFn').textContent=''; loadStrip();
-    }catch(e){toast(e.message);}
-    $('#stPost').disabled=false;
+/* ---------------- stories ---------------- */
+const SCOL=['#0b5d66','#c9992a','#1e3c72','#8e2de2','#c31432','#134e5e','#42275a'];
+let ST_LIST=[], ST_TIMER=null, ST_FILE=null, ST_COLOR=SCOL[0];
+async function pageStories(){
+  $('#page').innerHTML=`<div class="card"><h3>${esc(t('newStory'))}</h3>
+    <textarea id="stTxt" rows="2" placeholder="${esc(t('storyText'))}"></textarea>
+    <div class="colors" id="stCols"></div>
+    <div class="sbtn" style="margin-top:8px"><button type="button" class="btn-gray" id="stPick">${esc(t('addPhoto'))}</button><span id="stFileN" class="vis"></span></div>
+    <input type="file" id="stFile" accept="image/*" hidden>
+    <div class="err" id="stErr"></div>
+    <button class="gold" id="stShare" style="margin-top:10px">${esc(t('share'))}</button></div>
+   <div class="pgt">${esc(t('stories'))}</div><div class="card strip" id="strip"></div>`;
+  $('#stCols').innerHTML=SCOL.map((c,i)=>`<i data-c="${c}" style="background:${c}" class="${i===0?'on':''}"></i>`).join('');
+  $('#stCols').onclick=e=>{const i=e.target.closest('i');if(!i)return; ST_COLOR=i.dataset.c; $$('#stCols i').forEach(x=>x.classList.toggle('on',x===i));};
+  $('#stPick').onclick=()=>$('#stFile').click();
+  $('#stFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const b=await editImage(f,{ratio:9/16});if(!b)return;ST_FILE=new File([b],'story.jpg',{type:'image/jpeg'});$('#stFileN').textContent=ST_FILE.name;};
+  $('#stShare').onclick=async()=>{
+    $('#stErr').textContent=''; const txt=$('#stTxt').value.trim();
+    if(!txt&&!ST_FILE){$('#stErr').textContent=t('pickFile');return;}
+    $('#stShare').disabled=true;
+    try{
+      const url=ST_FILE?await upload(ST_FILE,'stories'):null;
+      const {error}=await sb.from('stories').insert({author_id:ME.id,caption:txt,media_url:url,bg_color:ST_COLOR});
+      if(error)throw error;
+      $('#stTxt').value=''; ST_FILE=null; $('#stFileN').textContent=''; await loadStrip();
+    }catch(e){$('#stErr').textContent=e.message||String(e);}
+    $('#stShare').disabled=false;
   };
+  await loadStrip();
+}
+async function loadStrip(){
+  const box=$('#strip'); if(!box)return;
+  const since=new Date(Date.now()-864e5).toISOString();
+  const {data:st}=await sb.from('stories').select('id,author_id,caption,media_url,bg_color,created_at').gt('created_at',since).order('created_at',{ascending:false}).limit(60);
+  const rows=st||[];
+  const pm={};(await profilesByIds([...new Set(rows.map(r=>r.author_id))])).forEach(p=>pm[p.id]=p);
+  const byA=new Map();
+  rows.forEach(r=>{r.profiles=pm[r.author_id]||{first_name:'?',last_name:''};if(!byA.has(r.author_id))byA.set(r.author_id,[]);byA.get(r.author_id).push(r);});
+  ST_LIST=[...byA.values()].map(arr=>arr.reverse());
+  if(!ST_LIST.length){box.innerHTML=`<div class="empty">${esc(t('noStories'))}</div>`;return;}
+  box.innerHTML=ST_LIST.map((arr,idx)=>{const s=arr[arr.length-1];
+    return `<div class="stc" data-i="${idx}" style="background-color:${esc(s.bg_color||SCOL[0])};${s.media_url?`background-image:url('${cssUrl(s.media_url)}')`:''}">${av(s.profiles)}<span>${esc(s.author_id===ME.id?t('yourStory'):fullName(s.profiles))}</span></div>`;
+  }).join('');
+  $$('#strip .stc').forEach(el=>el.onclick=()=>openViewer(+el.dataset.i,0));
+}
+function closeViewer(){clearTimeout(ST_TIMER);const v=$('#sv');if(v)v.remove();}
+function openViewer(ai,si){
+  closeViewer(); const arr=ST_LIST[ai]; if(!arr||!arr[si])return; const s=arr[si];
+  const v=document.createElement('div'); v.className='sv'; v.id='sv';
+  v.innerHTML=`<div class="st" style="background-color:${esc(s.bg_color||SCOL[0])};${s.media_url?`background-image:url('${cssUrl(s.media_url)}')`:''}">
+    <div class="bars">${arr.map((_,i)=>`<i><b style="width:${i<si?'100%':'0'}"></b></i>`).join('')}</div>
+    <div class="sh">${av(s.profiles)}<div><b>${esc(fullName(s.profiles))}</b><br><small>${esc(when(s.created_at))}</small></div></div>
+    <button class="x" id="svX">✕</button>
+    <div class="pv"></div><div class="nx"></div>
+    <span>${esc(s.caption||'')}</span>
+    <button class="sshare" id="svSh">${SHARE_SVG} ${esc(t('share'))}</button></div>`;
+  document.body.appendChild(v);
+  $('#svX').onclick=closeViewer;
+  $('#svSh').onclick=e=>{e.stopPropagation();clearTimeout(ST_TIMER);sharePost({id:s.id,_k:'story',body:s.caption||'',media_url:s.media_url||'',media_type:s.media_url?'image':'',profiles:s.profiles});};
+  const next=()=>si+1<arr.length?openViewer(ai,si+1):(ai+1<ST_LIST.length?openViewer(ai+1,0):closeViewer());
+  const prev=()=>si>0?openViewer(ai,si-1):(ai>0?openViewer(ai-1,ST_LIST[ai-1].length-1):closeViewer());
+  v.querySelector('.nx').onclick=next; v.querySelector('.pv').onclick=prev;
+  requestAnimationFrame(()=>{const b=v.querySelectorAll('.bars b')[si]; if(b){b.style.transition='width 5s linear';b.style.width='100%';}});
+  ST_TIMER=setTimeout(next,5000);
 }
 
 /* ---------------- reels ---------------- */
 async function pageReels(){
-  $('#page').innerHTML=`<div class="card"><h3>🎬 ${esc(t('newReel'))}</h3>
-    <div class="fld"><input type="text" id="rCap" placeholder="${esc(t('caption'))}"></div>
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-      <label class="btn-gray" style="cursor:pointer">${esc(t('chooseVideo'))}<input type="file" id="rFile" accept="video/*" hidden></label>
-      <span id="rFn" class="vis"></span>
-      <button class="gold" id="rUp" style="margin-inline-start:auto">${esc(t('post'))}</button>
-    </div></div><div class="reels" id="rList"></div>`;
-  $('#rFile').onchange=e=>$('#rFn').textContent=e.target.files[0]?.name||'';
-  $('#rUp').onclick=async()=>{
-    const f=$('#rFile').files[0]; if(!f){toast(t('pickFile'));return;}
-    const btn=$('#rUp'); btn.disabled=true; btn.textContent=t('uploading');
-    try{const url=await upload(f,'reels');
-      const {error}=await sb.from('reels').insert({author_id:ME.id,video_url:url,caption:$('#rCap').value.trim()});
-      if(error)throw error; $('#rCap').value=''; $('#rFile').value=''; $('#rFn').textContent=''; loadReels();
-    }catch(e){toast(e.message);}
-    btn.disabled=false; btn.textContent=t('post');
+  $('#page').innerHTML=`<div class="card"><h3>${esc(t('newReel'))}</h3>
+    <input type="text" id="rlCap" placeholder="${esc(t('caption'))}" style="margin-bottom:8px">
+    <div class="sbtn"><button type="button" class="btn-gray" id="rlPick">${esc(t('chooseVideo'))}</button><span id="rlN" class="vis"></span></div>
+    <input type="file" id="rlFile" accept="video/*" hidden>
+    <div class="err" id="rlErr"></div>
+    <button class="gold" id="rlUp" style="margin-top:8px">${esc(t('post'))}</button></div>
+   <div class="pgt">${esc(t('reels'))}</div><div class="reels" id="reels"></div>`;
+  let vf=null;
+  $('#rlPick').onclick=()=>$('#rlFile').click();
+  $('#rlFile').onchange=e=>{vf=e.target.files[0]||null;$('#rlN').textContent=vf?vf.name:'';};
+  $('#rlUp').onclick=async()=>{
+    $('#rlErr').textContent='';
+    if(!vf){$('#rlErr').textContent=t('pickFile');return;}
+    if(vf.size>45*1024*1024){$('#rlErr').textContent='Max 45 MB.';return;}
+    $('#rlUp').disabled=true; $('#rlErr').textContent=t('uploading');
+    try{
+      const url=await upload(vf,'reels');
+      const {error}=await sb.from('reels').insert({author_id:ME.id,video_url:url,caption:$('#rlCap').value.trim()});
+      if(error)throw error;
+      vf=null; $('#rlCap').value=''; $('#rlN').textContent=''; $('#rlErr').textContent=''; await loadReels();
+    }catch(e){$('#rlErr').textContent=e.message||String(e);}
+    $('#rlUp').disabled=false;
   };
-  loadReels();
+  await loadReels();
 }
 async function loadReels(){
-  const {data}=await sb.from('reels').select('id,author_id,video_url,caption,created_at,profiles(first_name,last_name),reel_likes(user_id)').order('created_at',{ascending:false}).limit(25);
-  const box=$('#rList'); if(!box)return;
-  if(!data||!data.length){box.innerHTML=`<div class="card empty">${esc(t('noReels'))}</div>`;return;}
-  const rMap={};data.forEach(r=>rMap[r.id]=r);
-  box.innerHTML=data.map(r=>{const liked=(r.reel_likes||[]).some(l=>l.user_id===ME.id);
-    return `<div class="reel" data-id="${r.id}"><video src="${esc(r.video_url)}" playsinline loop controls preload="metadata"></video>
-      <div class="cap"><b>${esc(fullName(r.profiles))}</b> · ${esc(r.caption)}</div>
-      <div class="rb"><button class="rl ${liked?'liked':''}">👍 ${(r.reel_likes||[]).length}</button><button class="rsh">🔁 ${esc(t('share'))}</button>${r.author_id===ME.id?`<button class="rd">🗑</button>`:''}</div></div>`;}).join('');
-  OBS=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target; e.isIntersecting?v.play().catch(()=>{}):v.pause();}),{threshold:.6});
-  $$('.reel video').forEach(v=>OBS.observe(v));
-  $$('.reel').forEach(el=>{const id=+el.dataset.id;
-    el.querySelector('.rl').onclick=async b=>{const on=b.target.classList.contains('liked');
-      if(on)await sb.from('reel_likes').delete().eq('reel_id',id).eq('user_id',ME.id);
-      else await sb.from('reel_likes').insert({reel_id:id,user_id:ME.id}); loadReels();};
-    el.querySelector('.rsh').onclick=()=>{const r=rMap[id],base=location.origin+location.pathname;if(r)sharePost({_k:'reel',id:r.id,body:r.caption||'',media_url:r.video_url,media_type:'video',profiles:r.profiles,custom_url:base+'#/reels'});};
-    const d=el.querySelector('.rd'); if(d)d.onclick=async()=>{await sb.from('reels').delete().eq('id',id);loadReels();};
+  const box=$('#reels'); if(!box)return;
+  const {data:rs}=await sb.from('reels').select('id,author_id,video_url,caption,created_at').order('created_at',{ascending:false}).limit(30);
+  const list=rs||[]; if(!list.length){box.innerHTML=`<div class="empty">${esc(t('noReels'))}</div>`;return;}
+  const pm={};(await profilesByIds([...new Set(list.map(r=>r.author_id))])).forEach(p=>pm[p.id]=p);
+  const ids=list.map(r=>r.id);
+  const [{data:rx},{data:rp}]=await Promise.all([sb.from('reactions').select('ref_id,emoji,user_id').eq('kind','reel').in('ref_id',ids),sb.from('replies').select('ref_id').eq('kind','reel').in('ref_id',ids)]);
+  box.innerHTML=list.map(r=>{r.profiles=pm[r.author_id]||{first_name:'?',last_name:''};const rxs=(rx||[]).filter(x=>x.ref_id===r.id),my=rxs.find(x=>x.user_id===ME.id),cc=(rp||[]).filter(x=>x.ref_id===r.id).length;
+    return `<div class="reel" data-id="${r.id}"><video src="${esc(r.video_url)}" loop playsinline muted controls preload="metadata"></video>
+      <div class="cap"><a href="#/profile/${r.author_id}" style="color:#fff;font-weight:700;text-decoration:none">${esc(fullName(r.profiles))}</a>: ${esc(r.caption||'')}</div>
+      <div class="rb"><button class="rlk ${my?'liked':''}">${my?my.emoji:'👍'} <span class="rc">${rxs.length||''}</span></button><button class="rcm">💬 <span class="cc">${cc||''}</span></button><button class="rsh">${SHARE_SVG}</button>${r.author_id===ME.id?`<button class="rdl">🗑</button>`:''}</div><div class="cmbox hide" style="padding:0 12px 12px"></div></div>`;
+  }).join('');
+  OBS=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(!v)return;if(e.isIntersecting)v.play().catch(()=>{});else v.pause();}),{threshold:.6});
+  $$('.reel').forEach(el=>{
+    OBS.observe(el); const id=+el.dataset.id;const r=list.find(x=>x.id===id);
+    el.querySelector('.rlk').onclick=async ev=>{const b=ev.currentTarget;const {data:cur}=await sb.from('reactions').select('id,emoji').eq('kind','reel').eq('ref_id',id).eq('user_id',ME.id).maybeSingle();
+     if(cur){await sb.from('reactions').delete().eq('id',cur.id);b.classList.remove('liked');b.firstChild.textContent='👍 ';}
+     else{playEmoji('❤️');await sb.from('reactions').upsert({kind:'reel',ref_id:id,user_id:ME.id,emoji:'❤️'},{onConflict:'kind,ref_id,user_id'});b.classList.add('liked');b.firstChild.textContent='❤️ ';}
+     const {count}=await sb.from('reactions').select('*',{count:'exact',head:true}).eq('kind','reel').eq('ref_id',id);el.querySelector('.rc').textContent=count||'';};
+    el.querySelector('.rcm').onclick=()=>{const cb=el.querySelector('.cmbox');cb.classList.toggle('hide');if(!cb.classList.contains('hide'))loadComments(el,{id,_k:'reel',_cc:0});};
+    el.querySelector('.rsh').onclick=()=>sharePost({id,_k:'reel',body:r.caption||'',media_url:r.video_url,media_type:'video',profiles:r.profiles});
+    const dl=el.querySelector('.rdl');if(dl)dl.onclick=async()=>{if(!confirm(t('confirmDel')))return;await sb.from('reels').delete().eq('id',id);el.remove();};
   });
 }
 
-/* ---------------- language button ---------------- */
-const LANGS=[['en','English'],['ur','اردو'],['ar','العربية'],['hi','हिन्दी'],['bn','বাংলা'],['tr','Türkçe'],['fa','فارسی'],['id','Bahasa Indonesia'],['es','Español'],['fr','Français'],['de','Deutsch'],['ru','Русский'],['zh','中文']];
-const GLOBE_SVG='<svg width="30" height="30" viewBox="0 0 48 48"><g fill="none" stroke="url(#tg)" stroke-width="4"><circle cx="24" cy="24" r="18"/><ellipse cx="24" cy="24" rx="8" ry="18"/><path d="M6 24h36M9 15h30M9 33h30"/></g></svg>';
-['#langBtn','#langBtn2'].forEach(s=>{const b=$(s);if(!b)return;b.innerHTML=GLOBE_SVG;b.onclick=e=>{e.stopPropagation();const ex=$('#lmenu');if(ex){ex.remove();return;}
- const m=document.createElement('div');m.className='lmenu';m.id='lmenu';m.innerHTML=LANGS.map(l=>`<button data-l="${l[0]}" class="${l[0]===lang?'on':''}">${l[1]}</button>`).join('');document.body.appendChild(m);
- const r=b.getBoundingClientRect();m.style.top=(r.bottom+6)+'px';m.style.left=Math.min(Math.max(8,r.left),innerWidth-165)+'px';
- m.onclick=ev=>{const bt=ev.target.closest('button');if(!bt)return;m.remove();setLang(bt.dataset.l);};
- setTimeout(()=>document.addEventListener('click',()=>m.remove(),{once:true}),0);};});
-async function setLang(l){try{localStorage.setItem('gb_lang_set','1')}catch(_){}applyLang(l);if(ME)route();if(ME&&PROFILE){await sb.from('profiles').update({language:l}).eq('id',ME.id);PROFILE.language=l;}}
 /* ---------------- start ---------------- */
+const LANGS=[['en','English'],['ur','اردو'],['ar','العربية'],['hi','हिन्दी'],['bn','বাংলা'],['tr','Türkçe'],['fa','فارسی'],['id','Bahasa Indonesia'],['es','Español'],['fr','Français'],['de','Deutsch'],['ru','Русский'],['zh','中文']];
+const GLIT_SVG=(g)=>`<svg width="26" height="26" viewBox="0 0 48 48"><path fill="url(#${g})" d="M24 4C12.95 4 4 12.95 4 24s8.95 20 20 20 20-8.95 20-20S35.05 4 24 4zm0 5.5c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5 2.24-5 5-5zm0 27.5c-5.4 0-10.17-2.76-12.95-6.94.03-4.29 8.63-6.64 12.95-6.64 4.31 0 12.92 2.35 12.95 6.64C34.17 34.24 29.4 37 24 37z"/></svg>`;
+function setLang(l){try{localStorage.setItem('gb_lang_set','1')}catch(_){}applyLang(l);if(ME){$('#meNm').textContent=fullName(PROFILE);$('#who').textContent=fullName(PROFILE);route();}}
+function openLangMenu(btn){const old=$('#lmenu');if(old){old.remove();return;}
+ const m=document.createElement('div');m.className='lmenu';m.id='lmenu';
+ m.innerHTML=LANGS.map(x=>`<button data-l="${x[0]}" class="${x[0]===lang?'on':''}">${x[1]}</button>`).join('');
+ document.body.appendChild(m);const r=btn.getBoundingClientRect();m.style.top=(r.bottom+6)+'px';
+ if(document.documentElement.dir==='rtl')m.style.left=Math.max(8,r.left)+'px';else m.style.left=Math.min(innerWidth-m.offsetWidth-8,Math.max(8,r.right-m.offsetWidth))+'px';
+ m.onclick=e=>{const b=e.target.closest('button');if(!b)return;m.remove();setLang(b.dataset.l);};
+ setTimeout(()=>document.addEventListener('click',()=>m.remove(),{once:true}),0);}
+$('#langBtn').innerHTML=`<span class="glit teal">${GLIT_SVG('tg')}</span><span class="glit gld">${GLIT_SVG('gg')}</span>`;
+$('#langBtn2').innerHTML=$('#langBtn').innerHTML;
+$('#langBtn').onclick=e=>{e.stopPropagation();openLangMenu(e.currentTarget);};
+$('#langBtn2').onclick=e=>{e.stopPropagation();openLangMenu(e.currentTarget);};
+$('#modeSw').innerHTML='<span class="gb-badge">GB</span>';
+let savedLang='en';try{savedLang=localStorage.getItem('gb_lang')||'en';}catch(_){}
+if(!I[savedLang]&&!LANG_EXT[savedLang])savedLang='en';
+applyLang(savedLang);
 (async()=>{
-  let saved='en'; try{saved=localStorage.getItem('gb_lang')||'en'}catch(_){}
-  applyLang(saved);
   if(!sb){showAuth('login');$('#lErr').textContent=t('errCfg');return;}
-  const {data:{session}}=await sb.auth.getSession();
-  if(session)await boot(); else showAuth('login');
+  try{
+    const {data:{session}}=await sb.auth.getSession();
+    if(session)await boot(); else showAuth('login');
+  }catch(_){showAuth('login');}
 })();
 </script>
 </body>
 </html>
+
