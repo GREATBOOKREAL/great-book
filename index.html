@@ -1451,7 +1451,7 @@ function langMenu(anchor){const old=$('.lmenu');if(old){old.remove();return;}con
 /* ---------------- password show/hide ---------------- */
 function pwEye(inp){const w=document.createElement('div');w.className='pwrap';inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
  const b=document.createElement('button');b.type='button';b.className='pweye';b.textContent='🙈';
- b.onclick=()=>{const show=inp.type==='password';inp.type=show?'text':'password';b.textContent=show?'🙉':'🙉';};w.appendChild(b);}
+ b.onclick=()=>{const show=inp.type==='password';inp.type=show?'text':'password';b.textContent=show?'🙉':'🙈';};w.appendChild(b);}
  document.addEventListener('contextmenu',e=>{if(e.target.closest('.arow,.rpk,button'))e.preventDefault();});
 /* ---------------- start ---------------- */
 (async function init(){
