@@ -304,6 +304,8 @@ header.top .logo b{background:linear-gradient(100deg,#fff2a8 0%,#f7c948 28%,#c98
 .layout,.layout.wide,.layout.solo{padding-bottom:16px}
 header.top{gap:8px}
 header.top .logo{margin-inline-end:auto}
+ .arow,.arow *,.rpk,.rpk *,.cq,.htabs,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pmain>.card:has(#hc),#np{display:none}
 </style>
 </head>
 <body>
@@ -1168,19 +1170,64 @@ async function pageSettings(){const p=PROFILE;const sel=(id,v)=>`<select id="${i
  $('#spp').onclick=()=>upd({pr_default:$('#sd').value,pr_friends:$('#sfv').value});
  $('#sa').onclick=()=>changeImg('avatar',1,'profiles',ME.id);$('#sv').onclick=()=>changeImg('cover',16/6,'profiles',ME.id);
  $$('.lg').forEach(b=>b.onclick=()=>setLang(b.dataset.l));$('#slo').onclick=()=>$('#logout').click();}
-
-/* ---------------- groups + pages (v3) ---------------- */
-Object.assign(I.en,{createPage:'Create a page',pageName:'Page name',category:'Category',follow:'Follow',unfollow:'Following ✓',followers:'followers',adminSet:'Admin settings',admins:'Admins',addAdmin:'Add admin',delPage:'Delete page',delGroup:'Delete group',reqJoin:'Request to join',pendingT:'Request pending',approve:'Approve',discussion:'Discussion',membersT:'Members',joinReq:'Join requests',promote:'Make admin',removeM:'Remove',discoverP:'Discover pages',myPages:'My pages',chooseOne:'What do you want to create?',privNoteG:'This is a private group. Join to see the posts.',admin:'Admin',noneT:'—',pickFriend:'Choose a friend…',saveCh:'Save changes',cantDelOwner:'Only the owner can do this.'});
-Object.assign(I.ur,{createPage:'پیج بنائیں',pageName:'پیج کا نام',category:'کیٹیگری',follow:'فالو کریں',unfollow:'فالو کر رہے ہیں ✓',followers:'فالوورز',adminSet:'ایڈمن سیٹنگز',admins:'ایڈمنز',addAdmin:'ایڈمن بنائیں',delPage:'پیج حذف کریں',delGroup:'گروپ حذف کریں',reqJoin:'شمولیت کی درخواست',pendingT:'درخواست زیرِ غور',approve:'منظور کریں',discussion:'گفتگو',membersT:'ممبرز',joinReq:'شمولیت کی درخواستیں',promote:'ایڈمن بنائیں',removeM:'ہٹائیں',discoverP:'پیجز تلاش کریں',myPages:'میرے پیجز',chooseOne:'آپ کیا بنانا چاہتے ہیں؟',privNoteG:'یہ پرائیویٹ گروپ ہے۔ پوسٹس دیکھنے کے لیے شامل ہوں۔',admin:'ایڈمن',noneT:'—',pickFriend:'کوئی دوست چنیں…',saveCh:'تبدیلیاں محفوظ کریں',cantDelOwner:'یہ صرف مالک کر سکتا ہے۔'});
+ 
+/* ---------------- shared (pages + groups) ---------------- */
+Object.assign(I.en,{createPage:'Create a page',pageName:'Page name',category:'Category',follow:'Follow',unfollow:'Following ✓',followers:'followers',adminSet:'Admin settings',admins:'Admins',addAdmin:'Add admin',delPage:'Delete page',delGroup:'Delete group',reqJoin:'Request to join',pendingT:'Request pending',approve:'Approve',discussion:'Discussion',membersT:'Members',joinReq:'Join requests',promote:'Make admin',removeM:'Remove',discoverP:'Discover pages',myPages:'My pages',privNoteG:'This is a private group. Join to see the posts.',admin:'Admin',pickFriend:'Choose a friend…',saveCh:'Save changes',postPerm:'Who can post',pAdmins:'Admins only',pMembers:'All members',pFollowers:'All followers'});
+Object.assign(I.ur,{createPage:'پیج بنائیں',pageName:'پیج کا نام',category:'کیٹیگری',follow:'فالو کریں',unfollow:'فالو کر رہے ہیں ✓',followers:'فالوورز',adminSet:'ایڈمن سیٹنگز',admins:'ایڈمنز',addAdmin:'ایڈمن بنائیں',delPage:'پیج حذف کریں',delGroup:'گروپ حذف کریں',reqJoin:'شمولیت کی درخواست',pendingT:'درخواست زیرِ غور',approve:'منظور کریں',discussion:'گفتگو',membersT:'ممبرز',joinReq:'شمولیت کی درخواستیں',promote:'ایڈمن بنائیں',removeM:'ہٹائیں',discoverP:'پیجز تلاش کریں',myPages:'میرے پیجز',privNoteG:'یہ پرائیویٹ گروپ ہے۔ پوسٹس دیکھنے کے لیے شامل ہوں۔',admin:'ایڈمن',pickFriend:'کوئی دوست چنیں…',saveCh:'تبدیلیاں محفوظ کریں',postPerm:'پوسٹ کون کر سکتا ہے',pAdmins:'صرف ایڈمن',pMembers:'تمام ممبرز',pFollowers:'تمام فالوورز'});
 function formModal(title,fields,onSave){const m=modal(`<div class="mh"><b>${esc(title)}</b><button class="x">✕</button></div><div class="mb">${fields}</div><div class="mf"><button class="gold" id="fs" style="width:100%">${esc(t('save'))}</button></div>`,'mdl-s');m.querySelector('#fs').onclick=async()=>{const b=m.querySelector('#fs');b.disabled=true;try{await onSave(m);}catch(e){toast(e.message||String(e));}b.disabled=false;};return m;}
-function newGroup(){formModal(t('createGroup'),`<div class="fld"><input type="text" id="gn" placeholder="${esc(t('gName'))}"></div><div class="fld"><textarea id="gd" rows="3" placeholder="${esc(t('gDesc'))}"></textarea></div><div class="fld"><select id="gp"><option value="public">${t('gPublic')}</option><option value="private">${t('gPrivate')}</option></select></div>`,async m=>{const name=m.querySelector('#gn').value.trim();if(!name)return;
- const {data,error}=await sb.from('groups').insert({name,description:m.querySelector('#gd').value.trim(),privacy:m.querySelector('#gp').value,owner_id:ME.id}).select().single();if(error)throw error;m.close();location.hash='#/groups/'+data.id;});}
-function newPage(){formModal(t('createPage'),`<div class="fld"><input type="text" id="pn" placeholder="${esc(t('pageName'))}"></div><div class="fld"><input type="text" id="pcat" placeholder="${esc(t('category'))}"></div><div class="fld"><textarea id="pd" rows="3" placeholder="${esc(t('gDesc'))}"></textarea></div>`,async m=>{const name=m.querySelector('#pn').value.trim();if(!name)return;
- const {data,error}=await sb.from('pages').insert({name,category:m.querySelector('#pcat').value.trim(),description:m.querySelector('#pd').value.trim(),owner_id:ME.id}).select().single();if(error)throw error;m.close();location.hash='#/pages/'+data.id;});}
+/* ⚙️ menu: kind = 'page' or 'group' (each shows only its own options) */
+function gearMenu(kind,id,isA){
+ const P=kind==='page';
+ const m=modal(`<div class="mh"><b>⚙️</b><button class="x">✕</button></div><div class="mb"><div class="chooser">${isA?`<button id="gA">⚙️ ${esc(t('adminSet'))}</button>`:''}<button id="gN">${P?'🚩 '+esc(t('createPage')):'👪 '+esc(t('createGroup'))}</button></div></div>`,'mdl-s');
+ const q=s=>m.querySelector(s);
+ if(q('#gA'))q('#gA').onclick=()=>{m.close();location.hash='#/'+(P?'pages':'groups')+'/'+id+'/adm';};
+ q('#gN').onclick=()=>{m.close();P?newPage():newGroup();};}
+
+/* ================= PAGES ================= */
+function newPage(){formModal(t('createPage'),`<div class="fld"><input type="text" id="pn" placeholder="${esc(t('pageName'))}"></div><div class="fld"><input type="text" id="pcat" placeholder="${esc(t('category'))}"></div><div class="fld"><textarea id="pd" rows="3" placeholder="${esc(t('gDesc'))}"></textarea></div><div class="fld"><label>${esc(t('postPerm'))}</label><select id="ppp"><option value="admins">${esc(t('pAdmins'))}</option><option value="followers">${esc(t('pFollowers'))}</option></select></div>`,async m=>{const name=m.querySelector('#pn').value.trim();if(!name)return;
+ const {data,error}=await sb.from('pages').insert({name,category:m.querySelector('#pcat').value.trim(),description:m.querySelector('#pd').value.trim(),post_perm:m.querySelector('#ppp').value,owner_id:ME.id}).select().single();if(error)throw error;m.close();location.hash='#/pages/'+data.id;});}
+async function pagePages(){
+ $('#page').innerHTML=`<div style="text-align:end"><button class="btn-gray" id="np3">⚙️</button></div><div class="pgt">${esc(t('myPages'))}</div><div id="pm" class="grid2"></div><div class="pgt">${esc(t('discoverP'))}</div><div id="pa" class="grid2"></div>`;
+ $('#np3').onclick=()=>gearMenu('page',0,false);
+ const {data:all}=await sb.from('pages').select('id,name,category,avatar_url,cover_url,owner_id,page_follows(count)').order('created_at',{ascending:false}).limit(60);
+ const {data:ad}=await sb.from('page_admins').select('page_id').eq('user_id',ME.id);const mine=new Set((ad||[]).map(x=>x.page_id));
+ const card=g=>`<a class="card" href="#/pages/${g.id}" style="text-decoration:none;color:inherit;padding:0;overflow:hidden"><div class="cover" style="height:80px;border-radius:0;${photoBg(g.cover_url)}"></div><div style="padding:10px;display:flex;gap:10px;align-items:center">${av({first_name:g.name,avatar_url:g.avatar_url})}<div><b class="fname" style="font-size:20px">${esc(g.name)}</b><div class="vis">${esc(g.category||'')} · ${(g.page_follows&&g.page_follows[0]&&g.page_follows[0].count)||0} ${esc(t('followers'))}</div></div></div></a>`;
+ const a=all||[];$('#pm').innerHTML=a.filter(g=>mine.has(g.id)).map(card).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`;$('#pa').innerHTML=a.filter(g=>!mine.has(g.id)).map(card).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`;}
+async function pagePageView(id,sub){id=+id;
+ const {data:g}=await sb.from('pages').select('*').eq('id',id).single();if(!g){$('#page').innerHTML='<div class="card empty">—</div>';return;}
+ const [{data:ad},{data:fl}]=await Promise.all([sb.from('page_admins').select('user_id,profiles(first_name,last_name,avatar_url)').eq('page_id',id),sb.from('page_follows').select('user_id').eq('page_id',id)]);
+ const admins=ad||[],isA=admins.some(x=>x.user_id===ME.id),isO=g.owner_id===ME.id,fol=(fl||[]).some(x=>x.user_id===ME.id),tab=sub||'posts';
+ const canPost=isA||(g.post_perm==='followers'&&fol);
+ const tabs=[['posts',t('postsT')],['about',t('about')]];if(isA)tabs.push(['adm','⚙️ '+t('adminSet')]);
+ $('#page').innerHTML=`<div class="card" style="padding:0;overflow:hidden"><div class="cover" style="${photoBg(g.cover_url)}">${isA?`<button class="camb cam" id="pc1">${esc(t('changeCover'))}</button>`:''}</div>
+  <div class="phead"><div class="avw">${av({first_name:g.name,avatar_url:g.avatar_url},'big')}${isA?'<button class="camb" id="pc2">📷</button>':''}</div><div class="grow"><div class="pgt fname">${esc(g.name)}</div><div class="vis">${esc(g.category||'')} · ${(fl||[]).length} ${esc(t('followers'))}</div></div><div class="sbtn"><button class="btn-gray" id="pgear">⚙️</button><button class="${fol?'btn-gray':'btn-teal'}" id="pf">${esc(fol?t('unfollow'):t('follow'))}</button></div></div>
+  <div class="ptabs">${tabs.map(x=>`<button data-t="${x[0]}" class="${tab===x[0]?'on':''}">${x[1]}</button>`).join('')}</div></div><div id="gc2"></div>`;
+ $$('.ptabs button').forEach(b=>b.onclick=()=>{location.hash='#/pages/'+id+'/'+b.dataset.t;});
+ if(isA){$('#pc1').onclick=()=>changeImg('cover',16/6,'pages',id);$('#pc2').onclick=()=>changeImg('avatar',1,'pages',id);}
+ $('#pgear').onclick=()=>gearMenu('page',id,isA);
+ $('#pf').onclick=async()=>{if(fol)await sb.from('page_follows').delete().eq('page_id',id).eq('user_id',ME.id);else await sb.from('page_follows').insert({page_id:id,user_id:ME.id});route();};
+ const c=$('#gc2');
+ if(tab==='posts'){c.innerHTML=`${canPost?`<div class="card"><div class="crow">${av({first_name:g.name,avatar_url:g.avatar_url})}<button class="cbtn" id="hc">${esc(t('createYourPost'))}</button></div></div>`:''}<div id="feed"></div>`;
+  if(canPost)$('#hc').onclick=()=>openComposer({kind:'page',id,label:g.name,after:route});
+  try{renderPosts($('#feed'),await fetchPosts('page',{ref:id}));}catch(e){$('#feed').innerHTML=`<div class="card err">${esc(e.message)}</div>`;}}
+ else if(tab==='about'){c.innerHTML=`<div class="card"><h3>${esc(t('about'))}</h3><p>${esc(g.description||'—')}</p><div class="vis">${esc(g.category||'')}</div></div>`;}
+ else if(tab==='adm'&&isA){const fr=await profilesByIds((await friendIds()).filter(x=>!admins.some(a=>a.user_id===x)));
+  c.innerHTML=`<div class="card"><h3>${esc(t('adminSet'))}</h3><div class="fld"><input type="text" id="en" value="${esc(g.name)}"></div><div class="fld"><input type="text" id="ec" value="${esc(g.category||'')}" placeholder="${esc(t('category'))}"></div><div class="fld"><textarea id="ed" rows="3">${esc(g.description||'')}</textarea></div><div class="fld"><label>${esc(t('postPerm'))}</label><select id="ep2"><option value="admins" ${g.post_perm!=='followers'?'selected':''}>${esc(t('pAdmins'))}</option><option value="followers" ${g.post_perm==='followers'?'selected':''}>${esc(t('pFollowers'))}</option></select></div><button class="gold" id="es">${esc(t('saveCh'))}</button></div>
+  <div class="card"><h3>${esc(t('admins'))}</h3>${admins.map(x=>`<div class="pr">${av(x.profiles)}<div class="grow nm">${esc(fullName(x.profiles))}${x.user_id===g.owner_id?` <span class="badge">${esc(t('admin'))}</span>`:''}</div>${isO&&x.user_id!==g.owner_id?`<button class="btn-gray rma" data-u="${x.user_id}">${esc(t('removeM'))}</button>`:''}</div>`).join('')}
+  <div class="srow"><select id="af"><option value="">${esc(t('pickFriend'))}</option>${fr.map(f=>`<option value="${f.id}">${esc(fullName(f))}</option>`).join('')}</select><button class="btn-teal" id="aa">${esc(t('addAdmin'))}</button></div></div>
+  ${isO?`<div class="card"><button class="btn-gray" id="dp" style="color:#b3261e">🗑 ${esc(t('delPage'))}</button></div>`:''}`;
+  $('#es').onclick=async()=>{const {error}=await sb.from('pages').update({name:$('#en').value.trim()||g.name,category:$('#ec').value.trim(),description:$('#ed').value.trim(),post_perm:$('#ep2').value}).eq('id',id);toast(error?error.message:t('saved2'));if(!error)route();};
+  $('#aa').onclick=async()=>{const u=$('#af').value;if(!u)return;const {error}=await sb.from('page_admins').insert({page_id:id,user_id:u});if(error)toast(error.message);else route();};
+  c.onclick=async e=>{const b=e.target.closest('.rma');if(!b)return;await sb.from('page_admins').delete().eq('page_id',id).eq('user_id',b.dataset.u);route();};
+  if(isO)$('#dp').onclick=async()=>{if(!confirm(t('confirmDel')))return;const {error}=await sb.from('pages').delete().eq('id',id);if(error)toast(error.message);else location.hash='#/pages';};}}
+
+/* ================= GROUPS ================= */
+function newGroup(){formModal(t('createGroup'),`<div class="fld"><input type="text" id="gn" placeholder="${esc(t('gName'))}"></div><div class="fld"><textarea id="gd" rows="3" placeholder="${esc(t('gDesc'))}"></textarea></div><div class="fld"><select id="gp"><option value="public">${t('gPublic')}</option><option value="private">${t('gPrivate')}</option></select></div><div class="fld"><label>${esc(t('postPerm'))}</label><select id="gpp"><option value="members">${esc(t('pMembers'))}</option><option value="admins">${esc(t('pAdmins'))}</option></select></div>`,async m=>{const name=m.querySelector('#gn').value.trim();if(!name)return;
+ const {data,error}=await sb.from('groups').insert({name,description:m.querySelector('#gd').value.trim(),privacy:m.querySelector('#gp').value,post_perm:m.querySelector('#gpp').value,owner_id:ME.id}).select().single();if(error)throw error;m.close();location.hash='#/groups/'+data.id;});}
 async function pageGroups(){
- $('#page').innerHTML=`<div class="card"><h3>${esc(t('chooseOne'))}</h3><div class="chooser"><button id="ng">👪 ${esc(t('createGroup'))}</button><button id="np2">🚩 ${esc(t('createPage'))}</button></div></div>
+ $('#page').innerHTML=`<div style="text-align:end"><button class="btn-gray" id="gg">⚙️</button></div>
   <div class="pgt">${esc(t('myGroups'))}</div><div id="gMine" class="grid2"></div><div class="pgt">${esc(t('discover'))}</div><div id="gAll" class="grid2"></div>`;
- $('#ng').onclick=newGroup;$('#np2').onclick=newPage;
+ $('#gg').onclick=()=>gearMenu('group',0,false);
  const {data:all}=await sb.from('groups').select('id,name,description,privacy,cover_url,group_members(count)').order('created_at',{ascending:false}).limit(60);
  const {data:mm}=await sb.from('group_members').select('group_id').eq('user_id',ME.id).eq('status','active');const mine=new Set((mm||[]).map(x=>x.group_id));
  const card=g=>`<a class="card" href="#/groups/${g.id}" style="text-decoration:none;color:inherit;padding:0;overflow:hidden"><div class="cover" style="height:80px;border-radius:0;${photoBg(g.cover_url)}"></div><div style="padding:10px"><b>${g.privacy==='private'?'🔒 ':'🌍 '}${esc(g.name)}</b><div class="vis">${(g.group_members&&g.group_members[0]&&g.group_members[0].count)||0} ${esc(t('members'))}</div><p style="font-size:14px;margin:4px 0 0">${esc((g.description||'').slice(0,90))}</p></div></a>`;
@@ -1190,60 +1237,30 @@ async function pageGroup(id,sub){id=+id;
  const {data:mem}=await sb.from('group_members').select('user_id,role,status,profiles(first_name,last_name,avatar_url)').eq('group_id',id);
  const all=mem||[],act=all.filter(x=>x.status==='active'),pend=all.filter(x=>x.status==='pending'),me=all.find(x=>x.user_id===ME.id);
  const isM=me&&me.status==='active',isA=isM&&me.role==='admin',isO=g.owner_id===ME.id,tab=sub||'disc';
+ const canPost=isM&&(g.post_perm!=='admins'||isA);
  const jb=isM?`<button class="btn-gray" id="gj">${esc(t('leave'))}</button>`:me&&me.status==='pending'?`<button class="btn-gray" id="gj">${esc(t('pendingT'))} ✕</button>`:`<button class="btn-teal" id="gj">${esc(g.privacy==='private'?t('reqJoin'):t('join'))}</button>`;
  const tabs=[['disc',t('discussion')],['mem',t('membersT')],['about',t('about')]];if(isA)tabs.push(['adm','⚙️ '+t('adminSet')]);
  $('#page').innerHTML=`<div class="card" style="padding:0;overflow:hidden"><div class="cover" style="${photoBg(g.cover_url)}">${isA?`<button class="camb cam" id="gc">${esc(t('changeCover'))}</button>`:''}</div>
-  <div style="padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="grow"><div class="pgt">${g.privacy==='private'?'🔒 ':'🌍 '}${esc(g.name)}</div><div class="vis">${act.length} ${esc(t('members'))}</div></div><div class="sbtn">${jb}<a class="btn-gray" style="text-decoration:none" href="#/groups">←</a></div></div>
+  <div style="padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="grow"><div class="pgt">${g.privacy==='private'?'🔒 ':'🌍 '}${esc(g.name)}</div><div class="vis">${act.length} ${esc(t('members'))}</div></div><div class="sbtn">${jb}<button class="btn-gray" id="gg">⚙️</button></div></div>
   <div class="ptabs">${tabs.map(x=>`<button data-t="${x[0]}" class="${tab===x[0]?'on':''}">${x[1]}</button>`).join('')}</div></div><div id="gc2"></div>`;
  $$('.ptabs button').forEach(b=>b.onclick=()=>{location.hash='#/groups/'+id+'/'+b.dataset.t;});
  if(isA)$('#gc').onclick=()=>changeImg('cover',16/6,'groups',id);
+ $('#gg').onclick=()=>gearMenu('group',id,isA);
  $('#gj').onclick=async()=>{if(isM||(me&&me.status==='pending')){await sb.from('group_members').delete().eq('group_id',id).eq('user_id',ME.id);}else{const {error}=await sb.rpc('join_group',{gid:id});if(error){toast(error.message);return;}}route();};
  const c=$('#gc2'),pr=x=>`<div class="pr">${av(x.profiles)}<div class="grow"><a class="nm" href="#/profile/${x.user_id}" style="text-decoration:none;color:inherit">${esc(fullName(x.profiles))}</a>${x.role==='admin'?` <span class="badge">${esc(t('admin'))}</span>`:''}</div>`;
  if(tab==='disc'){if(!isM&&g.privacy==='private'){c.innerHTML=`<div class="card empty">🔒 ${esc(t('privNoteG'))}</div>`;return;}
-  c.innerHTML=`${isM?`<div class="card"><div class="crow">${av(PROFILE)}<button class="cbtn" id="hc">${esc(t('createYourPost'))}</button></div></div>`:`<div class="card empty">${esc(t('joinFirst'))}</div>`}<div id="feed"></div>`;
-  if(isM)$('#hc').onclick=()=>openComposer({kind:'group',id,label:g.name,after:route});
+  c.innerHTML=`${canPost?`<div class="card"><div class="crow">${av(PROFILE)}<button class="cbtn" id="hc">${esc(t('createYourPost'))}</button></div></div>`:`<div class="card empty">${esc(isM?t('pAdmins'):t('joinFirst'))}</div>`}<div id="feed"></div>`;
+  if(canPost)$('#hc').onclick=()=>openComposer({kind:'group',id,label:g.name,after:route});
   try{renderPosts($('#feed'),await fetchPosts('group',{ref:id}));}catch(e){$('#feed').innerHTML=`<div class="card err">${esc(e.message)}</div>`;}}
  else if(tab==='mem'){c.innerHTML=`<div class="card">${act.map(x=>pr(x)+(isA&&x.user_id!==ME.id&&x.user_id!==g.owner_id?`<div class="sbtn">${x.role!=='admin'?`<button class="btn-teal pm" data-u="${x.user_id}">${esc(t('promote'))}</button>`:''}<button class="btn-gray rm" data-u="${x.user_id}">${esc(t('removeM'))}</button></div>`:'')+'</div>').join('')}</div>`;
   c.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const u=b.dataset.u;if(b.classList.contains('pm'))await sb.from('group_members').update({role:'admin'}).eq('group_id',id).eq('user_id',u);else if(b.classList.contains('rm'))await sb.from('group_members').delete().eq('group_id',id).eq('user_id',u);route();};}
  else if(tab==='about'){c.innerHTML=`<div class="card"><h3>${esc(t('about'))}</h3><p>${esc(g.description||'—')}</p><div class="vis">${g.privacy==='private'?t('gPrivate'):t('gPublic')}</div></div>`;}
  else if(tab==='adm'&&isA){c.innerHTML=`<div class="card"><h3>${esc(t('joinReq'))}</h3>${pend.map(x=>pr(x)+`<div class="sbtn"><button class="btn-teal ap" data-u="${x.user_id}">${esc(t('approve'))}</button><button class="btn-gray dn" data-u="${x.user_id}">${esc(t('decline'))}</button></div></div>`).join('')||`<div class="empty">${esc(t('noReq'))}</div>`}</div>
-  <div class="card"><h3>${esc(t('adminSet'))}</h3><div class="fld"><input type="text" id="en" value="${esc(g.name)}"></div><div class="fld"><textarea id="ed" rows="3">${esc(g.description||'')}</textarea></div><div class="fld"><select id="ep"><option value="public" ${g.privacy==='public'?'selected':''}>${t('gPublic')}</option><option value="private" ${g.privacy==='private'?'selected':''}>${t('gPrivate')}</option></select></div><button class="gold" id="es">${esc(t('saveCh'))}</button></div>
+  <div class="card"><h3>${esc(t('adminSet'))}</h3><div class="fld"><input type="text" id="en" value="${esc(g.name)}"></div><div class="fld"><textarea id="ed" rows="3">${esc(g.description||'')}</textarea></div><div class="fld"><select id="ep"><option value="public" ${g.privacy==='public'?'selected':''}>${t('gPublic')}</option><option value="private" ${g.privacy==='private'?'selected':''}>${t('gPrivate')}</option></select></div><div class="fld"><label>${esc(t('postPerm'))}</label><select id="ep2"><option value="members" ${g.post_perm!=='admins'?'selected':''}>${esc(t('pMembers'))}</option><option value="admins" ${g.post_perm==='admins'?'selected':''}>${esc(t('pAdmins'))}</option></select></div><button class="gold" id="es">${esc(t('saveCh'))}</button></div>
   ${isO?`<div class="card"><button class="btn-gray" id="dg" style="color:#b3261e">🗑 ${esc(t('delGroup'))}</button></div>`:''}`;
   c.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const u=b.dataset.u;if(b.classList.contains('ap')){await sb.from('group_members').update({status:'active'}).eq('group_id',id).eq('user_id',u);route();}else if(b.classList.contains('dn')){await sb.from('group_members').delete().eq('group_id',id).eq('user_id',u);route();}};
-  $('#es').onclick=async()=>{const {error}=await sb.from('groups').update({name:$('#en').value.trim()||g.name,description:$('#ed').value.trim(),privacy:$('#ep').value}).eq('id',id);toast(error?error.message:t('saved2'));if(!error)route();};
+  $('#es').onclick=async()=>{const {error}=await sb.from('groups').update({name:$('#en').value.trim()||g.name,description:$('#ed').value.trim(),privacy:$('#ep').value,post_perm:$('#ep2').value}).eq('id',id);toast(error?error.message:t('saved2'));if(!error)route();};
   if(isO)$('#dg').onclick=async()=>{if(!confirm(t('confirmDel')))return;const {error}=await sb.from('groups').delete().eq('id',id);if(error)toast(error.message);else location.hash='#/groups';};}}
-/* ----- pages ----- */
-async function pagePages(){
- $('#page').innerHTML=`<div class="card"><button class="gold" id="np3">${esc(t('createPage'))}</button></div><div class="pgt">${esc(t('myPages'))}</div><div id="pm" class="grid2"></div><div class="pgt">${esc(t('discoverP'))}</div><div id="pa" class="grid2"></div>`;$('#np3').onclick=newPage;
- const {data:all}=await sb.from('pages').select('id,name,category,avatar_url,cover_url,owner_id,page_follows(count)').order('created_at',{ascending:false}).limit(60);
- const {data:ad}=await sb.from('page_admins').select('page_id').eq('user_id',ME.id);const mine=new Set((ad||[]).map(x=>x.page_id));
- const card=g=>`<a class="card" href="#/pages/${g.id}" style="text-decoration:none;color:inherit;padding:0;overflow:hidden"><div class="cover" style="height:80px;border-radius:0;${photoBg(g.cover_url)}"></div><div style="padding:10px;display:flex;gap:10px;align-items:center">${av({first_name:g.name,avatar_url:g.avatar_url})}<div><b class="fname" style="font-size:20px">${esc(g.name)}</b><div class="vis">${esc(g.category||'')} · ${(g.page_follows&&g.page_follows[0]&&g.page_follows[0].count)||0} ${esc(t('followers'))}</div></div></div></a>`;
- const a=all||[];$('#pm').innerHTML=a.filter(g=>mine.has(g.id)).map(card).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`;$('#pa').innerHTML=a.filter(g=>!mine.has(g.id)).map(card).join('')||`<div class="empty">${esc(t('noGroups'))}</div>`;}
-async function pagePageView(id,sub){id=+id;
- const {data:g}=await sb.from('pages').select('*').eq('id',id).single();if(!g){$('#page').innerHTML='<div class="card empty">—</div>';return;}
- const [{data:ad},{data:fl}]=await Promise.all([sb.from('page_admins').select('user_id,profiles(first_name,last_name,avatar_url)').eq('page_id',id),sb.from('page_follows').select('user_id').eq('page_id',id)]);
- const admins=ad||[],isA=admins.some(x=>x.user_id===ME.id),isO=g.owner_id===ME.id,fol=(fl||[]).some(x=>x.user_id===ME.id),tab=sub||'posts';
- const tabs=[['posts',t('postsT')],['about',t('about')]];if(isA)tabs.push(['adm','⚙️ '+t('adminSet')]);
- $('#page').innerHTML=`<div class="card" style="padding:0;overflow:hidden"><div class="cover" style="${photoBg(g.cover_url)}">${isA?`<button class="camb cam" id="pc1">${esc(t('changeCover'))}</button>`:''}</div>
-  <div class="phead"><div class="avw">${av({first_name:g.name,avatar_url:g.avatar_url},'big')}${isA?'<button class="camb" id="pc2">📷</button>':''}</div><div class="grow"><div class="pgt fname">${esc(g.name)}</div><div class="vis">${esc(g.category||'')} · ${(fl||[]).length} ${esc(t('followers'))}</div></div><div class="sbtn"><button class="${fol?'btn-gray':'btn-teal'}" id="pf">${esc(fol?t('unfollow'):t('follow'))}</button></div></div>
-  <div class="ptabs">${tabs.map(x=>`<button data-t="${x[0]}" class="${tab===x[0]?'on':''}">${x[1]}</button>`).join('')}</div></div><div id="gc2"></div>`;
- $$('.ptabs button').forEach(b=>b.onclick=()=>{location.hash='#/pages/'+id+'/'+b.dataset.t;});
- if(isA){$('#pc1').onclick=()=>changeImg('cover',16/6,'pages',id);$('#pc2').onclick=()=>changeImg('avatar',1,'pages',id);}
- $('#pf').onclick=async()=>{if(fol)await sb.from('page_follows').delete().eq('page_id',id).eq('user_id',ME.id);else await sb.from('page_follows').insert({page_id:id,user_id:ME.id});route();};
- const c=$('#gc2');
- if(tab==='posts'){c.innerHTML=`${isA?`<div class="card"><div class="crow">${av({first_name:g.name,avatar_url:g.avatar_url})}<button class="cbtn" id="hc">${esc(t('createYourPost'))}</button></div></div>`:''}<div id="feed"></div>`;
-  if(isA)$('#hc').onclick=()=>openComposer({kind:'page',id,label:g.name,after:route});
-  try{renderPosts($('#feed'),await fetchPosts('page',{ref:id}));}catch(e){$('#feed').innerHTML=`<div class="card err">${esc(e.message)}</div>`;}}
- else if(tab==='about'){c.innerHTML=`<div class="card"><h3>${esc(t('about'))}</h3><p>${esc(g.description||'—')}</p><div class="vis">${esc(g.category||'')}</div></div>`;}
- else if(tab==='adm'&&isA){const fr=await profilesByIds((await friendIds()).filter(x=>!admins.some(a=>a.user_id===x)));
-  c.innerHTML=`<div class="card"><h3>${esc(t('adminSet'))}</h3><div class="fld"><input type="text" id="en" value="${esc(g.name)}"></div><div class="fld"><input type="text" id="ec" value="${esc(g.category||'')}" placeholder="${esc(t('category'))}"></div><div class="fld"><textarea id="ed" rows="3">${esc(g.description||'')}</textarea></div><button class="gold" id="es">${esc(t('saveCh'))}</button></div>
-  <div class="card"><h3>${esc(t('admins'))}</h3>${admins.map(x=>`<div class="pr">${av(x.profiles)}<div class="grow nm">${esc(fullName(x.profiles))}${x.user_id===g.owner_id?` <span class="badge">${esc(t('admin'))}</span>`:''}</div>${isO&&x.user_id!==g.owner_id?`<button class="btn-gray rma" data-u="${x.user_id}">${esc(t('removeM'))}</button>`:''}</div>`).join('')}
-  <div class="srow"><select id="af"><option value="">${esc(t('pickFriend'))}</option>${fr.map(f=>`<option value="${f.id}">${esc(fullName(f))}</option>`).join('')}</select><button class="btn-teal" id="aa">${esc(t('addAdmin'))}</button></div></div>
-  ${isO?`<div class="card"><button class="btn-gray" id="dp" style="color:#b3261e">🗑 ${esc(t('delPage'))}</button></div>`:''}`;
-  $('#es').onclick=async()=>{const {error}=await sb.from('pages').update({name:$('#en').value.trim()||g.name,category:$('#ec').value.trim(),description:$('#ed').value.trim()}).eq('id',id);toast(error?error.message:t('saved2'));if(!error)route();};
-  $('#aa').onclick=async()=>{const u=$('#af').value;if(!u)return;const {error}=await sb.from('page_admins').insert({page_id:id,user_id:u});if(error)toast(error.message);else route();};
-  c.onclick=async e=>{const b=e.target.closest('.rma');if(!b)return;await sb.from('page_admins').delete().eq('page_id',id).eq('user_id',b.dataset.u);route();};
-  if(isO)$('#dp').onclick=async()=>{if(!confirm(t('confirmDel')))return;const {error}=await sb.from('pages').delete().eq('id',id);if(error)toast(error.message);else location.hash='#/pages';};}}
 
 /* ---------------- messenger ---------------- */
 async function pageMessages(peer){
@@ -1313,6 +1330,28 @@ async function pageStories(){
   $('#stl').innerHTML=STG.map((g,i)=>`<div class="stc" data-i="${i}" style="width:100%;height:200px;${stStyle(g.items[0])}">${av(g.author)}<span>${esc(fullName(g.author))}${g.id===ME.id?' · '+esc(t('yourStory')):''}</span></div>`).join('')||`<div class="empty" style="grid-column:1/-1">${esc(t('noStories'))}</div>`;
   $$('#stl .stc').forEach(el=>el.onclick=()=>openViewer(+el.dataset.i));
 }
+ function openMaker(kind,auto){
+ const R=kind==='reel',st={blob:null,type:'',music:null,bg:BG[0],url:''};
+ const m=modal(`<div class="mh"><b>${esc(t(R?'createReel':'createStory'))}</b><button class="x">✕</button></div><div class="mb"><div id="mp" style="min-height:200px;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden"></div>
+ <textarea id="mt" rows="2" style="margin-top:8px" placeholder="${esc(t(R?'caption':'storyText'))}"></textarea>
+ ${R?'':`<div class="colors">${BG.map((b,i)=>`<i data-b="${i}" style="background:${b}"></i>`).join('')}</div>`}
+ <div class="sbtn"><button class="btn-teal" id="mg">🖼️ ${esc(t('fromGallery'))}</button><button class="btn-gray" id="mu">🎵</button></div><div class="vis" id="mn"></div></div>
+ <div class="mf"><button class="gold" id="ms" style="width:100%">${esc(t('share'))}</button></div>`,'mdl-c');
+ const q=s=>m.querySelector(s),pv=q('#mp');
+ const show=()=>{pv.style.background=st.blob?'#000':st.bg;pv.innerHTML=st.blob?(st.type==='video'?`<video src="${st.url}" controls playsinline style="width:100%;max-height:340px"></video>`:`<img src="${st.url}" style="width:100%;max-height:340px;object-fit:contain">`):'';};
+ const pick=async()=>{const f=await pickFile(R?'video/*':'image/*,video/*');if(!f)return;
+  if(f.type.startsWith('video/')){st.blob=f;st.type='video';}else{if(R)return toast('Video only');const b=await editImage(f,{ratio:9/16});if(!b)return;st.blob=b;st.type='image';}
+  st.url=URL.createObjectURL(st.blob);show();};
+ q('#mg').onclick=pick;
+ q('#mu').onclick=async()=>{const f=await pickFile('audio/*');if(f){st.music=f;q('#mn').textContent='🎵 '+f.name;}};
+ const cl=q('.colors');if(cl)cl.onclick=e=>{const i=e.target.closest('i');if(i){st.bg=BG[+i.dataset.b];if(!st.blob)show();}};
+ q('#ms').onclick=async()=>{const body=q('#mt').value.trim();if(R&&!st.blob)return toast(t('pickFile'));if(!st.blob&&!body)return;
+  const b=q('#ms');b.disabled=true;q('#mn').textContent=t('uploading');
+  try{const f=st.blob?(st.blob instanceof File?st.blob:new File([st.blob],'story.jpg',{type:'image/jpeg'})):null;
+   const url=f?await upload(f,R?'reels':'stories'):null,mu=st.music?await upload(st.music,'music'):null;
+   const err=R?await insertRow('reels',{author_id:ME.id,caption:body,video_url:url,music_url:mu}):await insertRow('stories',{author_id:ME.id,body,bg:st.bg,media_url:url,media_type:url?st.type:null,music_url:mu});
+   if(err)throw err;m.close();toast(t('posted'));route();}catch(e){toast(e.message||String(e));}b.disabled=false;};
+ show();if(auto)pick();}
 let SVT=null;
 function closeViewer(){ clearTimeout(SVT); const v=$('#sv'); if(v)v.remove(); }
 function openViewer(gi){
@@ -1375,6 +1414,7 @@ function langMenu(anchor){const old=$('.lmenu');if(old){old.remove();return;}con
 function pwEye(inp){const w=document.createElement('div');w.className='pwrap';inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
  const b=document.createElement('button');b.type='button';b.className='pweye';b.textContent='🙉';
  b.onclick=()=>{const show=inp.type==='password';inp.type=show?'text':'password';b.textContent=show?'🙈':'🙉';};w.appendChild(b);}
+ document.addEventListener('contextmenu',e=>{if(e.target.closest('.arow,.rpk,button'))e.preventDefault();});
 /* ---------------- start ---------------- */
 (async function init(){
   let l='en'; try{l=localStorage.getItem('gb_lang')||'en'}catch(_){}
