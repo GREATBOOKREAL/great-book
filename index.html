@@ -401,38 +401,6 @@ header.top .logo{margin-inline-end:auto}
   </div>
 </div>
 
-<!-- ===================== APP ===================== -->
-<div id="app" class="hide">
-  <header class="top">
-    <button type="button" id="backBtn" class="glit gld bk" style="display:none" aria-label="back"><svg width="30" height="30" viewBox="0 0 48 48"><path d="M30 8L14 24l16 16" fill="none" stroke="url(#gg)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="logo" id="logo">Great <b>Book</b></div>
-    <div class="hdr-r"><button type="button" class="glit gld langbtn" id="langBtn2"></button><a class="btn-gray" href="#/settings" style="text-decoration:none">⚙️</a><span class="who" id="who" style="display:none"></span><button class="btn-gray" id="logout" style="display:none" data-i="logout"></button></div>
-  </header>
-  <div class="layout" id="layout">
-    <aside class="col left">
-      <div class="card nav" id="nav">
-        <a data-page="profile" href="#/profile"><span class="av" id="meAv"></span><span id="meNm"></span></a>
-        <a data-page="home" href="#/home">🏠 <span data-i="navHome"></span></a>
-        <a data-page="friends" href="#/friends">👥 <span data-i="navFriends"></span></a>
-        <a data-page="groups" href="#/groups">👪 <span data-i="navGroups"></span></a>
-        <a data-page="pages" href="#/pages">🚩 <span data-i="navPages"></span></a>
-        <a data-page="messages" href="#/messages">💬 <span data-i="navMsg"></span></a>
-        <a data-page="reels" href="#/reels">🎬 <span data-i="navReels"></span></a>
-        <a data-page="stories" href="#/stories">⭕ <span data-i="navStories"></span></a>
-        <a data-page="settings" href="#/settings">⚙️ <span data-i="navSettings"></span></a>
-      </div>
-    </aside>
-    <main class="col" id="page"></main>
-    <aside class="col right">
-      <div class="card"><h3 data-i="requests"></h3><div id="reqs"></div></div>
-      <div class="card"><h3 data-i="pymk"></h3><div id="pymk"></div></div>
-    </aside>
-  </div>
-  <nav class="mnav" id="mnav">
-    <a data-page="home" href="#/home">🏠</a><a data-page="friends" href="#/friends">👥</a><a data-page="groups" href="#/groups">👪</a>
-    <a data-page="messages" href="#/messages">💬</a><a data-page="reels" href="#/reels">🎬</a><a data-page="stories" href="#/stories">⭕</a><a data-page="profile" href="#/profile">👤</a>
-  </nav>
-</div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>const SB_URL='https://rhjwtfosttbzexfdpkkm.supabase.co';
 const SB_KEY='sb_publishable_YLcBeQCBPEYA5IIcXY-axg_rys7a36R';
@@ -1141,7 +1109,7 @@ async function pageProfile(id,sub){id=id||ME.id;const mine=id===ME.id;
  let rel=null;if(!mine){const {data}=await sb.from('friendships').select('id,requester,addressee,status').or(`and(requester.eq.${ME.id},addressee.eq.${id}),and(requester.eq.${id},addressee.eq.${ME.id})`).limit(1);rel=data&&data[0];}
  const isF=mine||(rel&&rel.status==='accepted');
  let act='';
- if(mine)act=`<button class="gold" id="np">➕ ${esc(t('createYourPost'))}</button><a class="btn-teal" style="text-decoration:none" href="#/stories">⭕ ${esc(t('addToStory'))}</a><a class="btn-gray" style="text-decoration:none" href="#/settings">✏️ ${esc(t('editProfile'))}</a>`;
+ 
  else{act=!rel?`<button class="btn-teal" id="fa">${esc(t('addF'))}</button>`:rel.status==='accepted'?`<button class="btn-gray" id="fu">${esc(t('friendBtn'))}</button>`:rel.requester===ME.id?`<button class="btn-gray" disabled>${esc(t('reqSent'))}</button>`:`<button class="btn-teal" id="fc">${esc(t('accept'))}</button>`;
   if(isF)act+=`<a class="btn-gray" style="text-decoration:none" href="#/messages/${id}">💬 ${esc(t('msgBtn'))}</a>`;}
  const tab=sub||'posts';
