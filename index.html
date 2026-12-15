@@ -447,13 +447,13 @@ body{top:0!important}
       <div class="card nav" id="nav">
         <a data-page="profile" href="#/profile"><span class="av" id="meAv"></span><span id="meNm"></span></a>
         <a data-page="home" href="#/home">🏠 <span data-i="navHome"></span></a>
-        <a data-page="friends" href="#/friends">👥 <span data-i="navFriends"></span></a>
+        <a data-page="friends" href="#/friends">🫂 <span data-i="navFriends"></span></a>
         <a data-page="groups" href="#/groups">👪 <span data-i="navGroups"></span></a>
         <a data-page="pages" href="#/pages">🚩 <span data-i="navPages"></span></a>
         <a data-page="messages" href="#/messages">💬 <span data-i="navMsg"></span></a>
         <a data-page="reels" href="#/reels">🎞️ <span data-i="navReels"></span></a>
         <a data-page="films" href="#/films">🎬 <span data-i="navFilms"></span></a>
-        <a data-page="stories" href="#/stories">⭕ <span data-i="navStories"></span></a>
+        <a data-page="stories" href="#/stories">🌝 <span data-i="navStories"></span></a>
         <a data-page="settings" href="#/settings">⚙️ <span data-i="navSettings"></span></a>
       </div>
     </aside>
@@ -464,8 +464,8 @@ body{top:0!important}
     </aside>
   </div>
   <nav class="mnav" id="mnav">
-    <a data-page="home" href="#/home">🏠</a><a data-page="friends" href="#/friends">👥</a><a data-page="groups" href="#/groups">👪</a>
-    <a data-page="messages" href="#/messages">💬</a><a data-page="reels" href="#/reels">🎬</a><a data-page="stories" href="#/stories">⭕</a><a data-page="profile" href="#/profile">👤</a>
+    <a data-page="home" href="#/home">🏠</a><a data-page="friends" href="#/friends">🫂</a><a data-page="groups" href="#/groups">👪</a>
+    <a data-page="messages" href="#/messages">💬</a><a data-page="reels" href="#/reels">🎬</a><a data-page="stories" href="#/stories">🌝</a><a data-page="profile" href="#/profile">👤</a>
   </nav>
 </div>
 
@@ -688,7 +688,7 @@ function toast(m){const d=document.createElement('div');d.className='toast';d.te
 const ini=p=>((p?.first_name||'?')[0]||'?').toUpperCase();
 const fullName=p=>`${p?.first_name||''} ${p?.last_name||''}`.trim();
 const when=s=>{const o={dateStyle:'medium',timeStyle:'short'};try{return new Date(s).toLocaleString(lang==='en'?undefined:lang,o);}catch(_){return new Date(s).toLocaleString(undefined,o);}};
-const VIS={public:'🌍',fof:'👥',friends:'👫',only_me:'🔒'};
+const VIS={public:'🌍',fof:'👥',friends:'🫂',only_me:'🔒'};
 const av=(p,cls='')=>p&&p.avatar_url?`<span class="av ${cls}" style="background-image:url('${cssUrl(p.avatar_url)}')"></span>`:`<span class="av ${cls}">${esc(ini(p))}</span>`;
 async function friendIds(){
   const {data}=await sb.from('friendships').select('requester,addressee').eq('status','accepted').or(`requester.eq.${ME.id},addressee.eq.${ME.id}`);
@@ -893,7 +893,7 @@ async function pageSinglePost(kind,id){const list=await fetchPosts(kind||'post',
 /* ---------- home page ---------- */
 Object.assign(I.en,{addCover:'Add cover',tabHome:'Home',tabProfile:'Profile',tabFriends:'Friends',tabPages:'Pages',tabGroups:'Groups',tabReels:'Reels',tabStories:'Stories',tabMsgr:'Great Messenger',createReel:'Create a Reel',createStory:'Create a Story',watchReels:'Watch reels',sugFriends:'Suggested Friends',sugPages:'Suggested Pages',sugGroups:'Suggested Groups',pymkT:'People you may know',homeFeed:'Home Feed',nothingYet:'Nothing to suggest yet.'});
 Object.assign(I.ur,{addCover:'کور شامل کریں',tabHome:'ہوم',tabProfile:'پروفائل',tabFriends:'دوست',tabPages:'پیجز',tabGroups:'گروپس',tabReels:'ریلز',tabStories:'اسٹوریز',tabMsgr:'گریٹ میسنجر',createReel:'ریل بنائیں',createStory:'اسٹوری بنائیں',watchReels:'ریلز دیکھیں',sugFriends:'تجویز کردہ دوست',sugPages:'تجویز کردہ پیجز',sugGroups:'تجویز کردہ گروپس',pymkT:'جنہیں آپ جانتے ہوں',homeFeed:'ہوم فیڈ',nothingYet:'ابھی کوئی تجویز نہیں۔'});
-const HTABS=[['home','🏠','tabHome'],['profile','🤵','tabProfile'],['friends','👩‍❤️‍👨','tabFriends'],['pages','📑','tabPages'],['groups','🧑‍🤝‍🧑','tabGroups'],['reels','🎞️','tabReels'],['films','🎬','tabFilms'],['stories','🌝','tabStories'],['messages','💬','tabMsgr']];
+const HTABS=[['home','🏠','tabHome'],['profile','👤','tabProfile'],['friends','🫂','tabFriends'],['pages','📑','tabPages'],['groups','👪','tabGroups'],['reels','🎞️','tabReels'],['films','🎬','tabFilms'],['stories','🌝','tabStories'],['messages','💬','tabMsgr']];
 async function pageHome(){
  $('#page').innerHTML=`<div class="card hhero"><div class="cover" style="${photoBg(PROFILE.cover_url)}"><div class="hme"><div class="avw">${av(PROFILE,'big')}<button class="camb" id="hca">📷</button></div><a href="#/profile" class="fname" translate="no">${esc(fullName(PROFILE))}</a></div></div><div class="cvbar"><span class="sp"></span><button class="cvb" id="hcc">${PROFILE.cover_url?esc(t('changeCover')):'📷 '+esc(t('addCover'))}</button></div>
  <div class="htabs">${HTABS.map(x=>`<a href="#/${x[0]}" class="${x[0]==='home'?'on':''}"><span>${x[1]}</span><small>${esc(t(x[2]))}</small></a>`).join('')}</div></div>
@@ -1182,7 +1182,7 @@ async function pageProfile(id,sub){id=id||ME.id;const mine=id===ME.id;
  let rel=null;if(!mine){const {data}=await sb.from('friendships').select('id,requester,addressee,status').or(`and(requester.eq.${ME.id},addressee.eq.${id}),and(requester.eq.${id},addressee.eq.${ME.id})`).limit(1);rel=data&&data[0];}
  const isF=mine||(rel&&rel.status==='accepted');
  let act='';
- if(mine)act=`<button class="gold" id="np">➕ ${esc(t('createYourPost'))}</button><a class="btn-teal" style="text-decoration:none" href="#/stories">⭕ ${esc(t('addToStory'))}</a><a class="btn-gray" style="text-decoration:none" href="#/settings">✏️ ${esc(t('editProfile'))}</a>`;
+ if(mine)act=`<button class="gold" id="np">➕ ${esc(t('createYourPost'))}</button><a class="btn-teal" style="text-decoration:none" href="#/stories">🌝 ${esc(t('addToStory'))}</a><a class="btn-gray" style="text-decoration:none" href="#/settings">✏️ ${esc(t('editProfile'))}</a>`;
  else{act=!rel?`<button class="btn-teal" id="fa">${esc(t('addF'))}</button>`:rel.status==='accepted'?`<button class="btn-gray" id="fu">${esc(t('friendBtn'))}</button>`:rel.requester===ME.id?`<button class="btn-gray" disabled>${esc(t('reqSent'))}</button>`:`<button class="btn-teal" id="fc">${esc(t('accept'))}</button>`;
   if(isF)act+=`<a class="btn-gray" style="text-decoration:none" href="#/messages/${id}">💬 ${esc(t('msgBtn'))}</a>`;}
  const tab=sub||'posts';
@@ -1770,8 +1770,8 @@ function sigSendRaw(c,reason){try{c.room.send({type:'broadcast',event:'sig',payl
 function langMenu(anchor){langPicker();}
 /* ---------------- password show/hide ---------------- */
 function pwEye(inp){const w=document.createElement('div');w.className='pwrap';inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
- const b=document.createElement('button');b.type='button';b.className='pweye';b.textContent='🙉';
- b.onclick=()=>{const show=inp.type==='password';inp.type=show?'text':'password';b.textContent=show?'🙈':'🙉';};w.appendChild(b);}
+ const b=document.createElement('button');b.type='button';b.className='pweye';b.textContent='🙈';
+ b.onclick=()=>{const show=inp.type==='password';inp.type=show?'text':'password';b.textContent=show?'🙉':'🙈';};w.appendChild(b);}
  document.addEventListener('contextmenu',e=>{if(e.target.closest('.arow,.rpk,button'))e.preventDefault();});
 /* ---------------- start ---------------- */
 (async function init(){
