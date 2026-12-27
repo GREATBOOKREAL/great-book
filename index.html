@@ -3628,7 +3628,7 @@ function reportModal(p){
   const m=modal(`<div class="mh"><b>🚩 ${esc(t('rpT'))}</b><button class="x">✕</button></div><div class="mb lgl"><p style="margin:0 0 6px;color:var(--mut)">${esc(t('reportWhy'))}</p>${rs.map(r=>`<button type="button" data-r="${r}"><span>${esc(t(r))}</span><span>›</span></button>`).join('')}</div>`,'mdl-s');
   m.querySelector('.lgl').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const {error}=await sb.from('reports').insert({reporter_id:ME.id,post_id:p.id,reason:p._k+': '+I.en[b.dataset.r]});m.close();toast(error?error.message:t('reported'));};
 }
-/* ================= Facebook-style menus (v7) ================= */
+/* ================= Greatbook-style menus (v7) ================= */
 const mq=(en,ur)=>(lang==='ur'?ur:en);
 function menuHtml(){
   const mi=(k,ic,en,ur)=>`<button type="button" class="mi" data-mi="${k}"><span class="ic">${ic}</span><span class="lb">${esc(mq(en,ur))}</span></button>`;
@@ -4226,8 +4226,8 @@ function sigSendRaw(c,reason){try{c.room.send({type:'broadcast',event:'sig',payl
 function langMenu(anchor){langPicker();}
 /* ---------------- password show/hide ---------------- */
 function pwEye(inp){const w=document.createElement('div');w.className='pwrap';inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
- const b=document.createElement('button');b.type='button';b.className='pweye';b.textContent='🙉';
- b.onclick=()=>{const show=inp.type==='password';inp.type=show?'text':'password';b.textContent=show?'🙈':'🙉';};w.appendChild(b);}
+ const b=document.createElement('button');b.type='button';b.className='pweye';b.textContent='🙈';
+ b.onclick=()=>{const show=inp.type==='password';inp.type=show?'text':'password';b.textContent=show?'🙉':'🙈';};w.appendChild(b);}
  document.addEventListener('contextmenu',e=>{if(e.target.closest('.arow,.rpk,button'))e.preventDefault();});
 /* ---------------- start ---------------- */
 (async function init(){
